@@ -6,7 +6,15 @@ module.exports = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brand: {
+          DEFAULT: '#ff5c93',
+          soft: '#ff8fb5',
+          dark: '#4a0e24',
+        },
+      },
+    },
   },
   plugins: [],
 };

@@ -1,6 +1,5 @@
 "use client";
 
-import HorizontalRow from "@/components/HorizontalRow";
 import { ArtistCard } from "@/components/ArtistCard";
 
 type Artist = {
@@ -13,14 +12,13 @@ type Props = {
   artists: Artist[];
 };
 
+// Artists are listed (wrapping grid of wide list cards), not scrolled.
 export default function PopularArtistsRow({ artists }: Props) {
   return (
-    <HorizontalRow>
+    <div className="mt-4 grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
       {artists.map((artist) => (
-        <div key={artist.id} className="w-[152px] shrink-0">
-          <ArtistCard artist={artist} />
-        </div>
+        <ArtistCard key={artist.id} artist={artist} />
       ))}
-    </HorizontalRow>
+    </div>
   );
 }

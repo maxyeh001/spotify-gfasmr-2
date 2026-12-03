@@ -2,27 +2,41 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs';
 
-// Simple CSV parser: assumes commas, header row, basic quoting only
+// Quote-aware CSV parser: handles quoted fields containing commas,
+// quotes (""), and newlines, plus a header row. The old naive split(',')
+// broke on titles like "Hello, baby" — see data/gfasmr-full-catalog.csv.
 function parseCsv(text: string) {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 2) return [];
-
-  const headers = lines[0].split(',').map((h) => h.trim());
-  const rows: any[] = [];
-
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i];
-    const cols = line.split(',').map((c) =>
-      c.trim().replace(/^"|"$/g, '') // remove simple surrounding quotes
-    );
-    const row: any = {};
-    headers.forEach((h, idx) => {
-      row[h] = cols[idx] ?? '';
-    });
-    rows.push(row);
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.some((v) => v.trim().length > 0)) rows.push(row);
+      row = [];
+    } else field += c;
   }
-
-  return rows;
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((v) => v.trim().length > 0)) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => h.trim());
+  return rows.slice(1).map((cols) => {
+    const r: any = {};
+    headers.forEach((h, idx) => { r[h] = (cols[idx] ?? '').trim(); });
+    return r;
+  });
 }
 
 export async function POST(req: Request) {
@@ -98,15 +112,40 @@ export async function POST(req: Request) {
         playlist_position,
         audio_path,
         image_path,
+        // Remote-URL import (data/gfasmr-full-catalog.csv): song_path is a
+        // full http(s) media URL and no audio file is uploaded. The player
+        // (hooks/useLoadSongUrl) already plays http song_path values as-is.
+        // plays / page_url / tags have no column in the songs table and are
+        // kept in the seed file for reference only.
+        song_path,
       } = row;
 
-      // REQUIRED FIELDS
-      if (!audio_file || !title || !artist_name) {
+      const remoteUrl =
+        typeof song_path === 'string' && /^https?:\/\//.test(song_path.trim())
+          ? song_path.trim()
+          : '';
+
+      // REQUIRED FIELDS: remote rows need only title + artist + song_path;
+      // file rows need an uploaded audio file as before.
+      if (!title || !artist_name || (!remoteUrl && !audio_file)) {
         log(`Skipping row (missing required fields): ${JSON.stringify(row)}`);
         continue;
       }
 
       log(`Processing "${title}" by "${artist_name}"`);
+
+      // -------- Remote URL: skip if this URL is already imported --------
+      if (remoteUrl) {
+        const { data: existing } = await supabase
+          .from('songs')
+          .select('id')
+          .eq('song_path', remoteUrl)
+          .maybeSingle();
+        if (existing) {
+          log(`  ⏭️ Already imported, skipping: ${remoteUrl}`);
+          continue;
+        }
+      }
 
       // -------- Artist: find or create --------
       let { data: artist, error: artistErr } = await supabase
@@ -140,30 +179,34 @@ export async function POST(req: Request) {
         log(`  ✅ Created artist: ${artist_name}`);
       }
 
-      // -------- Audio upload (to songs bucket) --------
-      const audioFile = findFile(audio_file, audioFiles);
-      if (!audioFile) {
-        log(`  ⚠️ Audio file not found in upload: ${audio_file}`);
-        continue;
-      }
-
-      const audioStoragePath =
-        (audio_path && String(audio_path).trim()) ||
-        `imports/${Date.now()}-${audioFile.name}`;
-
-      const { error: audioUploadErr } = await supabase.storage
-        .from('songs')
-        .upload(audioStoragePath, audioFile, {
-          cacheControl: '3600',
-          upsert: false,
-        });
-
-      if (audioUploadErr) {
-        log(
-          `  ❌ Failed to upload audio "${audio_file}" to "${audioStoragePath}": ${audioUploadErr.message}`
-        );
-        continue;
-      }
+      // -------- Audio: remote URL, or upload to songs bucket --------
+      // Remote rows store the URL directly as song_path (no download).
+      const audioStoragePath = remoteUrl
+        ? remoteUrl
+        : await (async () => {
+            const audioFile = findFile(audio_file, audioFiles);
+            if (!audioFile) {
+              log(`  ⚠️ Audio file not found in upload: ${audio_file}`);
+              return null;
+            }
+            const path =
+              (audio_path && String(audio_path).trim()) ||
+              `imports/${Date.now()}-${audioFile.name}`;
+            const { error: audioUploadErr } = await supabase.storage
+              .from('songs')
+              .upload(path, audioFile, {
+                cacheControl: '3600',
+                upsert: false,
+              });
+            if (audioUploadErr) {
+              log(
+                `  ❌ Failed to upload audio "${audio_file}" to "${path}": ${audioUploadErr.message}`
+              );
+              return null;
+            }
+            return path;
+          })();
+      if (!audioStoragePath) continue;
 
       // -------- Image upload (optional) --------
       let finalImagePath: string | null = null;

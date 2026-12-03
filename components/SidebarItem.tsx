@@ -32,7 +32,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({ icon: Icon, label, act
         text-neutral-400
         py-1
         `,
-        active && 'text-white'
+        active && 'text-[#ff5c93]'
       )}
     >
       <Icon size={26} />

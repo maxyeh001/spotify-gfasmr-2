@@ -22,6 +22,7 @@ export const Player = () => {
       className="
         fixed
         bottom-0
+        max-md:bottom-14
         bg-black
         w-full
         py-2

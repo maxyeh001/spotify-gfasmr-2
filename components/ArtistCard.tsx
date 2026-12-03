@@ -11,6 +11,8 @@ type Artist = {
   avatar_path?: string | null;
 };
 
+// Wide list card (Muse version): icon on the left, name beside it —
+// artists are listed in a wrapping grid, not a horizontal scroll row.
 export function ArtistCard({ artist }: { artist: Artist }) {
   const router = useRouter();
   const avatarUrl = useLoadArtistImage(artist.avatar_path);
@@ -19,22 +21,22 @@ export function ArtistCard({ artist }: { artist: Artist }) {
     <div
       onClick={() => router.push(`/artist/${artist.slug ?? artist.id}`)}
       className="
-        group cursor-pointer rounded-md bg-transparent
-        hover:bg-neutral-400/10 transition
-        p-1.5 flex flex-col gap-y-2
+        group cursor-pointer rounded-md
+        bg-neutral-800/40 hover:bg-neutral-800 transition
+        p-3 flex items-center gap-3
       "
     >
-      <div className="relative aspect-square w-full overflow-hidden rounded-full max-w-[150px] mx-auto">
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
         <Image
           fill
           src={avatarUrl || "/images/liked.png"}
           alt={artist.name}
           className="object-cover"
-          sizes="150px"
+          sizes="56px"
         />
       </div>
 
-      <div className="flex flex-col gap-y-0.5">
+      <div className="flex flex-col gap-y-0.5 min-w-0">
         <p className="text-white font-semibold truncate text-sm">
           {artist.name}
         </p>

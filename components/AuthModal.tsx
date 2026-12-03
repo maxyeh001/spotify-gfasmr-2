@@ -51,7 +51,7 @@ export const AuthModal = () => {
             default: {
               colors: {
                 brand: '#404040',
-                brandAccent: '#1DB954',
+                brandAccent: '#ff5c93',
               },
             },
           },

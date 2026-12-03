@@ -21,7 +21,7 @@ export default async function PlaylistPage({ params }: Params) {
     <div className="bg-neutral-900 rounded-lg h-full w-full overflow-hidden overflow-y-auto">
       {/* Hero header */}
       <div className="relative w-full">
-        <div className="px-6 pt-6 pb-8 flex gap-6 items-end bg-gradient-to-b from-emerald-700/70 to-neutral-900">
+        <div className="px-6 pt-6 pb-8 flex gap-6 items-end bg-gradient-to-b from-[#ff5c93]/40 to-neutral-900">
           <div className="relative h-40 w-40 rounded-md overflow-hidden shadow-xl">
             <Image src={img} alt={playlist.name} fill className="object-cover" />
           </div>

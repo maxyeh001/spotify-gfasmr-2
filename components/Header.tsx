@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({ children, className }) => {
         `
         h-fit 
         bg-gradient-to-b
-        from-emerald-800
+        from-[#4a0e24]
         p-6
     `,
         className

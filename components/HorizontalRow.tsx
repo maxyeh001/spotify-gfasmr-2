@@ -31,10 +31,10 @@ export default function HorizontalRow({
         onClick={() => scroll(-1)}
         className="
           absolute left-0 top-1/2 -translate-y-1/2 z-10
-          hidden md:flex items-center justify-center
+          flex items-center justify-center
           h-8 w-8 rounded-full
-          bg-black/60 text-white
-          opacity-0 group-hover:opacity-100 transition
+          bg-[#ff5c93] text-white shadow-md
+          opacity-100 md:opacity-0 md:group-hover:opacity-100 transition
         "
       >
         <FiChevronLeft size={18} />
@@ -59,10 +59,10 @@ export default function HorizontalRow({
         onClick={() => scroll(1)}
         className="
           absolute right-0 top-1/2 -translate-y-1/2 z-10
-          hidden md:flex items-center justify-center
+          flex items-center justify-center
           h-8 w-8 rounded-full
-          bg-black/60 text-white
-          opacity-0 group-hover:opacity-100 transition
+          bg-[#ff5c93] text-white shadow-md
+          opacity-100 md:opacity-0 md:group-hover:opacity-100 transition
         "
       >
         <FiChevronRight size={18} />

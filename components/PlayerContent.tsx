@@ -234,7 +234,7 @@ export const PlayerContent: React.FC<PlayerContentProps> = ({ song, songUrl }) =
             <MdShuffle
               size={22}
               onClick={() => setShuffle((s) => !s)}
-              className={`cursor-pointer ${shuffle ? 'text-green-500' : 'text-neutral-400 hover:text-white'} transition`}
+              className={`cursor-pointer ${shuffle ? 'text-[#ff5c93]' : 'text-neutral-400 hover:text-white'} transition`}
               title="Shuffle"
             />
             <AiFillBackward
@@ -259,7 +259,7 @@ export const PlayerContent: React.FC<PlayerContentProps> = ({ song, songUrl }) =
             <RepeatIcon
               size={22}
               onClick={cycleRepeat}
-              className={`cursor-pointer ${repeatMode !== 'off' ? 'text-green-500' : 'text-neutral-400 hover:text-white'} transition`}
+              className={`cursor-pointer ${repeatMode !== 'off' ? 'text-[#ff5c93]' : 'text-neutral-400 hover:text-white'} transition`}
               title={repeatMode === 'off' ? 'Repeat Off' : repeatMode === 'all' ? 'Repeat All' : 'Repeat One'}
             />
           </div>
@@ -274,7 +274,7 @@ export const PlayerContent: React.FC<PlayerContentProps> = ({ song, songUrl }) =
               step="0.1"
               value={currentTime}
               onChange={handleSeek}
-              className="w-full accent-green-500"
+              className="w-full accent-[#ff5c93]"
             />
             <span className="text-xs text-neutral-400 w-10">{format(duration)}</span>
           </div>

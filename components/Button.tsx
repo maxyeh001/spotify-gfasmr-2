@@ -16,7 +16,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           `
             w-full
             rounded-full
-            bg-green-500
+            bg-[#ff5c93]
             border
             border-transparent
             px-3 

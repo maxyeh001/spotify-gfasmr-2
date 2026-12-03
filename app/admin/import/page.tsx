@@ -75,7 +75,7 @@ export default function ImportPage() {
             </span>
           )}
           {status === "success" && (
-            <span className="px-2 py-1 text-xs rounded bg-green-600/80">
+            <span className="px-2 py-1 text-xs rounded bg-[#ff5c93]/80">
               Completed
             </span>
           )}
@@ -91,9 +91,9 @@ export default function ImportPage() {
           <div
             className={
               status === "importing"
-                ? "h-2 w-full bg-green-500 animate-pulse"
+                ? "h-2 w-full bg-[#ff5c93] animate-pulse"
                 : status === "success"
-                ? "h-2 w-full bg-green-500"
+                ? "h-2 w-full bg-[#ff5c93]"
                 : status === "error"
                 ? "h-2 w-full bg-red-500"
                 : "h-2 w-0"
@@ -105,7 +105,7 @@ export default function ImportPage() {
         {logs.length > 0 && (
           <div className="flex flex-wrap gap-3 text-xs text-neutral-300">
             <span>{logs.length} log lines</span>
-            <span className="text-green-400">✅ {successCount} success</span>
+            <span className="text-[#ff8fb5]">✅ {successCount} success</span>
             {warnCount > 0 && (
               <span className="text-yellow-300">⚠️ {warnCount} warnings</span>
             )}
@@ -141,8 +141,15 @@ export default function ImportPage() {
             <br />
             <code className="text-[11px]">
               audio_file,image_file,title,artist_name,artist_bio,playlist_name,
-              playlist_position,audio_path,image_path
+              playlist_position,audio_path,image_path,song_path,plays,page_url,tags
             </code>
+            <br />
+            Remote-URL rows: leave <code>audio_file</code> blank and put the
+            full http(s) media URL in <code>song_path</code> — no audio file
+            upload needed. The seed file{' '}
+            <code>data/gfasmr-full-catalog.csv</code> (2,521 tracks, 26
+            artists) is in this format. Rows whose URL is already imported
+            are skipped.
           </p>
         </div>
 
@@ -182,7 +189,7 @@ export default function ImportPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="bg-green-600 hover:bg-green-500 disabled:bg-green-900 px-4 py-2 rounded font-semibold text-sm transition"
+          className="bg-[#ff5c93] hover:bg-[#ff7aa8] disabled:bg-[#7a2b47] px-4 py-2 rounded font-semibold text-sm transition"
         >
           {isLoading ? "Importing…" : "Start Import"}
         </button>

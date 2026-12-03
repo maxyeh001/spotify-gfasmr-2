@@ -10,7 +10,7 @@ const Loading = () => {
       <Triangle
         height="80"
         width="80"
-        color="#1DB954"
+        color="#ff5c93"
         ariaLabel="triangle-loading"
         visible={true}
       />
