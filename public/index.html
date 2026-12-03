@@ -1,1652 +1,1359 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>Girlfriend ASMR</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/style.css" />
-  </head>
-  <body>
-    <div class="app" id="app">
-      <!-- ============ SIDEBAR ============ -->
-      <aside class="sidebar">
-        <div class="side-box brand">
-          <span class="brand-heart">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6 16.6 3 13.3 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.7-3 7-9 11.1z"/></svg>
-          </span>
-          <span>
-            <span class="brand-name">Girlfriend ASMR</span>
-            <span class="brand-sub" style="display:block">soft sounds, just for you</span>
-          </span>
-        </div>
-        <nav class="side-box nav-box" aria-label="Main">
-          <button class="nav-item active" id="navHome" type="button">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3l9-8z"/></svg>
-            Home
-          </button>
-          <button class="nav-item" id="navSearch" type="button">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg>
-            Search
-          </button>
-        </nav>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Girlfriend ASMR — every ASMR girl in one place, browsed by mood." />
+<link rel="icon" href="data:," />
+<title>Girlfriend ASMR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ONE theme: sakura café. Spotify supplies only the layout —
+     sidebar, playlist header, cards, track rows, player bar.
+     Every surface, in light and dark, is pink/plum sakura.
+     ============================================================ */
+  /* Night theme only — deep plum-dark surfaces and dim, muted pinks
+     throughout, made to be easy on the eyes while falling asleep. */
+  :root{
+    color-scheme:dark;
+    --bg:#12060d;
+    --panel:#1d0d16;
+    --main:#1a0a13;
+    --grad1:#2e1421;
+    --grad2:#200d17;
+    --card:#25101b;
+    --card-hover:#2e1622;
+    --ink:#ecd7de;
+    --muted:#b98fa1;
+    --faint:#8a6577;
+    --pink:#b44a6c;
+    --pink-strong:#dd8aa6;
+    --pink-soft:#9c6478;
+    --pink-tint:#351625;
+    --line:#3a1e2d;
+    --field:#21101a;
+    --field-line:#472a3a;
+    --chip:#21101a;
+    --wash:rgba(180,74,108,.10);
+    --wash-strong:rgba(180,74,108,.18);
+    --topbar:rgba(24,10,18,.88);
+    --player-bg:rgba(18,7,13,.96);
+    --range-track:#452736;
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  img{display:block;filter:brightness(.84) saturate(.9)}
+  ::selection{background:var(--pink);color:#fff}
 
-        <section class="side-box library-box" aria-label="Your library">
-          <div class="library-head">
-            <span class="library-title">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a1 1 0 0 1 2 0v14a1 1 0 1 1-2 0V5zm5 0a1 1 0 0 1 2 0v14a1 1 0 1 1-2 0V5zm11.6 2.4l-3.9 13a1 1 0 0 1-1.9-.6l3.9-13a1 1 0 1 1 1.9.6z"/></svg>
-              Your Library
-            </span>
-            <button class="icon-btn" id="createPlaylistBtn" type="button" title="Create playlist" aria-label="Create playlist">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
-            </button>
-          </div>
-          <button class="upload-btn" id="uploadBtnSide" type="button">
-            <span class="dot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-            </span>
-            Upload music
-          </button>
-          <div class="playlist-list" id="playlistList"></div>
-          <p class="side-foot">Tap a playlist to open it. Use the ••• menu on any song to add it to one of your playlists.</p>
-        </section>
-      </aside>
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .petal{position:absolute;top:-20px;width:13px;height:10px;background:var(--pink-soft);border-radius:12px 2px 12px 2px;opacity:.22;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(105vh) translateX(60px) rotate(320deg)}}
+  @media (prefers-reduced-motion: reduce){ .petal{animation:none;display:none} html{scroll-behavior:auto} }
 
-      <!-- ============ MAIN ============ -->
-      <main class="main view-home" id="mainScroll">
-        <div class="mobile-top" id="mobileTop">
-          <button class="mobile-avatar" id="mobileAvatar" type="button" aria-label="Your profile">G</button>
-          <div class="mobile-pills" role="tablist" aria-label="Browse categories">
-            <button class="m-pill active" type="button" data-mpill="all" role="tab" aria-selected="true">All</button>
-            <button class="m-pill" type="button" data-mpill="music" role="tab" aria-selected="false">Music</button>
-            <button class="m-pill" type="button" data-mpill="podcasts" role="tab" aria-selected="false">Podcasts</button>
-            <button class="m-pill" type="button" data-mpill="audiobooks" role="tab" aria-selected="false">Audiobooks</button>
-          </div>
-        </div>
-        <div class="top-stack">
-          <div class="topbar">
-            <div class="search-wrap">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg>
-              <input id="searchInput" type="search" placeholder="What do you want to play?" aria-label="Search songs, artists and playlists" />
-            </div>
-            <button class="top-upload" id="uploadBtnTop" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-              <span>Upload</span>
-            </button>
-          </div>
-          <div class="filter-bar" id="filterBar" aria-label="Sort and filter audios"></div>
-        </div>
-        <div class="content" id="content"></div>
-      </main>
+  /* ---------- App shell (Spotify layout) ---------- */
+  .app{display:grid;grid-template-columns:264px minmax(0,1fr);gap:10px;padding:10px 10px 112px;max-width:1560px;margin:0 auto;align-items:start}
 
-      <!-- ============ PLAYER ============ -->
-      <footer class="player">
-        <div class="now" id="nowPlaying">
-          <div class="now-empty">Pick a song to start listening</div>
-        </div>
-        <div class="controls">
-          <div class="control-row">
-            <button class="ctl" id="shuffleBtn" type="button" title="Shuffle" aria-label="Shuffle">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-            </button>
-            <button class="ctl" id="prevBtn" type="button" title="Previous" aria-label="Previous song">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
-            </button>
-            <button class="play-btn" id="playBtn" type="button" title="Play" aria-label="Play or pause">
-              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg id="pauseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <button class="ctl" id="nextBtn" type="button" title="Next" aria-label="Next song">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
-            </button>
-            <button class="ctl" id="repeatBtn" type="button" title="Repeat" aria-label="Repeat">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-            </button>
-          </div>
-          <div class="progress-row">
-            <span class="time" id="timeCur">0:00</span>
-            <input class="seek" id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek" />
-            <span class="time" id="timeDur">0:00</span>
-          </div>
-        </div>
-        <div class="right-controls">
-          <div class="vol-wrap">
-            <button class="ctl" id="muteBtn" type="button" title="Volume" aria-label="Mute or unmute" style="width:36px;height:36px;min-height:36px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-            <input class="vol" id="volBar" type="range" min="0" max="100" value="80" aria-label="Volume" />
-          </div>
-        </div>
-      </footer>
+  /* Sidebar */
+  .sidebar{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 122px)}
+  .side-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 12px}
+  .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:15px;flex:none}
+  .brand b{font-size:17px;letter-spacing:.01em;line-height:1.15}
+  .brand small{display:block;color:var(--pink-strong);font-weight:700;font-size:11.5px;font-family:"Noto Sans JP",sans-serif;letter-spacing:.14em}
+  .nav a{display:flex;align-items:center;gap:14px;padding:9px 10px;color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;border-radius:9px}
+  .nav a:hover{color:var(--ink);background:var(--wash)}
+  .nav a.on{color:var(--pink-strong);background:var(--pink-tint)}
+  .nav a .ic{width:22px;text-align:center;font-size:17px;flex:none}
+  .library{flex:1;min-height:0;display:flex;flex-direction:column}
+  .library h3{margin:2px 8px 4px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}
+  .library h3 span{font-family:"Noto Sans JP",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--pink-strong)}
+  .lib-list{overflow-y:auto;min-height:0;padding-right:2px}
+  .lib-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;text-align:left;padding:7px 8px;border-radius:9px;min-height:56px}
+  .lib-item:hover{background:var(--wash)}
+  .lib-item.active{background:var(--pink-tint)}
+  .lib-item img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:var(--pink-tint)}
+  .lib-item b{font-size:14.5px;display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lib-item small{color:var(--muted);font-size:12.5px;font-weight:700}
+  .lib-item small .age{color:var(--pink-strong)}
+  .lib-item .txt{min-width:0}
 
-      <div class="mini-player" id="miniPlayer" aria-label="Now playing"></div>
-      <div id="npRoot"></div>
+  /* Main */
+  .main{background:linear-gradient(180deg,var(--grad1) 0,var(--grad2) 250px,var(--main) 440px);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+  .topbar{position:sticky;top:10px;z-index:20;display:flex;gap:10px;align-items:center;padding:12px 20px;background:var(--topbar);backdrop-filter:blur(10px)}
+  .search{flex:1;max-width:460px;display:flex;align-items:center;gap:9px;background:var(--field);border:1px solid var(--field-line);border-radius:999px;padding:0 16px;min-height:44px}
+  .search:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px var(--wash-strong)}
+  .search span{color:var(--pink-strong);font-size:16px}
+  .search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:14.5px;min-width:0}
+  .search input::placeholder{color:var(--faint)}
+  .top-jp{margin-left:auto;font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);font-weight:700;letter-spacing:.3em;font-size:12px;white-space:nowrap}
 
-      <!-- ============ MOBILE BOTTOM TABS (shown only on small screens) ============ -->
-      <nav class="mobile-tabs" aria-label="Mobile navigation" style="min-height:70px">
-        <button class="mobile-tab active" id="mNavHome" type="button" aria-label="Home">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3l9-8z"/></svg>
-          Home
-        </button>
-        <button class="mobile-tab" id="mNavSearch" type="button" aria-label="Search">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg>
-          Search
-        </button>
-        <button class="mobile-tab" id="mNavLibrary" type="button" aria-label="Your Library">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a1 1 0 0 1 2 0v14a1 1 0 1 1-2 0V5zm5 0a1 1 0 0 1 2 0v14a1 1 0 1 1-2 0V5zm11.6 2.4l-3.9 13a1 1 0 0 1-1.9-.6l3.9-13a1 1 0 1 1 1.9.6z"/></svg>
-          Your Library
-        </button>
-        <button class="mobile-tab" id="mNavPremium" type="button" aria-label="Premium">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg>
-          Premium
-        </button>
-        <button class="mobile-tab" id="mNavCreate" type="button" aria-label="Create playlist">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
-          Create
-        </button>
+  .hero-head{display:flex;gap:22px;align-items:flex-end;padding:26px 24px 22px}
+  .hero-head img.art{width:188px;height:188px;object-fit:cover;border-radius:12px;box-shadow:0 14px 36px rgba(120,40,66,.28);flex:none}
+  .hero-head .kicker{font-size:13px;font-weight:900;letter-spacing:.04em}
+  .hero-head .kicker span{font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
+  h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.02;margin:6px 0 10px;letter-spacing:-.01em;color:var(--ink)}
+  .hero-meta{color:var(--muted);font-size:14px;font-weight:700;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .hero-meta .who{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+  .hero-meta .who i{width:22px;height:22px;border-radius:50%;background:var(--pink);display:inline-grid;place-items:center;font-style:normal;font-size:12px}
+  .hero-sub{color:var(--muted);margin:8px 0 0;max-width:560px;font-size:15px}
+
+  .content{padding:6px 24px 30px}
+  section{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  h2{font-size:23px;margin:0;font-weight:900;letter-spacing:-.01em}
+  h2 .jp{font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--pink-strong);letter-spacing:.18em;margin-left:9px}
+  .sec-note{color:var(--muted);margin:5px 0 0;font-size:14px;max-width:640px}
+  .show-all-link{background:none;border:none;color:var(--muted);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .show-all-link:hover{color:var(--pink-strong);text-decoration:underline}
+
+  /* Quick-pick cards (Spotify "jump back in") */
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .quick-card{display:flex;align-items:center;gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:left;padding:0;min-height:64px;transition:background .15s,border-color .15s;box-shadow:0 3px 10px rgba(120,40,66,.07)}
+  .quick-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .quick-card img{width:64px;height:64px;object-fit:cover;object-position:top center;flex:none}
+  .quick-card b{flex:1;padding:0 12px;font-size:15px;line-height:1.25}
+  .quick-card b small{display:block;color:var(--pink-strong);font-weight:700;font-size:12px}
+  .quick-card .qp{width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:15px;margin-right:10px;opacity:0;transform:translateY(3px);transition:.15s;flex:none;display:grid;place-items:center;box-shadow:0 6px 16px rgba(120,40,66,.35)}
+  .quick-card:hover .qp,.quick-card:focus-visible .qp{opacity:1;transform:none}
+
+  /* Artist cards */
+  .artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:16px}
+  .artist-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative;transition:background .15s,border-color .15s;text-align:left;width:100%;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .artist-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .artist-card img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--pink-tint);box-shadow:0 8px 22px rgba(120,40,66,.18)}
+  .artist-card h3{margin:12px 0 2px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .artist-card h3 .age{color:var(--pink-strong);font-weight:900}
+  .artist-card p{margin:0;color:var(--muted);font-size:13.5px;font-weight:700}
+  .artist-card p .age{color:var(--pink-strong)}
+  .artist-card .ap{position:absolute;right:14px;bottom:64px;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:17px;display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.15s;box-shadow:0 8px 18px rgba(120,40,66,.4)}
+  .artist-card:hover .ap,.artist-card:focus-visible .ap{opacity:1;transform:none}
+
+  /* Track list */
+  .track-head{display:flex;gap:18px;align-items:center;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .track-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--pink-tint);flex:none}
+  .track-head .th-txt{min-width:0;flex:1}
+  .track-head h3{margin:0;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
+  .big-play{width:56px;height:56px;border-radius:50%;background:var(--pink);border:none;color:#fff;font-size:21px;flex:none;display:grid;place-items:center;box-shadow:0 8px 20px rgba(120,40,66,.35)}
+  .big-play:hover{background:var(--pink-strong);transform:scale(1.04)}
+  .thead,.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 52px 40px;gap:12px;align-items:center;padding:0 12px}
+  .thead{color:var(--muted);font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:8px;margin-top:14px}
+  .thead .r,.trow .r{text-align:right}
+  .trow{width:100%;background:none;border:none;text-align:left;border-radius:9px;min-height:56px;padding-top:6px;padding-bottom:6px;cursor:pointer}
+  .trow:hover{background:var(--wash)}
+  .trow .num{color:var(--muted);font-size:14.5px;font-weight:700;text-align:center}
+  .trow .tt{min-width:0}
+  .trow .tt b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trow .tt small{color:var(--muted);font-size:13px;font-weight:700}
+  .trow .plays{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+  .trow .dur{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+  .trow .like{background:none;border:none;font-size:16px;color:var(--faint);min-height:40px}
+  .trow .like.on{color:var(--pink)}
+  .trow.now .tt b{color:var(--pink-strong)}
+  .trow.now .num{color:var(--pink-strong)}
+  .bars{display:none;gap:2px;align-items:flex-end;height:14px;justify-content:center}
+  .bars i{width:3px;background:var(--pink);height:5px;border-radius:2px}
+  .trow.now .bars{display:flex}
+  .trow.now .bars i{animation:bounce .6s ease-in-out infinite alternate}
+  .trow.now .bars i:nth-child(2){animation-delay:.15s}.trow.now .bars i:nth-child(3){animation-delay:.3s}
+  .trow.now .numtxt{display:none}
+  @keyframes bounce{from{height:4px}to{height:14px}}
+  .list-more{margin:16px auto 0;display:block;background:var(--card);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:800;border-radius:999px;padding:11px 22px}
+  .list-more:hover{background:var(--pink-tint)}
+  .empty-note{color:var(--muted);padding:18px 4px;font-size:15px}
+
+  /* Tag filter system (from the original site): dropdown panel,
+     AND-stacked tags, live match count, removable pink pills */
+  .tagbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .tag-toggle{background:var(--card);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:900;border-radius:999px;padding:10px 18px;font-size:14px;min-height:44px}
+  .tag-toggle:hover{background:var(--pink-tint)}
+  .tag-toggle .badge{background:var(--pink);color:#fff;border-radius:999px;font-size:12px;padding:2px 8px;margin-left:4px}
+  .tag-pills{display:flex;gap:7px;flex-wrap:wrap}
+  .tag-pill{display:inline-flex;align-items:center;gap:7px;background:var(--pink);color:#fff;border-radius:999px;padding:6px 8px 6px 13px;font-size:13px;font-weight:800}
+  .tag-pill button{background:rgba(255,255,255,.22);border:none;color:#fff;width:20px;height:20px;border-radius:50%;font-size:13px;line-height:1;display:grid;place-items:center;padding:0}
+  .tag-pill button:hover{background:rgba(255,255,255,.4)}
+  .tag-panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .tag-panel-head{font-size:14px;color:var(--muted)}
+  .tag-panel-head b{color:var(--ink);font-size:15px}
+  .tag-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;max-height:264px;overflow-y:auto;padding-right:2px}
+  .tag-chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;min-height:34px}
+  .tag-chip:hover{border-color:var(--pink-soft);background:var(--card-hover)}
+  .tag-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .tag-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  #tagMatchCount{color:var(--pink-strong);font-weight:900;font-size:14px}
+  .tag-foot-btns{display:flex;gap:8px}
+  #tagClear{background:none;border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:800;border-radius:999px;padding:9px 16px;min-height:40px}
+  #tagClear:hover{background:var(--pink-tint)}
+  #tagDone{background:var(--pink);border:none;color:#fff;font-weight:900;border-radius:999px;padding:9px 20px;min-height:40px}
+  #tagDone:hover{background:var(--pink-strong)}
+  footer a{color:var(--pink-strong);font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  /* Mood chips */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 2px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px;min-height:36px}
+  .chip:hover{border-color:var(--pink-soft);background:var(--card-hover)}
+  .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+
+  /* Anime girl cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:9px;transition:background .15s,border-color .15s;position:relative;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .card.hidden{display:none}
+  .card figure{margin:0;position:relative}
+  .card figure>img{width:100%;height:250px;object-fit:cover;object-position:top center;border-radius:10px}
+  .age-badge{position:absolute;left:10px;bottom:10px;background:rgba(70,34,47,.82);color:#fff;font-size:12.5px;font-weight:900;padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+  .age-badge span{color:var(--pink-soft)}
+  .heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(70,34,47,.55);font-size:17px;display:grid;place-items:center;color:#e3bfcc}
+  .heart.on{color:var(--pink-soft)}
+  .card .gp{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:17px;display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.15s;box-shadow:0 8px 18px rgba(120,40,66,.4)}
+  .card:hover .gp,.card:focus-within .gp{opacity:1;transform:none}
+  .name-row{display:flex;align-items:center;gap:11px}
+  .mini-face{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;flex:none}
+  .name-row h3{margin:0;font-size:19px;line-height:1.1}
+  .name-row h3 .age{color:var(--pink-strong);font-size:15px;font-weight:900;margin-left:5px}
+  .name-row p{margin:1px 0 0;color:var(--muted);font-family:"Noto Sans JP",sans-serif;font-size:12.5px;font-weight:700}
+  .desc{color:var(--muted);margin:0;font-size:14px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap}
+  .meta span{background:var(--pink-tint);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink)}
+  .meta span.age-chip{background:var(--pink);color:#fff}
+  .line-box{background:var(--card-hover);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
+  .line-box b{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--pink-strong);margin-bottom:3px}
+  .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+  .btn-primary{flex:1;background:var(--pink);color:#fff;border:none;border-radius:999px;font-weight:900;padding:11px 14px;font-size:14px;min-height:44px}
+  .btn-primary:hover{background:var(--pink-strong)}
+  .btn-ghost{background:none;border:1px solid var(--pink-soft);border-radius:999px;font-weight:800;padding:10px 14px;color:var(--pink-strong);min-height:44px}
+  .btn-ghost:hover{background:var(--pink-tint)}
+
+  /* Themes = playlist rows */
+  .themes{display:flex;flex-direction:column;margin-top:12px}
+  .theme{display:flex;gap:14px;align-items:center;background:none;border:none;border-radius:10px;padding:10px;text-align:left;width:100%}
+  .theme:hover{background:var(--wash)}
+  .theme img{width:56px;height:56px;border-radius:10px;object-fit:cover;object-position:top center;flex:none}
+  .theme h3{margin:0;font-size:16px}
+  .theme p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .theme .go{margin-left:auto;color:var(--pink-strong);font-size:20px;flex:none;padding-right:6px}
+
+  footer{color:var(--faint);font-size:13px;text-align:center;margin-top:40px}
+
+  /* ---------- Player bar ---------- */
+  .player{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--player-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) minmax(180px,1fr);gap:14px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .p-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .p-left img{width:56px;height:56px;border-radius:8px;object-fit:cover;object-position:top center;flex:none;background:var(--pink-tint)}
+  .p-left .pt{min-width:0}
+  .p-left b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-left p{margin:1px 0 0;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-center{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+  .p-controls{display:flex;align-items:center;gap:8px}
+  .p-controls button{background:none;border:none;color:var(--muted);font-size:17px;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:50%}
+  .p-controls button:hover{color:var(--pink-strong)}
+  #playBtn{background:var(--pink);color:#fff;width:44px;height:44px;font-size:16px;box-shadow:0 6px 16px rgba(120,40,66,.35)}
+  #playBtn:hover{background:var(--pink-strong);color:#fff}
+  .p-progress{display:flex;align-items:center;gap:9px;width:100%;max-width:560px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:var(--range-track);outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #351625}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #351625;border-radius:50%;background:var(--pink)}
+  #seek{flex:1}
+  .p-right{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  #nextLineBtn{background:var(--pink-tint);border:1px solid var(--line);color:var(--pink-strong);font-weight:800;font-size:13px;border-radius:999px;padding:9px 14px;min-height:40px}
+  #nextLineBtn:hover{background:var(--wash-strong)}
+  #vol{width:90px}
+  .vol-ic{color:var(--muted);font-size:15px}
+
+
+  /* ===== Version Two — Spotify shelves, slim header ===== */
+  .topbar{padding:8px 14px;gap:8px;flex-wrap:wrap}
+  .topbar .search{max-width:520px;min-height:40px;padding:0 14px}
+  .pill-btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px;white-space:nowrap}
+  .pill-btn:hover{border-color:var(--pink-soft);color:var(--pink-strong)}
+  .pill-btn[aria-expanded="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .sort-select{background:var(--field);color:var(--ink);border:1px solid var(--field-line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;min-height:40px}
+  .more-panel{margin:0 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  .more-panel .title-search{margin-top:0}
+  .more-panel .filters{margin-top:12px}
+  .more-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-strong);font-weight:900;margin:12px 0 4px}
+  .hero-compact{padding:18px 24px 6px;align-items:center}
+  .hero-compact img.art{width:104px;height:104px;border-radius:50%}
+  .hero-compact h1{font-size:clamp(30px,4vw,44px)}
+  .shelf{margin-top:26px}
+  .shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .shelf-head h3{font-size:20px;margin:0;font-weight:900}
+  .shelf-head h3 .jp{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
+  .see-all{background:none;border:none;color:var(--muted);font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  .see-all:hover{color:var(--pink-strong);text-decoration:underline}
+  .shelf-row{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--pink-soft) transparent}
+  .shelf-row::-webkit-scrollbar{height:6px}.shelf-row::-webkit-scrollbar-thumb{background:var(--range-track);border-radius:99px}
+  .shelf-card{flex:0 0 148px;width:148px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;position:relative}
+  .shelf-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .shelf-card img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--pink-tint)}
+  .shelf-card b{display:block;margin-top:10px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shelf-card b .age{color:var(--pink-strong)}
+  .shelf-card small{color:var(--muted);font-weight:700;font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shelf-card .ap{position:absolute;right:10px;top:96px;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;border:none;display:grid;place-items:center;opacity:0;transform:translateY(4px);transition:.15s}
+  .shelf-card:hover .ap,.shelf-card:focus-visible .ap{opacity:1;transform:none}
+  .browse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  .browse-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%;position:relative}
+  .browse-card:hover{background:var(--card-hover)}
+  .browse-card img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--pink-tint)}
+  .browse-card h3{margin:10px 0 2px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browse-card h3 .age{color:var(--pink-strong)}
+  .browse-card p{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+  .fav-note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  @media(max-width:900px){.browse-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.browse-grid{grid-template-columns:repeat(2,1fr)}.shelf-card{flex-basis:132px;width:132px}.topbar .search{max-width:none;flex:1 1 100%}}
+
+  /* ---------- Artist page (Spotify-style) ---------- */
+  .av-top{padding:14px 20px 0}
+  .back-btn{background:var(--card);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:800;border-radius:999px;padding:9px 18px;min-height:40px;font-size:14px}
+  .back-btn:hover{background:var(--pink-tint)}
+  .av-head img.art{border-radius:50%}
+  .av-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .av-controls .btn-ghost{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .bio-text{color:var(--muted);font-size:15px;max-width:660px;margin:10px 0 0}
+  .social-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .social-slot{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--field-line);color:var(--faint);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;min-height:44px}
+  .social-slot small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-soft)}
+  .rec-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+  .rec-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;width:100%;transition:background .15s,border-color .15s;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .rec-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .rec-card img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--pink-tint)}
+  .rec-card h3{margin:12px 0 2px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-card p{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+  .rec-card p.shared{color:var(--pink-strong);font-size:12.5px;margin-top:4px}
+
+  /* ---------- Tags page ---------- */
+  .tags-search{display:flex;align-items:center;gap:9px;background:var(--field);border:1px solid var(--field-line);border-radius:999px;padding:0 16px;min-height:44px;max-width:460px;margin-top:16px}
+  .tags-search:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px var(--wash-strong)}
+  .tags-search span{color:var(--pink-strong)}
+  .tags-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:14.5px;min-width:0}
+  .tags-search input::placeholder{color:var(--faint)}
+  .tags-page-panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .tags-page-panel .tag-chips{max-height:none;overflow:visible;margin-top:14px;gap:9px}
+  .tags-page-panel .tag-chip{padding:9px 15px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+  .tags-page-panel .tag-chip .cnt{font-size:12px;font-weight:800;opacity:.75;font-variant-numeric:tabular-nums}
+  .tags-page-panel .tag-chip[aria-pressed="true"] .cnt{opacity:.9}
+  .tags-selected{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;min-height:36px}
+  .tags-selected .lbl{color:var(--muted);font-size:13.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .tags-empty{color:var(--muted);font-size:14.5px;padding:10px 2px}
+  .title-search{display:flex;align-items:center;gap:9px;background:var(--field);border:1px solid var(--field-line);border-radius:999px;padding:0 16px;min-height:48px;margin-top:14px}
+  .title-search:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px var(--wash-strong)}
+  .title-search span{color:var(--pink-strong);font-size:16px}
+  .title-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:15px;min-width:0}
+  .title-search input::placeholder{color:var(--faint)}
+  .title-search button{background:none;border:none;color:var(--pink-strong);font-weight:800;font-size:13px;padding:6px 4px;display:none}
+
+  @media(max-width:1020px){ .quick{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr;padding-bottom:150px}
+    .sidebar{position:static;height:auto}
+    .library{display:none}
+    .hero-head img.art{width:132px;height:132px}
+    .player{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+    .p-center{grid-column:1/-1;grid-row:2}
+    .p-right{display:none}
+    .thead .plays-h{display:none}
+    .thead,.trow{grid-template-columns:30px minmax(0,1fr) 52px 40px}
+    .trow .plays{display:none}
+    .top-jp{display:none}
+  }
+  @media(max-width:560px){ .quick{grid-template-columns:1fr} .content{padding:6px 16px 26px} .hero-head{padding:20px 16px 18px} }
+
+  /* ===== Rebuild v3: soft pink placeholders while portraits load =====
+     Every portrait sits on a rose gradient tile, so a loading or slow
+     image is a soft pink tile — never a blank dark circle. */
+  .shelf-card img,.browse-card img,.rec-card img,.artist-card img,.lib-item img,.track-head img,.p-left img,.quick-card img,.theme img,.hero-head img.art,.card figure>img,.mini-face{
+    background:linear-gradient(135deg,#6b3049 0%,#47203a 55%,#351625 100%);
+  }
+  .load-note{color:var(--muted);padding:18px 4px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="petals" aria-hidden="true" id="petals"></div>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="side-panel">
+      <div class="brand"><span class="dot">🌸</span><b>Girlfriend ASMR<small>ガールフレンド ASMR</small></b></div>
+      <nav class="nav" aria-label="Main">
+        <a href="#top" class="on"><span class="ic">⌂</span> Home</a>
+        <a href="#asmr-h"><span class="ic">♡</span> ASMR girls</a>
+        <a href="#tracks-h"><span class="ic">♪</span> Tracks</a>
+        <a href="#" id="navTags"><span class="ic">#</span> Tags</a>
+        <a href="#themes-h"><span class="ic">☰</span> Tonight's themes</a>
       </nav>
     </div>
+    <div class="side-panel library">
+      <h3>Your Library <span>アーティスト</span></h3>
+      <div class="lib-list" id="libList"></div>
+    </div>
+  </aside>
 
-    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" multiple class="hidden" />
-    <div id="menuRoot"></div>
-    <div id="modalRoot"></div>
-    <div class="toast" id="toast" role="status"></div>
-    <audio id="audio" preload="none"></audio>
+  <!-- ============ MAIN ============ -->
+  <div class="main" id="top">
+    <div class="topbar">
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles, artists, tags…" aria-label="Search by track title, artist and tags"></label>
+      <button class="pill-btn" id="tagToggle" type="button">🏷 Tags <span id="tagBadge"></span></button>
+      <button class="pill-btn" id="moreFiltersBtn" type="button" aria-expanded="false" aria-controls="moreFiltersPanel">More filters ▾</button>
+      <label style="display:flex;align-items:center;gap:6px"><span style="font-size:12px;color:var(--muted);font-weight:800">SORT</span><select id="sortSelect" class="sort-select" aria-label="Sort artists"><option value="popular">Most popular</option><option value="tracks">Most tracks</option><option value="plays">Most played</option><option value="az">A–Z</option></select></label>
+    </div>
+    <div id="moreFiltersPanel" class="more-panel" hidden>
+      <p class="more-label" style="margin-top:0">Search by title</p>
+      <label class="title-search"><span>⌕</span><input id="titleSearchInput" type="search" placeholder="Search by title — e.g. sleepy girlfriend, mommy, good boy…" aria-label="Search tracks by title"><button type="button" id="titleSearchClear">Clear ✕</button></label>
+      <div class="tag-pills" id="tagPills" aria-live="polite" style="margin-top:10px"></div>
+      <p class="more-label">Mood — anime companions</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by mood" style="margin:6px 0 0">
+        <button class="chip" data-filter="all" aria-pressed="true">All girls</button>
+        <button class="chip" data-filter="sweet" aria-pressed="false">Sweet</button>
+        <button class="chip" data-filter="shy" aria-pressed="false">Shy &amp; soft</button>
+        <button class="chip" data-filter="playful" aria-pressed="false">Playful</button>
+        <button class="chip" data-filter="calm" aria-pressed="false">Calm</button>
+        <button class="chip" data-filter="cool" aria-pressed="false">Cool</button>
+      </div>
+      <p class="fav-note" style="margin-top:10px">Tags open the full Tags page. Mood chips filter the “Start here — your companions” shelf below.</p>
+    </div>
 
-    <script src="assets/artists.js"></script>
-    <script>
-    "use strict";
-    /* Data (GRADS, songs, playlists, liked): see assets/artists.js — loaded before this script. */
+    <div id="homeView">
+    <header class="hero-head hero-compact">
+      <img class="art" src="assets/hero3.webp" alt="Six anime girlfriend characters smiling together in a cozy Tokyo café with cherry blossoms outside">
+      <div>
+        <div class="kicker">Playlist <span>プレイリスト</span></div>
+        <h1>Girlfriend ASMR</h1>
+        <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
+        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">522 artists • 27,547 tracks</span> • <span>さくら カフェ</span></p>
+        
+      </div>
+    </header>
 
-    /* view: {type:'home'|'playlist'|'artist'|'search'|'library'|'filter'|'premium', id?, name?, query?} */
-    var view = { type:"home" };
-    var mobilePill = "all"; /* All / Music / Podcasts / Audiobooks chip on mobile home */
-    var searchTab = "all";  /* All / Songs / Artists / Playlists result tabs */
-    var libraryChip = "all"; /* All / Playlists / Artists / Songs library filter */
-    var npOpen = false;     /* full Now Playing overlay */
-    function greetingText(){
-      var h = new Date().getHours();
-      return (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", lovely";
-    }
-    /* ---------- Filters (GWASI-style) ---------- */
-    /* FILTERS list: see assets/artists.js */
-    var activeFilters = []; /* stacked filters — a song must match ALL of them */
-    var sortMode = "new";    /* 'new' = library order, 'top' = most plays first */
-    var homeAllSongs = false; /* home shows the first 100 songs until "Show all" is tapped */
-    var filterDropdownOpen = false; /* the Filters button opens a floating panel over the songs; there is no pill row in the bar itself */
-    var filterDropdownBound = false; /* global outside-click / Escape handlers are bound once */
-    function parsePlays(s){ var n = parseInt(String(s && s.plays || "").replace(/[^0-9]/g,""), 10); return isFinite(n) ? n : 0; }
-    function songMatchesFilter(s, f){
-      if (!f) return true;
-      if (f === "Audio") return true;
-      if (f === "Popular") return parsePlays(s) >= 40000;
-      if (f === "Long audios") return s.dur != null && s.dur >= 1200;
-      if (f === "Short audios") return s.dur != null && s.dur < 600;
-      return !!(s.tags && s.tags.indexOf(f) >= 0);
-    }
-    function filterCount(f){ return songs.filter(function(s){ return songMatchesFilter(s, f); }).length; }
-    function isFilterActive(f){ return activeFilters.indexOf(f) >= 0; }
-    function songMatchesAllFilters(s){
-      for (var i = 0; i < activeFilters.length; i++){ if (!songMatchesFilter(s, activeFilters[i])) return false; }
-      return true;
-    }
-    function activeMatchedCount(){ return songs.filter(function(s){ return songMatchesAllFilters(s); }).length; }
-    function activeFilterLabel(){ return activeFilters.join(" + "); }
-    function applySort(list){
-      var out = list.slice();
-      if (sortMode === "top") out.sort(function(a,b){ return parsePlays(b) - parsePlays(a); });
-      return out;
-    }
-    function pillHTML(f, attr){
-      var on = isFilterActive(f);
-      return '<button class="filter-pill' + (on ? " active" : "") + '" type="button" ' + attr + '="' + esc(f) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(f) + ' <span class="count">' + filterCount(f) + '</span></button>';
-    }
-    function activePillHTML(f){
-      return '<button class="filter-pill active" type="button" data-filter="' + esc(f) + '" aria-pressed="true" title="Remove the ' + esc(f) + ' filter">' + esc(f) + ' <span class="count">' + filterCount(f) + '</span> <span aria-hidden="true">✕</span></button>';
-    }
-    function toggleFilter(f, keepOpen){
-      var bodyEl = document.querySelector(".filter-dropdown-body");
-      var savedScroll = bodyEl ? bodyEl.scrollTop : 0;
-      var idx = activeFilters.indexOf(f);
-      if (idx >= 0) activeFilters.splice(idx, 1); else activeFilters.push(f);
-      view = activeFilters.length ? { type:"filter" } : { type:"home" };
-      filterDropdownOpen = !!keepOpen;
-      render();
-      if (keepOpen){
-        var newBody = document.querySelector(".filter-dropdown-body");
-        if (newBody) newBody.scrollTop = savedScroll;
+    <div class="content">
+      <section aria-labelledby="quick-h" style="margin-top:8px">
+        <div class="sec-head"><h2 id="quick-h">Picked for you <span class="jp">おすすめ</span></h2></div>
+        <p class="fav-note">Jump back in — your companions and tonight&rsquo;s favourites, up top where they belong.</p>
+        <div class="quick" id="quick"></div>
+        <div class="shelf" style="margin-top:18px"><div class="shelf-head"><h3>Favourites right now</h3><button class="see-all" type="button" data-seeall="popular">See all</button></div><div class="shelf-row" id="favRow"></div></div>
+      </section>
+
+      <section aria-labelledby="asmr-h">
+        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 522 →</button></div>
+        <p class="sec-note">One unified browse — anime companions and the real voices together. Shelves are grouped by vibe and tag, sorted with the control in the top bar. Tap a portrait for her page, tap ▶ to play her top track.</p>
+        <div id="shelves"></div>
+        <div id="browseAll" hidden>
+          <div class="sec-head" style="margin-top:22px"><h2 style="font-size:20px">Browse all ASMR girls</h2><button class="see-all" type="button" id="browseClose">Close ✕</button></div>
+          <p class="sec-note" id="browseCount"></p>
+          <div class="browse-grid" id="browseGrid"></div>
+          <button class="list-more" id="browseMore" type="button">Show more</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="tracks-h">
+        <div class="sec-head"><h2 id="tracks-h">Tracks <span class="jp">トラック</span></h2></div>
+        <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
+        <div class="track-head">
+          <img id="thArt" src="assets/f3-angelfaceva.webp" alt="">
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 522 artists</p></div>
+          <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
+        </div>
+        <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
+        <div id="trackRows"></div>
+        <button class="list-more" id="showAllBtn" type="button" style="display:none">Show all</button>
+      </section>
+
+      <section aria-labelledby="themes-h">
+        <div class="sec-head"><h2 id="themes-h">Tonight's themes <span class="jp">今夜のテーマ</span></h2></div>
+        <p class="sec-note">Tap a theme and it loads that girl in the player below, ready to play.</p>
+        <div class="themes" id="themes"></div>
+      </section>
+
+      <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span></footer>
+    </div>
+    </div><!-- #homeView -->
+
+    <!-- ============ ARTIST PAGE (Spotify-style) ============ -->
+    <div id="artistView" hidden>
+      <div class="av-top"><button class="back-btn" id="avBack" type="button">← Back to browse</button></div>
+      <header class="hero-head av-head">
+        <img class="art" id="avArt" src="assets/f3-angelfaceva.webp" alt="">
+        <div>
+          <div class="kicker">Artist <span>アーティスト</span></div>
+          <h1 id="avName"></h1>
+          <p class="hero-meta" id="avMeta"></p>
+        </div>
+      </header>
+      <div class="content">
+        <div class="av-controls">
+          <button class="big-play" id="avPlay" type="button" aria-label="Play this artist's top track">▶</button>
+          <span style="color:var(--muted);font-size:14px;font-weight:700">Her real recordings, right here</span>
+        </div>
+        <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
+        <div id="avRows"></div>
+        <button class="list-more" id="avMore" type="button" style="display:none">Show all</button>
+
+        <section aria-labelledby="avAboutH">
+          <div class="sec-head"><h2 id="avAboutH">About <span class="jp">プロフィール</span></h2></div>
+          <p class="bio-text" id="avBio"></p>
+          <div class="social-row" id="avSocials"></div>
+        </section>
+
+        <section aria-labelledby="avRecH">
+          <div class="sec-head"><h2 id="avRecH">More like her <span class="jp">おすすめ</span></h2></div>
+          <div class="rec-row" id="avRecs"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ TAGS PAGE ============ -->
+    <div id="tagsView" hidden>
+      <div class="av-top"><button class="back-btn" id="tagsBack" type="button">← Back to browse</button></div>
+      <header class="hero-head">
+        <div>
+          <div class="kicker">Tags <span>タグ</span></div>
+          <h1>Browse by tags</h1>
+          <p class="hero-sub">Every tag in the catalog, all in one place. Pick as many as you like — a track has to match <b>all</b> of them to stay in the results. Stack tags to narrow it down.</p>
+          <p class="hero-meta" id="tagsMeta"></p>
+        </div>
+      </header>
+      <div class="content">
+        <label class="tags-search"><span>⌕</span><input id="tagSearch" type="search" placeholder="Search tags…" aria-label="Search tags"></label>
+
+        <div class="tags-selected" id="tagsSelectedWrap"><span class="lbl">Selected</span><div class="tag-pills" id="tagPillsPage" aria-live="polite"></div></div>
+
+        <div class="tags-page-panel">
+          <div class="tag-panel-head"><b id="tagsCountHead">All tags</b> — tap a tag to add or remove it.</div>
+          <div class="tag-chips" id="tagChips" role="group" aria-label="Filter tracks by tag"></div>
+          <p class="tags-empty" id="tagSearchEmpty" hidden>No tags match that search.</p>
+          <div class="tag-panel-foot">
+            <span id="tagMatchCount" aria-live="polite"></span>
+            <span class="tag-foot-btns"><button id="tagClear" type="button">Clear all</button><button id="tagDone" type="button">See results ↓</button></span>
+          </div>
+        </div>
+
+        <section aria-labelledby="tagResultsH" id="tagResultsSection">
+          <div class="sec-head"><h2 id="tagResultsH">Matching tracks <span class="jp">トラック</span></h2></div>
+          <p class="sec-note" id="tagResultsSub">Pick a tag above to start — or browse the most-played tracks below.</p>
+          <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
+          <div id="tagPageRows"></div>
+          <button class="list-more" id="tagPageMore" type="button" style="display:none">Show all</button>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PLAYER ============ -->
+<div class="player" id="player" aria-live="polite">
+  <div class="p-left">
+    <img id="pFace" src="assets/f3-angelfaceva.webp" alt="">
+    <div class="pt"><b id="pName">Nothing playing yet</b><p id="pLine">Pick a track or a girl to start listening</p></div>
+  </div>
+  <div class="p-center">
+    <div class="p-controls">
+      <button id="prevBtn" type="button" aria-label="Previous">⏮</button>
+      <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
+      <button id="nextBtn" type="button" aria-label="Next">⏭</button>
+    </div>
+    <div class="p-progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+  </div>
+  <div class="p-right">
+    <button id="nextLineBtn" type="button" style="display:none">Next line →</button>
+    <span class="vol-ic" aria-hidden="true">🔊</span>
+    <input type="range" id="vol" min="0" max="100" value="90" aria-label="Volume">
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script src="assets/lib-v3/meta.js"></script>
+<script>
+/* ================= Anime girls (all adults, ages 18–25) ================= */
+var GIRLS = [
+  { id:"yuki", name:"Yuki", age:20, jp:"ゆき • Snow", vibe:"shy", tag:"Shy & Soft", img:"assets/g3-yuki.webp",
+    desc:"The quiet snow girl. She whispers, blushes easily, and stays close on cold, lonely nights.",
+    traits:["Soft & quiet","Slow & gentle","Best for sleep"],
+    theme:"Snowy Night Whispers", themeDesc:"Under a blanket, window frosted, her voice barely above a whisper.",
+    lines:["It's snowing outside... stay warm with me, okay? Just listen to my breathing.","You don't have to talk. I'll stay right here until you fall asleep.","I made you hot cocoa. Two hands, please — it's warm, just like you."] },
+  { id:"sakura", name:"Sakura", age:21, jp:"さくら • Cherry Blossom", vibe:"sweet", tag:"Sweet & Cheerful", img:"assets/g3-sakura.webp",
+    desc:"Pure sunshine in twin-tails. She greets you at the door, feeds you snacks, and giggles at everything.",
+    traits:["Warm hellos","Welcome home","Cuddles & snacks"],
+    theme:"Cheerful Welcome Home", themeDesc:"Door opens, arms open — the happiest hello after a long day.",
+    lines:["Okaeri! I missed you all day. Come here, let me hug the tired right out of you.","I saved you the strawberry cake! Okay... I ate one bite. But the rest is yours!","Your smile is my favorite thing. I waited all day just to see it."] },
+  { id:"aiko", name:"Aiko", age:24, jp:"あいこ • Beloved Child", vibe:"sweet", tag:"Sweet & Caring", img:"assets/g3-aiko.webp",
+    desc:"The caring girlfriend. She notices when you're tired before you do, and takes care of everything.",
+    traits:["Gentle care","Comforting","Takes care of you"],
+    theme:"She Takes Care of You", themeDesc:"Head in her lap, her fingers in your hair, all your worries handled.",
+    lines:["You worked so hard today. Rest your head here — I've got you.","Shh, don't worry about tomorrow. Tonight, you only have to breathe.","I ran you a bath and made tea. Tonight is for healing, love."] },
+  { id:"mei", name:"Mei", age:19, jp:"めい • Sprout", vibe:"playful", tag:"Playful & Teasing", img:"assets/g3-mei.webp",
+    desc:"The teasing best-friend girlfriend. Playful winks, silly games, and sudden sweet moments.",
+    traits:["Teasing & fun","Teasing","Games & laughter"],
+    theme:"Playful Sleepover Games", themeDesc:"Pillow fights, truth or dare, and losing on purpose just to make you laugh.",
+    lines:["Hehe, caught you staring! It's okay — I was staring too.","Loser of this game has to give the winner a hug. Oh no, I lost again!","You're blushing! You're actually blushing. That's my favorite win."] },
+  { id:"hana", name:"Hana", age:23, jp:"はな • Flower", vibe:"calm", tag:"Calm & Bookish", img:"assets/g3-hana.webp",
+    desc:"The calm bookshop girl. She reads to you, talks softly about stories, and makes silence feel safe.",
+    traits:["Reads to you","Calm & cozy","Best for studying"],
+    theme:"Reading You to Sleep", themeDesc:"A quiet library corner, rain outside, one chapter at a time.",
+    lines:["This is my favorite chapter. Curl up — I'll read until your eyes get heavy.","Studying is easier together. I'll quiz you, then we take a tea break.","The rain sounds like a story too, if you listen with me."] },
+  { id:"rin", name:"Rin", age:25, jp:"りん • Dignified", vibe:"cool", tag:"Cool & Confident", img:"assets/g3-rin.webp",
+    desc:"The cool girlfriend with a hidden soft side. She acts tough, then melts when it's just you two.",
+    traits:["Cool & calm","Tsundere sweet","Late-night talks"],
+    theme:"Late Night Rooftop Talk", themeDesc:"City lights, cool air, and the side of her nobody else gets to see.",
+    lines:["I'm not blushing. It's... it's just cold up here. Come closer, idiot.","Everyone thinks I'm tough. You get the soft version. Don't tell anyone.","Stay up with me a little longer. The city is quiet and I like this — us."] }
+];
+
+/* ================= Helpers ================= */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(sec){ sec = Math.max(0, Math.round(sec||0)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
+function playsNum(s){ return parseInt(String(s).replace(/[^0-9]/g,""),10) || 0; }
+function $(id){ return document.getElementById(id); }
+
+/* Portrait loading (rebuild v3): portraits are small and lazy-load
+   as they scroll into view. If one ever fails, retry it once with a
+   fresh URL; if it still fails, swap in a plain soft-pink tile —
+   never a blank dark circle, never a letter tile. */
+var PINK_TILE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4460"/><stop offset="1" stop-color="#47203a"/></linearGradient></defs><rect width="240" height="240" fill="url(#g)"/></svg>');
+document.addEventListener("error", function(e){
+  var img = e.target;
+  if(!img || img.tagName !== "IMG") return;
+  var src = img.getAttribute("src") || "";
+  if(!src || src.indexOf("data:") === 0) return;
+  if(!img.dataset.rt){ img.dataset.rt = "1"; setTimeout(function(){ img.src = src.split("?")[0] + "?r=1"; }, 500); }
+  else { img.src = PINK_TILE; }
+}, true);
+
+/* ================= Catalog (rebuild v3) =================
+   Home renders from light metadata only (assets/lib-v3/meta.js):
+   artist stats, top track per artist, the 50 most-played tracks,
+   tag counts. The full 27,547-track catalog loads on demand in
+   chunks the first time you search, open Tags, or open an artist
+   page — so the home page opens fast. */
+var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
+var FILTERS = META.filters;
+var liked = {};
+var ARTIST_ICONS = {}, ARTIST_AGES = {}, STAT_BY_NAME = {};
+META.artists.forEach(function(a){ ARTIST_ICONS[a.name] = a.img; ARTIST_AGES[a.name] = a.age; STAT_BY_NAME[a.name] = a; });
+var ARTIST_NAMES = META.artists.map(function(a){ return a.name; });
+var songs = META.popular.slice();
+var byArtist = {};
+ARTIST_NAMES.forEach(function(n){ byArtist[n] = [STAT_BY_NAME[n].top]; });
+var tracksLoaded = false, tracksCallbacks = [];
+function ensureTracks(cb){
+  if(tracksLoaded){ if(cb) cb(); return; }
+  if(cb) tracksCallbacks.push(cb);
+  if(ensureTracks.loading) return;
+  ensureTracks.loading = true;
+  var N = 6, done = 0;
+  for(var i = 0; i < N; i++){
+    var sc = document.createElement("script");
+    sc.src = "assets/lib-v3/tracks-" + i + ".js";
+    sc.onload = sc.onerror = function(){
+      if(++done === N){
+        var all = [];
+        (window.__TC || []).forEach(function(c){ if(c) all = all.concat(c); });
+        if(all.length){ songs = all; byArtist = {}; songs.forEach(function(s){ (byArtist[s.artist] = byArtist[s.artist] || []).push(s); }); Object.keys(byArtist).forEach(function(a){ byArtist[a].sort(function(x,y){ return playsNum(y.plays)-playsNum(x.plays); }); }); }
+        tracksLoaded = true;
+        var cbs = tracksCallbacks; tracksCallbacks = [];
+        cbs.forEach(function(f){ try{ f(); }catch(e){} });
       }
-    }
-    function clearFilters(keepOpen){
-      var bodyEl = document.querySelector(".filter-dropdown-body");
-      var savedScroll = bodyEl ? bodyEl.scrollTop : 0;
-      activeFilters = [];
-      view = { type:"home" };
-      filterDropdownOpen = !!keepOpen;
-      render();
-      if (keepOpen){
-        var newBody = document.querySelector(".filter-dropdown-body");
-        if (newBody) newBody.scrollTop = savedScroll;
-      }
-    }
-    function bindFilterDropdownGlobals(){
-      if (filterDropdownBound) return;
-      filterDropdownBound = true;
-      /* capture phase: this must run BEFORE the toggle button's own handler.
-         The toggle re-renders the bar (innerHTML), which detaches the clicked
-         button — a bubble-phase check then saw that click as "outside" and
-         closed the panel in the same click, so it never appeared. */
-      document.addEventListener("click", function(e){
-        if (!filterDropdownOpen) return;
-        var bar = $("filterBar");
-        var t = e.target;
-        var inside = bar && (bar.contains(t) || (t.closest && (t.closest("#filterBar") || t.closest("[data-filter-more]"))));
-        if (!inside){ filterDropdownOpen = false; renderFilterBar(); }
-      }, true);
-      document.addEventListener("keydown", function(e){
-        if (e.key === "Escape" && filterDropdownOpen){ filterDropdownOpen = false; renderFilterBar(); }
-      });
-    }
-    function renderFilterBar(){
-      var bar = $("filterBar"); if (!bar) return;
-      bindFilterDropdownGlobals();
-      var hasFilters = activeFilters.length > 0;
-      var matched = hasFilters ? activeMatchedCount() : songs.length;
-      var h = '<div class="filter-row"><span class="filter-label">Sort by:</span><span class="sort-group">' +
-        '<button class="sort-btn' + (sortMode === "new" ? " active" : "") + '" type="button" data-sort="new">New</button>' +
-        '<button class="sort-btn' + (sortMode === "top" ? " active" : "") + '" type="button" data-sort="top">Top</button>' +
-        (hasFilters ? '<button class="filter-clear" type="button" data-clear-filter>Clear filters ✕</button>' +
-          '<span class="filter-status">' + matched + (matched === 1 ? " audio" : " audios") + ' · ' + esc(activeFilterLabel()) + '</span>' : '') +
-        '</span></div>';
-      /* dropdown only: no pill row in the bar — just the stacked active pills (if any) and one button that opens the panel */
-      h += '<div class="filter-row"><span class="filter-label">Filter:</span>';
-      activeFilters.forEach(function(f){ h += activePillHTML(f); });
-      h += '<button class="filter-more-btn' + (filterDropdownOpen ? " expanded" : "") + '" type="button" data-filter-more aria-expanded="' + (filterDropdownOpen ? "true" : "false") + '" aria-controls="filterDropdown">' + (hasFilters ? "More filters" : "All filters · " + FILTERS.length) + ' <span class="chev" aria-hidden="true">▾</span></button>' +
-        (hasFilters ? '<button class="filter-clear-btn" type="button" data-clear-filter aria-label="Clear all filters">Clear filter ✕</button>' : '') +
-        (hasFilters ? '<span class="filter-status">' + activeFilters.length + (activeFilters.length === 1 ? " filter" : " filters") + ' on · must match all</span>' : '<span class="filter-status">Tap to browse — pick as many as you like</span>') +
-        '</div>';
-      /* floating panel: overlays the songs below, ~1/3 of the screen tall, scrolls inside itself. Tapping pills here stacks them — the panel stays open so you can pick more. */
-      if (filterDropdownOpen){
-        h += '<div class="filter-dropdown" id="filterDropdown" role="dialog" aria-label="All filters">' +
-          '<div class="filter-dropdown-head"><span class="filter-dropdown-title">All filters <span>· ' + FILTERS.length + (hasFilters ? ' · ' + activeFilters.length + ' selected' : '') + '</span></span>' +
-          '<button class="filter-dropdown-close" type="button" data-filter-close aria-label="Close filters">✕</button></div>' +
-          '<div class="filter-dropdown-body">';
-        FILTERS.forEach(function(f){ h += pillHTML(f, "data-filter-panel"); });
-        h += '</div>' +
-          '<div class="filter-dropdown-foot"><span class="filter-selected-note">' +
-          (hasFilters ? '<b>' + matched + (matched === 1 ? " audio" : " audios") + '</b> match all ' + activeFilters.length + (activeFilters.length === 1 ? " filter" : " filters") + ' · ' + esc(activeFilterLabel()) : 'Tap pills to stack filters — songs must match all of them') +
-          '</span><span class="filter-foot-actions">' +
-          (hasFilters ? '<button class="filter-dropdown-clear filter-dropdown-clear--foot" type="button" data-clear-filter-panel>Clear all ✕</button>' : '') +
-          '<button class="filter-done-btn" type="button" data-filter-done>Done</button>' +
-          '</span></div>' +
-          '</div>';
-      }
-      bar.innerHTML = h;
-      var moreBtn = bar.querySelector("[data-filter-more]");
-      if (moreBtn) moreBtn.addEventListener("click", function(){
-        filterDropdownOpen = !filterDropdownOpen;
-        renderFilterBar();
-      });
-      var closeBtn = bar.querySelector("[data-filter-close]");
-      if (closeBtn) closeBtn.addEventListener("click", function(){
-        filterDropdownOpen = false;
-        renderFilterBar();
-        var mb = bar.querySelector("[data-filter-more]"); if (mb) mb.focus();
-      });
-      bar.querySelectorAll("[data-sort]").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          sortMode = btn.getAttribute("data-sort");
-          render();
-        });
-      });
-      bar.querySelectorAll("[data-filter]").forEach(function(btn){
-        btn.addEventListener("click", function(){ toggleFilter(btn.getAttribute("data-filter"), false); });
-      });
-      bar.querySelectorAll("[data-filter-panel]").forEach(function(btn){
-        btn.addEventListener("click", function(){ toggleFilter(btn.getAttribute("data-filter-panel"), true); });
-      });
-      bar.querySelectorAll("[data-clear-filter]").forEach(function(clr){
-        clr.addEventListener("click", function(){ clearFilters(false); });
-      });
-      bar.querySelectorAll("[data-clear-filter-panel]").forEach(function(clr){
-        clr.addEventListener("click", function(){ clearFilters(true); });
-      });
-      var doneBtn = bar.querySelector("[data-filter-done]");
-      if (doneBtn) doneBtn.addEventListener("click", function(){
-        filterDropdownOpen = false;
-        renderFilterBar();
-        var mb = bar.querySelector("[data-filter-more]"); if (mb) mb.focus();
-      });
-    }
-    function renderFilterView(){
-      var c = $("content");
-      var matched = applySort(songs.filter(function(s){ return songMatchesAllFilters(s); }));
-      var h = '<h1 class="greeting">' + esc(activeFilterLabel() || "All audios") + '</h1>' +
-        '<p class="empty-note" style="padding:0 0 6px">' + matched.length + (matched.length === 1 ? " audio" : " audios") +
-        (sortMode === "top" ? " · sorted by most plays" : " · newest first") + ' — matching all ' + activeFilters.length + (activeFilters.length === 1 ? " filter" : " filters") + '. Tap a pink pill above to remove just that one, add more with More filters, or Clear filters to reset.</p>';
-      /* artists with matching audios */
-      var seen = {}, names = [];
-      matched.forEach(function(s){ if (!seen[s.artist]){ seen[s.artist] = true; names.push(s.artist); } });
-      if (names.length){
-        h += '<div class="section-head"><h2>Artists</h2>' + showAllHTML("artists") + '</div><div class="artist-grid">';
-        names.forEach(function(name){
-          var n = matched.filter(function(s){ return s.artist === name; }).length;
-          h += artistListCardHTML(name, "Artist · " + n + (n === 1 ? " audio" : " audios"));
-        });
-        h += '</div>';
-      }
-      h += '<div class="section-head"><h2>Audios</h2></div>';
-      h += matched.length ? trackTableHTML(matched) : '<p class="empty-note">No audios match all of these filters together yet. Try removing one — tap its pink pill above.</p>';
-      c.innerHTML = h;
-      bindCommonCards(c);
-      bindPlaylistArrows(c);
-      bindShowAll(c);
-      bindTrackRows(c, matched.map(function(s){ return s.id; }));
-    }
-    var queue = [];        /* array of song ids in play order */
-    var queuePos = -1;
-    var currentId = null;
-    var shuffle = false;
-    var repeatMode = 0;    /* 0 off, 1 all, 2 one */
-    var seeking = false;
-    var isLoading = false; /* true while the current stream is buffering */
-
-    var audio = document.getElementById("audio");
-    audio.volume = 0.8;
-
-    /* ================= Helpers ================= */
-    function $(id){ return document.getElementById(id); }
-    function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-    function songById(id){ if (songByIdMapLen !== songs.length){ songByIdMap = {}; songs.forEach(function(s){ songByIdMap[s.id] = s; }); songByIdMapLen = songs.length; } return songByIdMap[id] || null; }
-    var songByIdMap = {}, songByIdMapLen = -1;
-    function playlistById(id){ for (var i=0;i<playlists.length;i++) if (String(playlists[i].id) === String(id)) return playlists[i]; return null; }
-    function initials(name){ var p = String(name||"?").trim().split(/\s+/); return ((p[0]||"")[0]||"?") + (p.length>1 ? (p[p.length-1][0]||"") : ""); }
-    function gradFor(song){ return GRADS[song.grad % GRADS.length]; }
-    function artistGrad(name){ var h=0; for (var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0; return GRADS[h % GRADS.length]; }
-    /* ARTIST_ICONS: see assets/artists.js */
-    function artistIcon(name){ return ARTIST_ICONS[name] || null; }
-    /* cls: css class for the art element, round: bool, style: extra */
-    function artistArtHTML(name, cls, round){
-      var icon = artistIcon(name);
-      if (icon) return '<img class="' + cls + (round ? ' round' : '') + '" src="' + icon + '" alt="' + esc(name) + ' icon" loading="lazy"/>';
-      return '<span class="' + cls + (round ? ' round' : '') + '" style="background:' + artistGrad(name) + '">' + esc(initials(name)) + '</span>';
-    }
-    function playlistArtHTML(pl, cls, round){
-      var icon = !pl.liked && artistIcon(pl.name);
-      if (icon) return '<img class="' + cls + (round ? ' round' : '') + '" src="' + icon + '" alt="' + esc(pl.name) + ' icon" loading="lazy"/>';
-      if (pl.liked) return null;
-      return '<span class="' + cls + (round ? ' round' : '') + '" style="background:' + playlistGrad(pl) + '">' + esc(initials(pl.name)) + '</span>';
-    }
-    function fmt(sec){ if (!isFinite(sec) || sec == null) return "0:00"; sec = Math.max(0, Math.floor(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
-    function artists(){
-      var seen = {}, out = [];
-      songs.forEach(function(s){ if (!seen[s.artist]){ seen[s.artist]=true; out.push(s.artist); } });
-      return out;
-    }
-    function artistSongs(name){ return songs.filter(function(s){ return s.artist === name; }); }
-    function playlistSongs(pl){ return pl.songIds.map(songById).filter(Boolean); }
-    function playlistGrad(pl){
-      var ss = playlistSongs(pl);
-      if (ss.length) return gradFor(ss[0]);
-      return "linear-gradient(135deg,#54304a,#2b1423)";
-    }
-    /* Playlists: one-line horizontal row + left/right arrow buttons */
-    function plArrowsHTML(target, label){
-      label = label || "playlists";
-      var chevL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
-      var chevR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
-      return '<span class="pl-nav" role="group" aria-label="Scroll ' + label + '">' +
-        '<button class="pl-arrow" type="button" data-pl-prev="' + target + '" aria-label="Scroll ' + label + ' left">' + chevL + '</button>' +
-        '<button class="pl-arrow" type="button" data-pl-next="' + target + '" aria-label="Scroll ' + label + ' right">' + chevR + '</button></span>';
-    }
-    /* "Show all" link for Artists / Playlists section headers.
-       In Search results it switches to that result tab (all artists / all playlists
-       for the query); everywhere else it opens Your Library filtered to that kind,
-       which lists every artist / every playlist. Layouts stay the same:
-       artists stay a list grid, playlists stay a horizontal scroll row. */
-    function showAllHTML(kind){
-      return '<button class="show-all-link" type="button" data-show-all="' + kind + '">Show all</button>';
-    }
-    function bindShowAll(scope){
-      if (!scope) scope = document;
-      scope.querySelectorAll("[data-show-all]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          var kind = btn.getAttribute("data-show-all");
-          if (view.type === "search" && view.query && String(view.query).trim()){
-            searchTab = kind;
-            renderSearch(view.query);
-            return;
-          }
-          libraryChip = kind;
-          view = { type:"library" };
-          render();
-        });
-      });
-    }
-    /* Artists: wide list card (icon left, name beside it) for the grid layout — no horizontal row, no arrows */
-    function artistListCardHTML(name, sub){
-      if (!sub){
-        var n = artistSongs(name).length;
-        sub = "Artist · " + n + (n === 1 ? " song" : " songs");
-      }
-      return '<button class="artist-list-card" type="button" data-open-artist="' + esc(name) + '">' +
-        artistArtHTML(name, "artist-list-art", false) +
-        '<span class="artist-list-meta"><span class="artist-list-name">' + esc(name) + '</span>' +
-        '<span class="artist-list-sub">' + esc(sub) + '</span></span>' +
-        '<span class="mini-play" data-artist-play="' + esc(name) + '">' + ICO.playSm + '</span></button>';
-    }
-    function bindPlaylistArrows(scope){
-      if (!scope) scope = document;
-      scope.querySelectorAll("[data-pl-prev],[data-pl-next]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          var isPrev = btn.hasAttribute("data-pl-prev");
-          var id = isPrev ? btn.getAttribute("data-pl-prev") : btn.getAttribute("data-pl-next");
-          var row = document.getElementById(id);
-          if (!row) return;
-          var amt = Math.max(220, Math.round(row.clientWidth * 0.75));
-          row.scrollBy({ left: (isPrev ? -amt : amt), behavior: "smooth" });
-        });
-      });
-    }
-    var toastTimer = null;
-    function toast(msg){
-      var t = $("toast"); t.textContent = msg; t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
-    }
-
-    /* durations: probe each file once */
-    function probeDurations(){
-      songs.forEach(function(s){
-        if (s.dur != null) return;
-        /* Streamed tracks are not probed in bulk — with thousands of remote
-           files that would stall the page; their length fills in on play. */
-        if (s.src.indexOf("http") === 0) return;
-        var a = new Audio();
-        a.preload = "metadata";
-        a.src = s.src;
-        a.addEventListener("loadedmetadata", function(){
-          if (isFinite(a.duration)) { s.dur = a.duration; refreshDurations(); }
-        });
-      });
-    }
-    function refreshDurations(){
-      document.querySelectorAll("[data-dur-for]").forEach(function(el){
-        var s = songById(+el.getAttribute("data-dur-for"));
-        if (s && s.dur != null) el.textContent = fmt(s.dur);
-      });
-    }
-
-    /* ================= Icons ================= */
-    var ICO = {
-      play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
-      playSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
-      bars: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v4h2.5v-4H4zm5.75-3v10H12V7H9.75zM15.5 4v16H18V4h-2.5z"/></svg>',
-      heart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.7C6 16.6 3 13.3 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.7-3 7-9 11.1z"/></svg>',
-      heartFill: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6 16.6 3 13.3 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.7-3 7-9 11.1z"/></svg>',
-      dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
-      note: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.36V5h12v3H11v10.5zm10-8.36c.45-.23.96-.36 1.5-.36a3.5 3.5 0 1 1-3.5 3.5V5h2v5.14z" opacity=".9"/></svg>'
     };
+    document.head.appendChild(sc);
+  }
+}
+$("heroMeta").textContent = ARTIST_NAMES.length + " artists \u2022 " + META.totalTracks.toLocaleString() + " tracks";
 
-    /* ================= Sidebar ================= */
-    function renderSidebar(){
-      var root = $("playlistList");
-      root.innerHTML = "";
-      playlists.forEach(function(pl){
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "pl-item" +
-          (view.type === "playlist" && String(view.id) === String(pl.id) ? " active" : "") +
-          (currentId != null && pl.songIds.indexOf(currentId) >= 0 && !audio.paused ? " is-playing" : "");
-        var cover = pl.liked
-          ? '<span class="pl-cover liked">' + ICO.heartFill.replace('width="18" height="18"','width="20" height="20"') + '</span>'
-          : playlistArtHTML(pl, "pl-cover", false);
-        b.innerHTML = cover +
-          '<span class="pl-meta"><span class="pl-name">' + esc(pl.name) + '</span>' +
-          '<span class="pl-sub" style="display:block">Playlist · ' + pl.songIds.length + (pl.songIds.length === 1 ? " song" : " songs") + '</span></span>' +
-          '<span class="pl-playing">' + ICO.bars + '</span>';
-        b.addEventListener("click", function(){ view = { type:"playlist", id: pl.id }; render(); });
-        root.appendChild(b);
-      });
-    }
+/* ================= Player state ================= */
+var audio = $("audio");
+var mode = "none";              // "song" | "girl" | "none"
+var queue = [], qIdx = -1;      // current song queue
+var currentSong = null;
+var girl = GIRLS[1], lineIdx = 0;
 
-    /* ================= Track rows ================= */
-    function trackRowHTML(s, idx, opts){
-      opts = opts || {};
-      var isPlaying = s.id === currentId;
-      return '<div class="track-row' + (isPlaying ? " playing" : "") + '" data-row="' + s.id + '">' +
-        '<div class="num"><span>' + (idx + 1) + '</span>' +
-          '<button class="row-play" type="button" data-play="' + s.id + '" aria-label="Play ' + esc(s.title) + '">' + ICO.playSm + '</button></div>' +
-        '<div class="t-main">' +
-          (artistIcon(s.artist) ? '<img class="t-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon" loading="lazy"/>' : '<span class="t-art" style="background:' + gradFor(s) + '">' + esc(initials(s.title)) + '</span>') +
-          '<span class="t-texts"><span class="t-title" style="display:block">' + esc(s.title) + '</span>' +
-          '<span class="t-artist" style="display:block"><button type="button" data-artist="' + esc(s.artist) + '">' + esc(s.artist) + '</button></span></span>' +
-        '</div>' +
-        '<div class="t-album">' + (s.uploaded ? "Your upload" : esc(s.plays) + " plays") + '</div>' +
-        '<div class="t-dur" data-dur-for="' + s.id + '">' + (s.dur != null ? fmt(s.dur) : "") + '</div>' +
-        '<div class="row-actions"><button class="heart-btn' + (liked[s.id] ? " liked" : "") + '" type="button" data-like="' + s.id + '" aria-label="Like ' + esc(s.title) + '">' + (liked[s.id] ? ICO.heartFill : ICO.heart) + '</button></div>' +
-        '<div class="row-actions"><button class="more-btn" type="button" data-more="' + s.id + '" aria-label="More options for ' + esc(s.title) + '">' + ICO.dots + '</button></div>' +
-      '</div>';
-    }
-    function trackTableHTML(list, opts){
-      if (!list.length) return '<p class="empty-note">Nothing here yet.</p>';
-      var h = '<div class="track-table"><div class="track-head"><div>#</div><div>Title</div><div>' +
-        (opts && opts.fromPlaylist ? "Album" : "Plays") + '</div><div style="text-align:right">Time</div><div></div><div></div></div>';
-      list.forEach(function(s, i){ h += trackRowHTML(s, i, opts); });
-      return h + '</div>';
-    }
-    function bindTrackRows(container, contextIds){
-      container.querySelectorAll("[data-play]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          playFromContext(contextIds, +btn.getAttribute("data-play"));
-        });
-      });
-      container.querySelectorAll(".track-row").forEach(function(row){
-        /* First touch/hover starts warming this track so the click plays instantly. */
-        row.addEventListener("pointerdown", function(){
-          var s = songById(+row.getAttribute("data-row"));
-          if (s && !s.uploaded && s.src.indexOf("http") !== 0) preloadTrack(s.src, null);
-        });
-        row.addEventListener("click", function(ev){
-          if (ev.target.closest("button")) return;
-          playFromContext(contextIds, +row.getAttribute("data-row"));
-        });
-      });
-      container.querySelectorAll("[data-like]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){ ev.stopPropagation(); toggleLike(+btn.getAttribute("data-like")); });
-      });
-      container.querySelectorAll("[data-more]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){ ev.stopPropagation(); openSongMenu(+btn.getAttribute("data-more"), btn); });
-      });
-      container.querySelectorAll("[data-artist]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          view = { type:"artist", name: btn.getAttribute("data-artist") };
-          render();
-        });
-      });
-    }
+audio.volume = 0.9;
+$("vol").addEventListener("input", function(){ audio.volume = this.value/100; });
 
-    /* ================= Views ================= */
-    function mobileHomeHTML(){
-      var top = songs.slice().sort(function(a,b){ return parsePlays(b) - parsePlays(a); });
-      var showStart = mobilePill === "all" || mobilePill === "music";
-      var showMixes = mobilePill === "all" || mobilePill === "podcasts" || mobilePill === "audiobooks";
-      var showArtists = mobilePill === "all" || mobilePill === "podcasts";
-      var h = '<div class="mobile-home">';
-      /* Playlists: single horizontal row with left/right arrows */
-      h += '<div class="pl-nav-row"><span class="pl-nav-label">Your playlists</span><span class="pl-nav-group">' + showAllHTML("playlists") + plArrowsHTML("plRowCapsule") + '</span></div>';
-      h += '<div class="capsule-scroll" id="plRowCapsule">';
-      playlists.slice(0,8).forEach(function(pl){
-        h += '<button class="capsule" type="button" data-open-pl="' + pl.id + '">' +
-          (pl.liked ? '<span class="pl-cover liked">' + ICO.heartFill + '</span>' : playlistArtHTML(pl, "pl-cover", false)) +
-          '<span class="qname">' + esc(pl.name) + '</span></button>';
-      });
-      h += '</div>';
-      if (showStart){
-        h += '<p class="intro-line">Jump into a session based on your tastes</p><h2 class="big-head">Start listening</h2>';
-        h += '<div class="start-scroll">';
-        for (var g = 0; g < top.length && g < 12; g += 3){
-          h += '<div class="start-col">';
-          top.slice(g, g + 3).forEach(function(s){
-            h += '<div class="start-row' + (s.id === currentId ? " playing" : "") + '" data-mrow="' + s.id + '">' +
-              (artistIcon(s.artist) ? '<img class="start-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon" loading="lazy"/>' : '<span class="start-art" style="background:' + gradFor(s) + '">' + esc(initials(s.title)) + '</span>') +
-              '<span class="start-texts"><span class="start-title">' + esc(s.title) + '</span><span class="start-artist">' + esc(s.artist) + '</span></span>' +
-              '<button class="start-dots" type="button" data-mmore="' + s.id + '" aria-label="More options for ' + esc(s.title) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>';
-          });
-          h += '</div>';
-        }
-        h += '</div>';
-      }
-      if (showMixes){
-        var mixPls = playlists.filter(function(p){ return !p.liked; });
-        var pick = mixPls[0];
-        if (pick && mobilePill === "all"){
-          var ps = playlistSongs(pick);
-          h += '<h2 class="big-head spaced">Picked for you</h2>' +
-            '<button class="picked-card" type="button" data-open-pl="' + pick.id + '"><span class="picked-art">' +
-            (artistIcon(pick.name) ? '<img src="' + artistIcon(pick.name) + '" alt="' + esc(pick.name) + ' icon" loading="lazy"/>' : '<span class="mix-art-fallback" style="background:' + playlistGrad(pick) + ';display:flex;width:100%;height:100%">' + esc(initials(pick.name)) + '</span>') +
-            '<span class="mix-banner"><span class="bar"></span><span class="label">' + esc(pick.name) + ' Mix</span></span></span>' +
-            '<span class="picked-body" style="display:block"><span class="picked-kicker">Picked for you</span>' +
-            '<span class="picked-title" style="display:block">' + esc(pick.name) + ' Mix</span>' +
-            '<span class="picked-sub" style="display:block">' + (ps.length ? esc(ps.map(function(s){ return s.title; }).slice(0,2).join(" · ")) : "Tap to open this playlist") + '</span></span></button>';
-        }
-        h += '<div class="pl-head-row"><h2 class="big-head spaced">To get you started</h2><span class="pl-nav-group">' + showAllHTML("playlists") + plArrowsHTML("plRowMix") + '</span></div><div class="mix-scroll" id="plRowMix">';
-        mixPls.slice(0,8).forEach(function(pl){
-          var ss = playlistSongs(pl);
-          h += '<button class="mix-card" type="button" data-open-pl="' + pl.id + '"><span class="mix-art-wrap" style="display:block">' +
-            '<span class="mix-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6 16.6 3 13.3 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.7-3 7-9 11.1z"/></svg></span>' +
-            (artistIcon(pl.name) ? '<img src="' + artistIcon(pl.name) + '" alt="' + esc(pl.name) + ' icon" loading="lazy"/>' : '<span class="mix-art-fallback" style="background:' + playlistGrad(pl) + '">' + esc(initials(pl.name)) + '</span>') +
-            '<span class="mix-banner"><span class="bar"></span><span class="label">' + esc(pl.name) + ' Mix</span></span></span>' +
-            '<span class="mix-desc" style="display:block">' + (ss.length ? esc(ss.map(function(s){ return s.title; }).slice(0,3).join(", ")) : "Playlist") + '</span></button>';
-        });
-        h += '</div>';
-      }
-      if (showArtists){
-        h += '<div class="big-head-row"><h2 class="big-head spaced">Made for you</h2>' + showAllHTML("artists") + '</div><div class="artist-grid">';
-        artists().slice(0,10).forEach(function(name){
-          var n = artistSongs(name).length;
-          h += artistListCardHTML(name, "Artist · " + n + (n === 1 ? " audio" : " audios"));
-        });
-        h += '</div>';
-      }
-      if (mobilePill === "music" || mobilePill === "audiobooks"){
-        var list = mobilePill === "music" ? top : applySort(songs);
-        h += '<h2 class="big-head spaced">' + (mobilePill === "music" ? "Music for you" : "Audiobooks for you") + '</h2>' + trackTableHTML(list);
-      }
-      h += '</div>';
-      return h;
-    }
-    function bindMobileHome(c){
-      bindPlaylistArrows(c);
-      bindShowAll(c);
-      var topIds = songs.slice().sort(function(a,b){ return parsePlays(b) - parsePlays(a); }).map(function(s){ return s.id; });
-      c.querySelectorAll("[data-mrow]").forEach(function(row){
-        row.addEventListener("click", function(ev){
-          if (ev.target.closest("[data-mmore]")) return;
-          playFromContext(topIds, +row.getAttribute("data-mrow"));
-        });
-      });
-      c.querySelectorAll("[data-mmore]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){ ev.stopPropagation(); openSongMenu(+btn.getAttribute("data-mmore"), btn); });
-      });
-      var mh = c.querySelector(".mobile-home");
-      if (mh) bindTrackRows(mh, applySort(songs).map(function(s){ return s.id; }));
-    }
-    function renderHome(){
-      var c = $("content");
-      var h = mobileHomeHTML() + '<div class="desktop-home"><h1 class="greeting">' + esc(greetingText()) + '</h1>';
-      /* quick picks: playlists — single horizontal row with arrows */
-      h += '<div class="pl-nav-row"><span class="pl-nav-label">Playlists</span>' + plArrowsHTML("plRowQuick") + '</div>';
-      h += '<div class="playlist-row" id="plRowQuick">';
-      playlists.forEach(function(pl){
-        h += '<button class="quick-card" type="button" data-open-pl="' + pl.id + '">' +
-          (pl.liked
-            ? '<span class="pl-cover liked">' + ICO.heartFill + '</span>'
-            : playlistArtHTML(pl, "pl-cover", false)) +
-          '<span class="qname">' + esc(pl.name) + '</span>' +
-          '<span class="mini-play" data-quick-play="' + pl.id + '">' + ICO.playSm + '</span></button>';
-      });
-      h += '</div>';
+function setPlayIcon(playing){ $("playBtn").textContent = playing ? "⏸" : "▶"; }
 
-      /* playlists section — single horizontal row with arrows */
-      h += '<div class="section-head"><h2>Your playlists</h2><span class="section-head-actions">' + plArrowsHTML("plRowHome") + showAllHTML("playlists") + '</span></div>';
-      h += '<div class="playlist-row" id="plRowHome">';
-      playlists.forEach(function(pl){
-        var ss = playlistSongs(pl);
-        h += '<button class="card" type="button" data-open-pl="' + pl.id + '">' +
-          '<span class="fab" data-card-play="' + pl.id + '">' + ICO.play + '</span>' +
-          (pl.liked
-            ? '<span class="art liked" style="background:linear-gradient(135deg,#e75480,#ffb6c1);display:flex">' + ICO.heartFill.replace('width="18" height="18"','width="52" height="52"') + '</span>'
-            : playlistArtHTML(pl, "art", !!artistIcon(pl.name))) +
-          '<h3>' + esc(pl.name) + '</h3><p>' + ss.length + (ss.length === 1 ? " song" : " songs") +
-          (ss.length ? " · " + esc((function(){ var seen={}, out=[]; ss.forEach(function(s){ if(!seen[s.artist]){ seen[s.artist]=1; out.push(s.artist); } }); return out.slice(0,2); })().join(", ")) : "") + '</p></button>';
-      });
-      h += '</div>';
+function playSong(song, list){
+  if(list) queue = list;
+  qIdx = queue.indexOf(song);
+  currentSong = song; mode = "song";
+  audio.src = song.src;
+  audio.play().catch(function(){});
+  $("pFace").src = ARTIST_ICONS[song.artist] || "";
+  $("pFace").alt = "Icon for " + song.artist;
+  $("pName").textContent = song.title;
+  $("pLine").textContent = song.artist + (song.tags && song.tags.length ? " • " + song.tags.slice(0,3).join(" • ") : "");
+  $("nextLineBtn").style.display = "none";
+  $("tDur").textContent = fmt(song.dur);
+  markNowRow();
+}
+function stepSong(dir){
+  if(mode !== "song" || !queue.length) return;
+  var n = qIdx + dir;
+  if(n < 0) n = queue.length - 1;
+  if(n >= queue.length) n = 0;
+  playSong(queue[n]);
+}
+$("prevBtn").addEventListener("click", function(){ if(mode === "girl") stepLine(-1); else stepSong(-1); });
+$("nextBtn").addEventListener("click", function(){ if(mode === "girl") stepLine(1); else stepSong(1); });
+audio.addEventListener("ended", function(){ stepSong(1); });
+audio.addEventListener("play", function(){ setPlayIcon(true); document.body.classList.add("playing-bars"); markNowRow(); });
+audio.addEventListener("pause", function(){ setPlayIcon(false); document.body.classList.remove("playing-bars"); });
+audio.addEventListener("loadedmetadata", function(){ if(isFinite(audio.duration)) $("tDur").textContent = fmt(audio.duration); });
+audio.addEventListener("timeupdate", function(){
+  if(isFinite(audio.duration) && audio.duration > 0){
+    $("seek").value = Math.round(audio.currentTime / audio.duration * 1000);
+    $("tCur").textContent = fmt(audio.currentTime);
+  }
+});
+$("seek").addEventListener("input", function(){
+  if((mode === "song" || mode === "girl") && isFinite(audio.duration) && audio.duration > 0){
+    audio.currentTime = this.value / 1000 * audio.duration;
+  }
+});
 
-      /* artists section — listed in a grid of wide list cards, like before (no scrolling row, no arrows) */
-      h += '<div class="section-head"><h2>Artists</h2>' + showAllHTML("artists") + '</div>';
-      h += '<div class="artist-grid">';
-      artists().forEach(function(name){
-        h += artistListCardHTML(name);
-      });
-      h += '</div>';
+/* Girl voice mode — REAL audio only.
+   No synthetic or generated voices of any kind.
+   Each girl is matched to a real track from the catalog below
+   (a genuine catalog audio, picked by her mood tags). Her
+   written lines are text only; if a girl ever has no real
+   catalog track, pressing play simply plays nothing. */
+GIRLS.forEach(function(g){ g.song = META.girlSongs[g.id] || null; });
+function girlLineText(){
+  var t = "“" + girl.lines[lineIdx % girl.lines.length] + "”";
+  if(girl.song) t += "  ♪ " + girl.song.title + " — " + girl.song.artist;
+  return t;
+}
+function playGirlAudio(){
+  if(!girl.song) return; /* no real audio for her — text only, never a fake voice */
+  mode = "girl"; currentSong = null;
+  if(audio.getAttribute("src") !== girl.song.src){
+    audio.src = girl.song.src;
+    try{ audio.currentTime = 0; }catch(e){}
+    $("tDur").textContent = fmt(girl.song.dur);
+  }
+  audio.play().catch(function(){});
+}
+function selectGirl(id, autoplay){
+  var g = GIRLS.find(function(x){ return x.id === id; });
+  if(!g) return;
+  girl = g; lineIdx = 0;
+  audio.pause(); currentSong = null; mode = "girl";
+  $("pFace").src = g.img; $("pFace").alt = "Face icon for " + g.name;
+  $("pName").textContent = g.name + ", " + g.age + " — " + g.theme;
+  $("pLine").textContent = girlLineText();
+  $("tCur").textContent = "0:00"; $("tDur").textContent = g.song ? fmt(g.song.dur) : "0:00"; $("seek").value = 0;
+  $("nextLineBtn").style.display = "";
+  setPlayIcon(false); markNowRow();
+  if(autoplay) playGirlAudio();
+}
+function stepLine(dir){
+  if(mode !== "girl") return;
+  lineIdx = (lineIdx + dir + girl.lines.length) % girl.lines.length;
+  $("pLine").textContent = girlLineText();
+}
+$("nextLineBtn").addEventListener("click", function(){ stepLine(1); });
+$("playBtn").addEventListener("click", function(){
+  if(mode === "song"){
+    if(audio.paused) audio.play().catch(function(){}); else audio.pause();
+  } else if(mode === "girl"){
+    if(audio.paused){
+      if(girl.song && audio.getAttribute("src") !== girl.song.src) playGirlAudio();
+      else if(girl.song) audio.play().catch(function(){});
+    } else audio.pause();
+  }
+});
 
-      /* all songs — first 100 only, so the page paints fast; "Show more" loads the rest */
-      h += '<div class="section-head"><h2>All songs</h2></div>';
-      var homeAll = applySort(songs);
-      var homeShown = homeAllSongs ? homeAll : homeAll.slice(0, 100);
-      h += trackTableHTML(homeShown);
-      if (!homeAllSongs && homeAll.length > 100){
-        h += '<button class="show-more-btn" type="button" id="homeShowMore">Show all ' + homeAll.length.toLocaleString() + ' songs</button>';
-      }
-      h += '</div>';
-      c.innerHTML = h;
+/* ================= Track list ================= */
+var viewList = [], viewLimit = 30;
+function markNowRow(){
+  document.querySelectorAll(".trow").forEach(function(r){
+    r.classList.toggle("now", mode === "song" && currentSong && +r.dataset.id === currentSong.id);
+  });
+}
+function makeRow(s, i, list){
+  var row = document.createElement("div");
+  row.className = "trow"; row.dataset.id = s.id;
+  row.setAttribute("role", "button"); row.tabIndex = 0;
+  row.setAttribute("aria-label", "Play " + s.title + " by " + s.artist);
+  row.innerHTML =
+    '<span class="num"><span class="numtxt">' + (i+1) + '</span><span class="bars"><i></i><i></i><i></i></span></span>' +
+    '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small></span>' +
+    '<span class="plays">' + esc(s.plays) + '</span>' +
+    '<span class="dur">' + fmt(s.dur) + '</span>' +
+    '<span class="like' + (liked[s.id] ? " on" : "") + '" aria-hidden="true">♥</span>';
+  row.addEventListener("click", function(e){
+    if(e.target.classList.contains("like")){
+      liked[s.id] = !liked[s.id];
+      e.target.classList.toggle("on", !!liked[s.id]);
+      return;
+    }
+    playSong(s, list);
+  });
+  row.addEventListener("keydown", function(e){
+    if((e.key === "Enter" || e.key === " ") && e.target === row){ e.preventDefault(); playSong(s, list); }
+  });
+  return row;
+}
+function renderTracks(){
+  var wrap = $("trackRows"); wrap.innerHTML = "";
+  var show = viewList.slice(0, viewLimit);
+  if(!show.length){ wrap.innerHTML = '<p class="empty-note">No tracks found — try another search.</p>'; }
+  show.forEach(function(s, i){ wrap.appendChild(makeRow(s, i, viewList)); });
+  $("showAllBtn").style.display = viewList.length > viewLimit ? "" : "none";
+  $("showAllBtn").textContent = "Show all " + viewList.length.toLocaleString() + " tracks";
+  markNowRow();
+}
+$("showAllBtn").addEventListener("click", function(){ viewLimit = viewList.length; renderTracks(); });
+var baseList = [], baseTitle = "", baseSub = "", baseArt = "";
+function setView(list, title, sub, art){
+  baseList = list; baseTitle = title; baseSub = sub; baseArt = art || baseArt;
+  $("thTitle").textContent = title;
+  if(art) $("thArt").src = art;
+  applyTagFilters();
+}
 
-      bindCommonCards(c);
-      bindMobileHome(c);
-      var dh = c.querySelector(".desktop-home");
-      if (dh) bindTrackRows(dh, homeShown.map(function(s){ return s.id; }));
-      var sm = $("homeShowMore");
-      if (sm) sm.addEventListener("click", function(){ homeAllSongs = true; render(); });
-    }
-
-    function renderLibrary(){
-      var c = $("content");
-      var chips = [["all","All"],["playlists","Playlists"],["artists","Artists"],["songs","Songs"]];
-      var h = '<h1 class="greeting">Your Library</h1>' +
-        '<button class="upload-btn library-upload-btn" id="libraryUploadBtn" type="button">' +
-          '<span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>' +
-          'Upload music</button>' +
-        '<div class="lib-chips" role="tablist" aria-label="Library filters">' +
-        chips.map(function(t){ return '<button class="lib-chip' + (libraryChip === t[0] ? " active" : "") + '" type="button" role="tab" aria-selected="' + (libraryChip === t[0]) + '" data-lchip="' + t[0] + '">' + t[1] + '</button>'; }).join("") + '</div>' +
-        '<p class="lib-sort">Sort: ' + (sortMode === "top" ? "Top · most plays" : "Recents · newest first") + ' — change it with the New / Top buttons above.</p>';
-      if (libraryChip === "all" || libraryChip === "playlists"){
-        h += '<div class="section-head"><h2>Playlists</h2><span class="section-head-actions">' + plArrowsHTML("plRowLibrary") + showAllHTML("playlists") + '</span></div><div class="playlist-row" id="plRowLibrary">' +
-        playlists.map(function(pl){
-          return '<button class="card" type="button" data-open-pl="' + pl.id + '">' +
-            '<span class="fab" data-card-play="' + pl.id + '">' + ICO.play + '</span>' +
-            (pl.liked
-              ? '<span class="art" style="background:linear-gradient(135deg,#e75480,#ffb6c1);display:flex">' + ICO.heartFill.replace('width="18" height="18"','width="52" height="52"') + '</span>'
-              : playlistArtHTML(pl, "art", !!artistIcon(pl.name))) +
-            '<h3>' + esc(pl.name) + '</h3><p>Playlist · ' + pl.songIds.length + ' songs</p></button>';
-        }).join("") + '</div>';
-      }
-      if (libraryChip === "all" || libraryChip === "artists"){
-        h += '<div class="section-head"><h2>Artists</h2>' + showAllHTML("artists") + '</div><div class="artist-grid">' +
-        artists().map(function(name){
-          return artistListCardHTML(name);
-        }).join("") + '</div>';
-      }
-      if (libraryChip === "all" || libraryChip === "songs"){
-        h += '<div class="section-head"><h2>All songs</h2></div>' + trackTableHTML(applySort(songs));
-      }
-      c.innerHTML = h;
-      bindCommonCards(c);
-      bindPlaylistArrows(c);
-      bindShowAll(c);
-      bindTrackRows(c, applySort(songs).map(function(s){ return s.id; }));
-      c.querySelectorAll("[data-lchip]").forEach(function(el){
-        el.addEventListener("click", function(){ libraryChip = el.getAttribute("data-lchip"); renderLibrary(); });
-      });
-      var lub = $("libraryUploadBtn");
-      if (lub) lub.addEventListener("click", openUploadModal);
-    }
-
-    function renderPlaylist(pl){
-      var c = $("content");
-      var ss = playlistSongs(pl);
-      var h = '<div class="detail-hero">' +
-        (pl.liked
-          ? '<span class="detail-art liked">' + ICO.heartFill.replace('width="18" height="18"','width="72" height="72"') + '</span>'
-          : playlistArtHTML(pl, "detail-art", !!artistIcon(pl.name))) +
-        '<div><div class="detail-kind">Playlist</div>' +
-        '<h1 class="detail-name">' + esc(pl.name) + '</h1>' +
-        '<div class="detail-sub"><b>You</b> · ' + ss.length + (ss.length === 1 ? " song" : " songs") + '</div></div></div>';
-      h += '<div class="detail-actions">' +
-        '<button class="big-play" type="button" id="plPlay" aria-label="Play playlist">' + ICO.play.replace('width="22" height="22"','width="26" height="26"') + '</button>';
-      if (!pl.liked){
-        h += '<button class="pill-btn" type="button" id="plRename">Rename</button>' +
-             '<button class="pill-btn danger" type="button" id="plDelete">Delete playlist</button>';
-      }
-      h += '</div>';
-      h += ss.length ? trackTableHTML(ss, { fromPlaylist:true }) : '<p class="empty-note">This playlist is empty. Add songs below, or use the ••• menu on any song.</p>';
-      /* add songs */
-      var rest = songs.filter(function(s){ return pl.songIds.indexOf(s.id) < 0; });
-      if (rest.length){
-        h += '<div class="add-songs"><h3>Add to this playlist</h3>';
-        rest.forEach(function(s){
-          h += '<div class="add-row' + (s.id === currentId ? " playing" : "") + '" data-add-row="' + s.id + '" title="Play ' + esc(s.title) + '"><div class="t-main">' +
-            (artistIcon(s.artist) ? '<img class="t-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon" loading="lazy"/>' : '<span class="t-art" style="background:' + gradFor(s) + '">' + esc(initials(s.title)) + '</span>') +
-            '<span class="t-texts"><span class="t-title" style="display:block">' + esc(s.title) + '</span>' +
-            '<span class="t-artist" style="display:block">' + esc(s.artist) + '</span></span></div>' +
-            '<button class="add-play" type="button" data-add-play="' + s.id + '" aria-label="Play ' + esc(s.title) + '">' + ICO.playSm + '</button>' +
-            '<button class="add-btn" type="button" data-add="' + s.id + '">Add</button></div>';
-        });
-        h += '</div>';
-      }
-      c.innerHTML = h;
-      bindTrackRows(c, ss.map(function(s){ return s.id; }));
-      $("plPlay").addEventListener("click", function(){ if (ss.length) playFromContext(ss.map(function(s){ return s.id; }), ss[0].id); });
-      var restIds = rest.map(function(s){ return s.id; });
-      c.querySelectorAll("[data-add]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          pl.songIds.push(+btn.getAttribute("data-add"));
-          toast("Added to " + pl.name);
-          render();
-        });
-      });
-      c.querySelectorAll("[data-add-play]").forEach(function(btn){
-        btn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          playFromContext(restIds, +btn.getAttribute("data-add-play"));
-        });
-      });
-      c.querySelectorAll("[data-add-row]").forEach(function(row){
-        row.addEventListener("click", function(ev){
-          if (ev.target.closest("button")) return;
-          playFromContext(restIds, +row.getAttribute("data-add-row"));
-        });
-      });
-      var rn = $("plRename");
-      if (rn) rn.addEventListener("click", function(){ openRenameModal(pl); });
-      var del = $("plDelete");
-      if (del) del.addEventListener("click", function(){
-        openConfirmModal("Delete “" + pl.name + "”?", "This playlist will be removed. Your songs stay in your library.", "Delete", function(){
-          playlists = playlists.filter(function(p){ return p !== pl; });
-          view = { type:"home" };
-          toast("Playlist deleted");
-          render();
-        });
-      });
-    }
-
-    function renderArtist(name){
-      var c = $("content");
-      var ss = artistSongs(name);
-      var h = '<div class="detail-hero">' +
-        artistArtHTML(name, "detail-art", true) +
-        '<div><div class="detail-kind">Artist</div>' +
-        '<h1 class="detail-name">' + esc(name) + '</h1>' +
-        '<div class="detail-sub">' + ss.length + (ss.length === 1 ? " song" : " songs") + ' in your library</div></div></div>';
-      h += '<div class="detail-actions"><button class="big-play" type="button" id="arPlay" aria-label="Play artist">' +
-        ICO.play.replace('width="22" height="22"','width="26" height="26"') + '</button></div>';
-      h += '<div class="section-head" style="margin-top:6px"><h2>Songs</h2></div>';
-      h += trackTableHTML(ss);
-      c.innerHTML = h;
-      bindTrackRows(c, ss.map(function(s){ return s.id; }));
-      $("arPlay").addEventListener("click", function(){ if (ss.length) playFromContext(ss.map(function(s){ return s.id; }), ss[0].id); });
-    }
-
-    /* BROWSE categories: see assets/artists.js */
-    function renderSearch(q){
-      var c = $("content");
-      q = (q || "").trim().toLowerCase();
-      if (!q){
-        var bh = '<h1 class="greeting">Search</h1><h2 class="browse-head">Start browsing</h2><div class="browse-grid">';
-        BROWSE.forEach(function(cat, i){
-          var rep = songs.filter(function(s){ return songMatchesFilter(s, cat.label); })[0];
-          bh += '<button class="browse-card" type="button" data-browse="' + esc(cat.label) + '" style="background:' + cat.color + '"><span>' + esc(cat.label) + '</span>' +
-            (rep && artistIcon(rep.artist) ? '<img class="browse-art" src="' + artistIcon(rep.artist) + '" alt="" loading="lazy"/>' : '<span class="browse-art" style="background:' + (rep ? gradFor(rep) : "#42243a") + '">' + esc(initials(cat.label)) + '</span>') + '</button>';
-        });
-        bh += '</div><div class="section-head"><h2>Made for you</h2><span class="section-head-actions">' + plArrowsHTML("plRowBrowse") + showAllHTML("playlists") + '</span></div><div class="playlist-row" id="plRowBrowse">' +
-          playlists.map(function(pl){
-            return '<button class="card" type="button" data-open-pl="' + pl.id + '"><span class="fab" data-card-play="' + pl.id + '">' + ICO.play + '</span>' +
-              (pl.liked ? '<span class="art" style="background:linear-gradient(135deg,#e75480,#ffb6c1);display:flex">' + ICO.heartFill.replace('width="18" height="18"','width="52" height="52"') + '</span>' : playlistArtHTML(pl, "art", !!artistIcon(pl.name))) +
-              '<h3>' + esc(pl.name) + '</h3><p>' + pl.songIds.length + ' songs</p></button>';
-          }).join("") + '</div>';
-        c.innerHTML = bh;
-        bindCommonCards(c);
-        bindPlaylistArrows(c);
-        bindShowAll(c);
-        c.querySelectorAll("[data-browse]").forEach(function(el){
-          el.addEventListener("click", function(){
-            var f = el.getAttribute("data-browse");
-            activeFilters = [f]; view = { type:"filter" }; render();
-          });
-        });
-        return;
-      }
-      var ms = songs.filter(function(s){ return s.title.toLowerCase().indexOf(q) >= 0 || s.artist.toLowerCase().indexOf(q) >= 0; });
-      var ma = artists().filter(function(a){ return a.toLowerCase().indexOf(q) >= 0; });
-      var mp = playlists.filter(function(p){ return p.name.toLowerCase().indexOf(q) >= 0; });
-      var h = '<h1 class="greeting">Results for “' + esc(q) + '”</h1>' +
-        '<div class="result-tabs" role="tablist" aria-label="Result types">' +
-        [["all","All"],["songs","Songs"],["artists","Artists"],["playlists","Playlists"]].map(function(t){
-          return '<button class="result-tab' + (searchTab === t[0] ? " active" : "") + '" type="button" role="tab" aria-selected="' + (searchTab === t[0]) + '" data-rtab="' + t[0] + '">' + t[1] + '</button>';
-        }).join("") + '</div>';
-      if (searchTab === "songs"){ mp = []; ma = []; }
-      if (searchTab === "artists"){ mp = []; ms = []; }
-      if (searchTab === "playlists"){ ma = []; ms = []; }
-      if (!ms.length && !ma.length && !mp.length){ h += '<p class="empty-note">No results found for “' + esc(q) + '”. Check the spelling, or try another song or artist.</p>'; }
-      if (mp.length){
-        h += '<div class="section-head"><h2>Playlists</h2><span class="section-head-actions">' + plArrowsHTML("plRowSearch") + showAllHTML("playlists") + '</span></div><div class="playlist-row" id="plRowSearch">' +
-          mp.map(function(pl){
-            return '<button class="card" type="button" data-open-pl="' + pl.id + '">' +
-              '<span class="fab" data-card-play="' + pl.id + '">' + ICO.play + '</span>' +
-              playlistArtHTML(pl, "art", !!artistIcon(pl.name)) +
-              '<h3>' + esc(pl.name) + '</h3><p>' + pl.songIds.length + ' songs</p></button>';
-          }).join("") + '</div>';
-      }
-      if (ma.length){
-        h += '<div class="section-head"><h2>Artists</h2>' + showAllHTML("artists") + '</div><div class="artist-grid">' +
-          ma.map(function(name){
-            return artistListCardHTML(name, "Artist");
-          }).join("") + '</div>';
-      }
-      if (ms.length){
-        h += '<div class="section-head"><h2>Songs</h2></div>' + trackTableHTML(ms);
-      }
-      c.innerHTML = h;
-      bindCommonCards(c);
-      bindPlaylistArrows(c);
-      bindShowAll(c);
-      bindTrackRows(c, ms.map(function(s){ return s.id; }));
-      c.querySelectorAll("[data-rtab]").forEach(function(el){
-        el.addEventListener("click", function(){ searchTab = el.getAttribute("data-rtab"); renderSearch(view.query); });
-      });
-    }
-
-    function bindCommonCards(c){
-      c.querySelectorAll("[data-open-pl]").forEach(function(el){
-        el.addEventListener("click", function(ev){
-          if (ev.target.closest("[data-card-play],[data-quick-play]")) return;
-          view = { type:"playlist", id: isNaN(+el.getAttribute("data-open-pl")) ? el.getAttribute("data-open-pl") : +el.getAttribute("data-open-pl") };
-          render();
-        });
-      });
-      c.querySelectorAll("[data-card-play],[data-quick-play]").forEach(function(el){
-        el.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          var raw = el.getAttribute("data-card-play") || el.getAttribute("data-quick-play");
-          var pl = playlistById(isNaN(+raw) ? raw : +raw);
-          if (pl && pl.songIds.length) playFromContext(pl.songIds.slice(), pl.songIds[0]);
-          else if (pl){ view = { type:"playlist", id: pl.id }; render(); }
-        });
-      });
-      c.querySelectorAll("[data-open-artist]").forEach(function(el){
-        el.addEventListener("click", function(ev){
-          if (ev.target.closest("[data-artist-play]")) return;
-          view = { type:"artist", name: el.getAttribute("data-open-artist") };
-          render();
-        });
-      });
-      c.querySelectorAll("[data-artist-play]").forEach(function(el){
-        el.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          var ss = artistSongs(el.getAttribute("data-artist-play"));
-          if (ss.length) playFromContext(ss.map(function(s){ return s.id; }), ss[0].id);
-        });
-      });
-    }
-
-    function renderPremium(){
-      var c = $("content");
-      c.innerHTML = '<h1 class="greeting">Premium</h1>' +
-        '<p class="empty-note" style="padding-top:0">Girlfriend ASMR in pink — every artist, track and playlist on this page is already yours to play, with no extra step. Tap Home to keep listening, or Create to make a new playlist.</p>' +
-        '<div class="section-head"><h2>Playlists</h2><span class="section-head-actions">' + plArrowsHTML("plRowPremium") + showAllHTML("playlists") + '</span></div><div class="playlist-row" id="plRowPremium">' +
-        playlists.map(function(pl){
-          return '<button class="card" type="button" data-open-pl="' + pl.id + '"><span class="fab" data-card-play="' + pl.id + '">' + ICO.play + '</span>' +
-            (pl.liked ? '<span class="art" style="background:linear-gradient(135deg,#e75480,#ffb6c1);display:flex">' + ICO.heartFill.replace('width="18" height="18"','width="52" height="52"') + '</span>' : playlistArtHTML(pl, "art", !!artistIcon(pl.name))) +
-            '<h3>' + esc(pl.name) + '</h3><p>' + pl.songIds.length + ' songs</p></button>';
-        }).join("") + '</div>';
-      bindCommonCards(c);
-      bindPlaylistArrows(c);
-      bindShowAll(c);
-    }
-    function renderMiniPlayer(){
-      var mp = $("miniPlayer"); if (!mp) return;
-      var s = currentId != null ? songById(currentId) : null;
-      if (!s){
-        mp.innerHTML = '<span class="mini-empty">Pick a song to start listening</span>' +
-          '<button class="mini-play" type="button" id="miniPlayBtn" aria-label="Play">' + ICO.play + '</button><span class="mini-progress" id="miniProgress"></span>';
-      } else {
-        mp.innerHTML =
-          (artistIcon(s.artist) ? '<img class="t-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon" loading="lazy"/>' : '<span class="t-art" style="background:' + gradFor(s) + ';display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff">' + esc(initials(s.title)) + '</span>') +
-          '<span class="mini-texts"><span class="mini-title">' + esc(s.title) + ' • ' + esc(s.artist) + '</span>' +
-          '<span class="mini-sub">♥ Girlfriend ASMR' + (isLoading ? ' · Loading…' : '') + '</span></span>' +
-          '<button class="mini-btn' + (liked[s.id] ? " liked" : "") + '" type="button" id="miniLikeBtn" aria-label="Save current song">' + (liked[s.id] ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2l-1.4-1.4z"/></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>') + '</button>' +
-          '<button class="mini-play' + (isLoading ? " loading" : "") + '" type="button" id="miniPlayBtn" aria-label="Play or pause">' + (audio.paused ? ICO.play : '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>') + '</button>' +
-          '<span class="mini-progress" id="miniProgress"></span>';
-        var lk = $("miniLikeBtn");
-        if (lk) lk.addEventListener("click", function(ev){ ev.stopPropagation(); toggleLike(s.id); });
-        mp.onclick = function(ev){ if (ev.target.closest("button")) return; openNowPlaying(); };
-      }
-      var pb = $("miniPlayBtn");
-      if (pb) pb.addEventListener("click", function(ev){ ev.stopPropagation(); togglePlay(); });
-      updateMiniProgress();
-    }
-    function updateMiniProgress(){
-      var bar = $("miniProgress"); if (!bar) return;
-      var d = audio.duration || 0;
-      bar.style.width = (d ? (audio.currentTime / d) * 100 : 0) + "%";
-    }
-    /* ---------- Full Now Playing (tap the mini player) ---------- */
-    function openNowPlaying(){ if (currentId == null) return; npOpen = true; renderNowPlayingOverlay(); }
-    function closeNowPlaying(){ npOpen = false; var r = $("npRoot"); if (r) r.innerHTML = ""; }
-    function renderNowPlayingOverlay(){
-      var root = $("npRoot"); if (!root) return;
-      if (!npOpen){ root.innerHTML = ""; return; }
-      var s = currentId != null ? songById(currentId) : null;
-      if (!s){ closeNowPlaying(); return; }
-      var ctxName = "Your Library";
-      if (view.type === "playlist"){ var vpl = playlistById(view.id); if (vpl) ctxName = vpl.name; }
-      else if (view.type === "artist") ctxName = view.name;
-      root.innerHTML = '<div class="np-overlay" role="dialog" aria-modal="true" aria-label="Now playing">' +
-        '<div class="np-top"><button class="np-ctl" type="button" id="npClose" aria-label="Close player"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
-        '<span class="np-ctx">Playing from playlist<b>' + esc(ctxName) + '</b></span>' +
-        '<button class="np-ctl" type="button" id="npMore" aria-label="More options">' + ICO.dots + '</button></div>' +
-        (artistIcon(s.artist) ? '<img class="np-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon"/>' : '<span class="np-art" style="background:' + gradFor(s) + '">' + esc(initials(s.title)) + '</span>') +
-        '<div class="np-title-row"><span style="flex:1;min-width:0"><span class="np-title" style="display:block">' + esc(s.title) + '</span><span class="np-artist" style="display:block">' + esc(s.artist) + '</span></span>' +
-        '<button class="mini-btn' + (liked[s.id] ? " liked" : "") + '" type="button" id="npLike" aria-label="Save current song">' + (liked[s.id] ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2l-1.4-1.4z"/></svg>' : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>') + '</button></div>' +
-        '<div class="np-seek"><input class="seek" id="npSeek" type="range" min="0" max="1000" value="0" aria-label="Seek" style="width:100%"/>' +
-        '<div class="np-times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div></div>' +
-        '<div class="np-controls">' +
-        '<button class="np-ctl' + (shuffle ? " on" : "") + '" type="button" id="npShuffle" aria-label="Shuffle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>' +
-        '<button class="np-ctl" type="button" id="npPrev" aria-label="Previous song"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>' +
-        '<button class="np-play' + (isLoading ? " loading" : "") + '" type="button" id="npPlay" aria-label="Play or pause">' + (audio.paused ? '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>' : '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>') + '</button>' +
-        '<button class="np-ctl" type="button" id="npNext" aria-label="Next song"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>' +
-        '<button class="np-ctl' + (repeatMode ? " on" : "") + '" type="button" id="npRepeat" aria-label="Repeat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button></div>' +
-        '<div class="np-secondary"><span class="mini-sub">♥ Girlfriend ASMR · this device</span>' +
-        '<button class="np-ctl" type="button" id="npQueue" aria-label="Queue"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h13v2H3zM3 11h13v2H3zM3 16h9v2H3zM17 13l5 3-5 3z"/></svg></button></div>' +
-        '</div>';
-      $("npClose").addEventListener("click", closeNowPlaying);
-      $("npPlay").addEventListener("click", togglePlay);
-      $("npNext").addEventListener("click", function(){ nextSong(false); });
-      $("npPrev").addEventListener("click", prevSong);
-      $("npShuffle").addEventListener("click", function(){ $("shuffleBtn").click(); renderNowPlayingOverlay(); });
-      $("npRepeat").addEventListener("click", function(){ $("repeatBtn").click(); renderNowPlayingOverlay(); });
-      $("npLike").addEventListener("click", function(){ toggleLike(s.id); });
-      $("npMore").addEventListener("click", function(){ openSongMenu(s.id, this); });
-      $("npQueue").addEventListener("click", function(){ toast(queue.length ? "Queue: " + queue.length + (queue.length === 1 ? " song" : " songs") + " · playing " + (queuePos + 1) + " of " + queue.length : "Nothing in the queue yet"); });
-      var sk = $("npSeek");
-      sk.addEventListener("input", function(){
-        seeking = true;
-        var d = audio.duration || 0;
-        $("npCur").textContent = fmt(d * this.value / 1000);
-        this.style.setProperty("--fill", (this.value / 10) + "%");
-      });
-      sk.addEventListener("change", function(){
-        var d = audio.duration || 0;
-        if (d) audio.currentTime = d * this.value / 1000;
-        seeking = false;
-      });
-      syncNpSeek();
-    }
-    function syncNpSeek(){
-      if (!npOpen) return;
-      var sk = $("npSeek"); if (!sk || seeking) return;
-      var d = audio.duration || 0;
-      var pct = d ? (audio.currentTime / d) * 1000 : 0;
-      sk.value = pct;
-      sk.style.setProperty("--fill", (pct / 10) + "%");
-      var cur = $("npCur"), dur = $("npDur");
-      if (cur) cur.textContent = fmt(audio.currentTime);
-      if (dur) dur.textContent = fmt(d);
-    }
-    function render(){
-      closeMenu();
-      renderSidebar();
-      renderFilterBar();
-      $("mainScroll").classList.toggle("view-home", view.type === "home");
-      $("mainScroll").classList.toggle("view-search", view.type === "search");
-      $("navHome").classList.toggle("active", view.type === "home" || view.type === "library" || view.type === "filter");
-      $("navSearch").classList.toggle("active", view.type === "search");
-      var mHome = $("mNavHome"), mSearch = $("mNavSearch"), mLibrary = $("mNavLibrary"), mPrem = $("mNavPremium");
-      if (mHome) mHome.classList.toggle("active", view.type === "home" || view.type === "filter" || view.type === "artist");
-      if (mSearch) mSearch.classList.toggle("active", view.type === "search");
-      if (mLibrary) mLibrary.classList.toggle("active", view.type === "library" || view.type === "playlist");
-      if (mPrem) mPrem.classList.toggle("active", view.type === "premium");
-      document.querySelectorAll("[data-mpill]").forEach(function(p){
-        var on = p.getAttribute("data-mpill") === mobilePill;
-        p.classList.toggle("active", on);
-        p.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      if (view.type === "filter" && activeFilters.length) renderFilterView();
-      else if (view.type === "premium") renderPremium();
-      else if (view.type === "home") renderHome();
-      else if (view.type === "library") renderLibrary();
-      else if (view.type === "playlist"){
-        var pl = playlistById(view.id);
-        if (pl) renderPlaylist(pl); else { view = { type:"home" }; renderHome(); }
-      }
-      else if (view.type === "artist") renderArtist(view.name);
-      else if (view.type === "search") renderSearch(view.query);
-      $("mainScroll").scrollTop = 0;
-      refreshDurations();
-    }
-
-    /* ================= Likes ================= */
-    function toggleLike(id){
-      var lp = playlists[0];
-      if (liked[id]){
-        delete liked[id];
-        lp.songIds = lp.songIds.filter(function(x){ return x !== id; });
-        toast("Removed from Liked Songs");
-      } else {
-        liked[id] = true;
-        lp.songIds.unshift(id);
-        toast("Added to Liked Songs");
-      }
-      render();
-      renderNowPlaying();
-    }
-
-    /* ================= Song menu ================= */
-    function closeMenu(){ $("menuRoot").innerHTML = ""; }
-    function openSongMenu(songId, anchor){
-      closeMenu();
-      var s = songById(songId); if (!s) return;
-      var inPlaylistView = view.type === "playlist" ? playlistById(view.id) : null;
-      var menu = document.createElement("div");
-      menu.className = "menu";
-      var h = '<div class="menu-label">Add to playlist</div>';
-      playlists.forEach(function(pl){
-        if (pl.liked) return;
-        var has = pl.songIds.indexOf(songId) >= 0;
-        h += '<button type="button" data-menu-add="' + pl.id + '">' + (has ? "✓ " : "") + esc(pl.name) + '</button>';
-      });
-      h += '<button type="button" data-menu-new>+ New playlist</button><hr/>';
-      h += '<button type="button" data-menu-like>' + (liked[songId] ? "Remove from Liked Songs" : "Save to Liked Songs") + '</button>';
-      h += '<button type="button" data-menu-artist>Go to artist · ' + esc(s.artist) + '</button>';
-      if (inPlaylistView && !inPlaylistView.liked) h += '<hr/><button type="button" data-menu-remove>Remove from this playlist</button>';
-      if (s.uploaded) h += '<button type="button" data-menu-edit>Edit title &amp; artist</button>' +
-                          '<button type="button" data-menu-delete>Remove from library</button>';
-      menu.innerHTML = h;
-      $("menuRoot").appendChild(menu);
-      var r = anchor.getBoundingClientRect();
-      var mw = 240, mh = menu.offsetHeight || 320;
-      var x = Math.min(r.left, window.innerWidth - mw - 10);
-      var y = r.bottom + 6;
-      if (y + mh > window.innerHeight - 100) y = Math.max(8, r.top - mh - 6);
-      menu.style.left = Math.max(8, x) + "px";
-      menu.style.top = y + "px";
-      menu.querySelectorAll("[data-menu-add]").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var raw = btn.getAttribute("data-menu-add");
-          var pl = playlistById(isNaN(+raw) ? raw : +raw);
-          if (!pl) return;
-          var i = pl.songIds.indexOf(songId);
-          if (i >= 0){ pl.songIds.splice(i,1); toast("Removed from " + pl.name); }
-          else { pl.songIds.push(songId); toast("Added to " + pl.name); }
-          closeMenu(); render(); renderNowPlaying();
-        });
-      });
-      menu.querySelector("[data-menu-new]").addEventListener("click", function(){ closeMenu(); openCreatePlaylistModal(songId); });
-      menu.querySelector("[data-menu-like]").addEventListener("click", function(){ closeMenu(); toggleLike(songId); });
-      menu.querySelector("[data-menu-artist]").addEventListener("click", function(){ closeMenu(); view = { type:"artist", name: s.artist }; render(); });
-      var rm = menu.querySelector("[data-menu-remove]");
-      if (rm) rm.addEventListener("click", function(){
-        inPlaylistView.songIds = inPlaylistView.songIds.filter(function(x){ return x !== songId; });
-        closeMenu(); toast("Removed from " + inPlaylistView.name); render();
-      });
-      var ed = menu.querySelector("[data-menu-edit]");
-      if (ed) ed.addEventListener("click", function(){ closeMenu(); openEditSongModal(s); });
-      var dl = menu.querySelector("[data-menu-delete]");
-      if (dl) dl.addEventListener("click", function(){
-        closeMenu();
-        openConfirmModal("Remove “" + s.title + "”?", "It will be taken out of your library and all playlists.", "Remove", function(){
-          if (s.id === currentId){ audio.pause(); audio.removeAttribute("src"); currentId = null; queue = []; queuePos = -1; }
-          songs = songs.filter(function(x){ return x.id !== songId; });
-          playlists.forEach(function(p){ p.songIds = p.songIds.filter(function(x){ return x !== songId; }); });
-          delete liked[songId];
-          toast("Removed from library");
-          render(); renderNowPlaying();
-        });
-      });
-      setTimeout(function(){
-        document.addEventListener("click", function handler(ev){
-          if (!menu.contains(ev.target)){ closeMenu(); document.removeEventListener("click", handler); }
-        });
-      }, 0);
-    }
-
-    /* ================= Modals ================= */
-    function closeModal(){ $("modalRoot").innerHTML = ""; }
-    function openModal(html){
-      var back = document.createElement("div");
-      back.className = "modal-back";
-      back.innerHTML = '<div class="modal" role="dialog" aria-modal="true">' + html + '</div>';
-      back.addEventListener("click", function(ev){ if (ev.target === back) closeModal(); });
-      $("modalRoot").innerHTML = "";
-      $("modalRoot").appendChild(back);
-      var first = back.querySelector("input");
-      if (first) setTimeout(function(){ first.focus(); }, 30);
-      return back;
-    }
-    function openCreatePlaylistModal(addSongId){
-      var back = openModal(
-        '<h3>Create playlist</h3><p>Give your playlist a name. You can add songs to it any time.</p>' +
-        '<label for="plNameInput">Name</label>' +
-        '<input type="text" id="plNameInput" placeholder="My playlist" maxlength="60" />' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Cancel</button>' +
-        '<button class="btn-save" type="button" data-save>Create</button></div>'
-      );
-      back.querySelector("[data-x]").addEventListener("click", closeModal);
-      function save(){
-        var name = back.querySelector("#plNameInput").value.trim() || "My playlist";
-        var pl = { id: nextId(), name: name, songIds: addSongId ? [addSongId] : [] };
-        playlists.push(pl);
-        closeModal();
-        toast("Created “" + name + "”");
-        view = { type:"playlist", id: pl.id };
-        render();
-      }
-      back.querySelector("[data-save]").addEventListener("click", save);
-      back.querySelector("#plNameInput").addEventListener("keydown", function(ev){ if (ev.key === "Enter") save(); });
-    }
-    function openRenameModal(pl){
-      var back = openModal(
-        '<h3>Rename playlist</h3>' +
-        '<label for="plNameInput">Name</label>' +
-        '<input type="text" id="plNameInput" value="' + esc(pl.name) + '" maxlength="60" />' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Cancel</button>' +
-        '<button class="btn-save" type="button" data-save>Save</button></div>'
-      );
-      back.querySelector("[data-x]").addEventListener("click", closeModal);
-      function save(){
-        var name = back.querySelector("#plNameInput").value.trim();
-        if (name) pl.name = name;
-        closeModal(); render();
-      }
-      back.querySelector("[data-save]").addEventListener("click", save);
-      back.querySelector("#plNameInput").addEventListener("keydown", function(ev){ if (ev.key === "Enter") save(); });
-    }
-    function openEditSongModal(s){
-      var back = openModal(
-        '<h3>Edit song</h3>' +
-        '<label for="songTitleInput">Title</label>' +
-        '<input type="text" id="songTitleInput" value="' + esc(s.title) + '" maxlength="80" />' +
-        '<label for="songArtistInput">Artist</label>' +
-        '<input type="text" id="songArtistInput" value="' + esc(s.artist) + '" maxlength="80" />' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Cancel</button>' +
-        '<button class="btn-save" type="button" data-save>Save</button></div>'
-      );
-      back.querySelector("[data-x]").addEventListener("click", closeModal);
-      back.querySelector("[data-save]").addEventListener("click", function(){
-        var t = back.querySelector("#songTitleInput").value.trim();
-        var a = back.querySelector("#songArtistInput").value.trim();
-        if (t) s.title = t;
-        s.artist = a || "Unknown artist";
-        closeModal(); render(); renderNowPlaying();
-      });
-    }
-    function openConfirmModal(title, body, actionLabel, onOk){
-      var back = openModal(
-        '<h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Cancel</button>' +
-        '<button class="btn-save" type="button" data-ok>' + esc(actionLabel) + '</button></div>'
-      );
-      back.querySelector("[data-x]").addEventListener("click", closeModal);
-      back.querySelector("[data-ok]").addEventListener("click", function(){ closeModal(); onOk(); });
-    }
-    /* ---------- Add-to-playlist picker ----------
-       Shown right after an audio is added (upload), like Spotify's
-       "Add to playlist" menu: search your playlists, pick one,
-       create a New playlist, or Save to your Liked Songs. Picking a
-       destination adds the audio(s) there and closes the picker;
-       closing it without picking leaves the audio(s) in the library only. */
-    function addSongsToPlaylist(pl, ids){
-      var added = 0;
-      ids.forEach(function(id){ if (pl.songIds.indexOf(id) < 0){ pl.songIds.push(id); added++; } });
-      return added;
-    }
-    function openAddToPlaylistModal(songIds){
-      var ids = (songIds || []).filter(function(id){ return !!songById(id); });
-      if (!ids.length) return;
-      var first = songById(ids[0]);
-      var what = ids.length === 1 ? "“" + first.title + "”" : ids.length + " audios";
-      var back = openModal(
-        '<h3>Add to playlist</h3>' +
-        '<p>Where should ' + esc(what) + ' go? Pick a playlist below — or just close this and ' + (ids.length === 1 ? "it stays" : "they stay") + ' in your library.</p>' +
-        '<div class="picker-search">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg>' +
-          '<input type="text" id="pickerSearch" placeholder="Find a playlist" aria-label="Find a playlist" autocomplete="off" />' +
-        '</div>' +
-        '<button class="picker-row" type="button" data-picker-new><span class="picker-plus" aria-hidden="true">+</span>' +
-          '<span class="picker-texts"><span class="picker-name">New playlist</span><span class="picker-sub">Create one and add ' + (ids.length === 1 ? "this audio" : "these audios") + ' to it</span></span></button>' +
-        '<div class="picker-new-form hidden" id="pickerNewForm">' +
-          '<input type="text" id="pickerNewName" placeholder="New playlist name" maxlength="60" aria-label="New playlist name" />' +
-          '<div class="modal-actions" style="margin-top:12px"><button class="btn-cancel" type="button" data-picker-new-cancel>Back</button>' +
-          '<button class="btn-save" type="button" data-picker-new-create>Create &amp; add</button></div>' +
-        '</div>' +
-        '<button class="picker-row" type="button" data-picker-liked><span class="picker-heart">' + ICO.heartFill + '</span>' +
-          '<span class="picker-texts"><span class="picker-name">Save to your Liked Songs</span><span class="picker-sub">' + playlists[0].songIds.length + (playlists[0].songIds.length === 1 ? " song" : " songs") + '</span></span>' +
-          (ids.every(function(id){ return !!liked[id]; }) ? '<span class="picker-check" aria-hidden="true">✓</span>' : '') + '</button>' +
-        '<hr class="picker-sep"/>' +
-        '<div class="picker-list" id="pickerList" role="listbox" aria-label="Your playlists"></div>' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Just my library</button></div>'
-      );
-      var listEl = back.querySelector("#pickerList");
-      function renderPickerList(){
-        var q = (back.querySelector("#pickerSearch").value || "").trim().toLowerCase();
-        var matches = playlists.filter(function(pl){ return !pl.liked && pl.name.toLowerCase().indexOf(q) >= 0; });
-        if (!matches.length){
-          listEl.innerHTML = '<p class="picker-empty">' + (q ? 'No playlist matches “' + esc(q) + '”. Try another name, or make a New playlist above.' : 'No playlists yet — make a New playlist above.') + '</p>';
-          return;
-        }
-        listEl.innerHTML = "";
-        matches.forEach(function(pl){
-          var allIn = ids.every(function(id){ return pl.songIds.indexOf(id) >= 0; });
-          var row = document.createElement("button");
-          row.type = "button";
-          row.className = "picker-row";
-          row.setAttribute("role", "option");
-          row.setAttribute("aria-selected", allIn ? "true" : "false");
-          var cover = playlistArtHTML(pl, "pl-cover", false);
-          row.innerHTML = (cover || '<span class="pl-cover" style="background:' + playlistGrad(pl) + '">' + esc(initials(pl.name)) + '</span>') +
-            '<span class="picker-texts"><span class="picker-name">' + esc(pl.name) + '</span>' +
-            '<span class="picker-sub">Playlist · ' + pl.songIds.length + (pl.songIds.length === 1 ? " song" : " songs") + (allIn ? " · already added — tap to remove" : "") + '</span></span>' +
-            (allIn ? '<span class="picker-check" aria-hidden="true">✓</span>' : '');
-          row.addEventListener("click", function(){
-            if (allIn){
-              pl.songIds = pl.songIds.filter(function(x){ return ids.indexOf(x) < 0; });
-              toast("Removed from " + pl.name);
-            } else {
-              addSongsToPlaylist(pl, ids);
-              toast("Added to " + pl.name);
-            }
-            closeModal();
-            render(); renderNowPlaying();
-          });
-          listEl.appendChild(row);
-        });
-      }
-      renderPickerList();
-      back.querySelector("#pickerSearch").addEventListener("input", renderPickerList);
-      back.querySelector("[data-picker-liked]").addEventListener("click", function(){
-        var lp = playlists[0];
-        var allLiked = ids.every(function(id){ return !!liked[id]; });
-        if (allLiked){
-          ids.forEach(function(id){ delete liked[id]; });
-          lp.songIds = lp.songIds.filter(function(x){ return ids.indexOf(x) < 0; });
-          toast("Removed from Liked Songs");
-        } else {
-          ids.forEach(function(id){ liked[id] = true; });
-          /* newest first, matching toggleLike */
-          ids.slice().reverse().forEach(function(id){ if (lp.songIds.indexOf(id) < 0) lp.songIds.unshift(id); });
-          toast("Saved to your Liked Songs");
-        }
-        closeModal();
-        render(); renderNowPlaying();
-      });
-      var newForm = back.querySelector("#pickerNewForm");
-      back.querySelector("[data-picker-new]").addEventListener("click", function(){
-        newForm.classList.remove("hidden");
-        var inp = back.querySelector("#pickerNewName");
-        setTimeout(function(){ inp.focus(); }, 30);
-      });
-      back.querySelector("[data-picker-new-cancel]").addEventListener("click", function(){
-        newForm.classList.add("hidden");
-        back.querySelector("#pickerSearch").focus();
-      });
-      function createAndAdd(){
-        var name = back.querySelector("#pickerNewName").value.trim() || "My playlist";
-        var pl = { id: nextId(), name: name, songIds: [] };
-        playlists.push(pl);
-        addSongsToPlaylist(pl, ids);
-        closeModal();
-        toast("Created “" + name + "” and added " + (ids.length === 1 ? "your audio" : ids.length + " audios"));
-        view = { type:"playlist", id: pl.id };
-        render(); renderNowPlaying();
-      }
-      back.querySelector("[data-picker-new-create]").addEventListener("click", createAndAdd);
-      back.querySelector("#pickerNewName").addEventListener("keydown", function(ev){ if (ev.key === "Enter") createAndAdd(); });
-      back.querySelector("[data-x]").addEventListener("click", function(){
-        closeModal();
-        toast(ids.length === 1 ? "Added 1 song to your library" : "Added " + ids.length + " songs to your library");
-      });
-      /* the generic openModal focuses the first input (the search box) — good here */
-    }
-    function openUploadModal(){
-      var back = openModal(
-        '<h3>Upload music</h3><p>Add ASMR audios from this device — MP3, WAV, OGG, M4A and most other audio files work. Right after you add them, you’ll pick which playlist they go to — an existing one, a brand-new one, or your Liked Songs.</p>' +
-        '<div class="drop-zone" id="dropZone"><b>Drag &amp; drop audio files here</b><br/>or<br/>' +
-        '<button class="btn-save" type="button" id="pickFiles" style="margin-top:10px">Choose files</button></div>' +
-        '<div class="modal-actions"><button class="btn-cancel" type="button" data-x>Done</button></div>'
-      );
-      back.querySelector("[data-x]").addEventListener("click", closeModal);
-      back.querySelector("#pickFiles").addEventListener("click", function(){ $("fileInput").click(); });
-      var dz = back.querySelector("#dropZone");
-      ["dragover","dragenter"].forEach(function(e){ dz.addEventListener(e, function(ev){ ev.preventDefault(); dz.classList.add("drag"); }); });
-      ["dragleave","drop"].forEach(function(e){ dz.addEventListener(e, function(ev){ ev.preventDefault(); dz.classList.remove("drag"); }); });
-      dz.addEventListener("drop", function(ev){
-        /* handleFiles replaces this modal with the add-to-playlist picker */
-        handleFiles(ev.dataTransfer.files);
-      });
-    }
-
-    /* ================= Upload ================= */
-    function handleFiles(fileList){
-      var files = Array.prototype.slice.call(fileList || []).filter(function(f){
-        return f.type.indexOf("audio") === 0 || /\.(mp3|wav|ogg|oga|m4a|flac|aac|opus|webm)$/i.test(f.name);
-      });
-      if (!files.length){ toast("No audio files found in that selection"); return; }
-      var added = 0;
-      var newIds = [];
-      files.forEach(function(f){
-        var raw = f.name.replace(/\.[^.]+$/, "").replace(/_/g, " ").trim();
-        var title = raw || "Untitled";
-        var artist = "Unknown artist";
-        var dash = raw.split(" - ");
-        if (dash.length >= 2){ artist = dash[0].trim(); title = dash.slice(1).join(" - ").trim(); }
-        var s = {
-          id: nextId(), title: title, artist: artist,
-          src: URL.createObjectURL(f), grad: Math.floor(Math.random() * GRADS.length),
-          uploaded: true, plays:"", dur:null
-        };
-        songs.push(s);
-        newIds.push(s.id);
-        added++;
-        var probe = new Audio();
-        probe.preload = "metadata";
-        probe.src = s.src;
-        probe.addEventListener("loadedmetadata", function(){
-          if (isFinite(probe.duration)){ s.dur = probe.duration; refreshDurations(); }
-        });
-      });
-      render();
-      /* Adding an audio always asks where it goes: pick a playlist,
-         make a New playlist, or Save to Liked Songs. */
-      openAddToPlaylistModal(newIds);
-    }
-    $("fileInput").addEventListener("change", function(){
-      handleFiles(this.files);
-      this.value = "";
+/* ================= Tag filters (original site's system) =================
+   Full tag set comes from FILTERS in the catalog (the tracks' bracket
+   tags). Picked tags stack with AND: a track must carry every one. */
+var ALL_TAGS = (typeof FILTERS !== "undefined" && FILTERS.length) ? FILTERS.slice() : (function(){
+  var seen = {}, out = [];
+  songs.forEach(function(s){ (s.tags || []).forEach(function(t){ if(!seen[t]){ seen[t] = 1; out.push(t); } }); });
+  return out;
+})();
+var activeTags = [];
+/* Extra common tags the catalog's tag fields never carried: most
+   tracks only name these in their titles (thousands of tracks have
+   empty or audience-only tag fields), so each one is matched from
+   the track title — bracket tags in titles included — on top of the
+   normal tags field. Counts verified against the real catalog:
+   every one matches 33+ tracks. Existing tags above keep their
+   exact tags-field-only behavior. */
+var TITLE_TAGS = {
+  "Sister": /sister|step ?sis|\bsis\b/,
+  "Roommate": /\broom ?mates?\b/,
+  "Best Friend": /best ?friends?|bestfriend|\bbff\b/,
+  "Goth": /\bgoth/,
+  "Confession": /confess|crush/,
+  "Morning / Wake Up": /morning|wake (up|you)|wakes you|waking (up|you)|woke (you|up)/,
+  "Tomboy": /tomboy/,
+  "Boss / Coworker": /\bboss\b|co-?workers?|colleagues?|\boffice\b|secretary/,
+  "MILF": /\bmilf/,
+  "Bully": /bull(y|ies|ying)/,
+  "Succubus": /succub(us|i)/,
+  "Wife": /\bwife\b|\bwifey\b/,
+  "Holiday": /christmas|xmas|halloween|valentine/,
+  "Teacher / School": /teachers?|school|college|classroom|university|campus|detention|principal/,
+  "Brat": /\bbrat/,
+  "Shy": /\bshy\b/,
+  "Neighbor": /neighbou?rs?/,
+  "Ex-Girlfriend": /\bex\b/,
+  "Yandere": /yandere/,
+  "First Time": /first time|first-time/,
+  "Sex Toys": /\btoys\b|sex toy|vibrator|dildo|butt ?plug|hitachi/,
+  "Strap-On": /strap|pegging|pegged/,
+  "Shower / Bath": /shower|bathtub|\bbath\b|bathing/,
+  "Vampire": /vampires?/,
+  "Monster Girl": /monster/,
+  "Virginity": /virgin/,
+  "Jealous / Possessive": /jealous|possessive/,
+  "Masturbation": /masturbat|jilling|fingering myself|touching myself|playing with myself/,
+  "Free Use": /free[ -]?use|freeuse/,
+  "Nurse / Doctor": /\bnurse\b|\bdoctor\b|hospital|\bpatient\b/,
+  "Maid": /\bmaids?\b/,
+  "Squirting": /squirt/,
+  "Catgirl": /catgirl|neko|cat girl/,
+  "Anal": /\banal\b|in (my|your|her|the) ass\b|up (my|your|her) ass\b|ass ?fuck|butt ?fuck|fuck\w* (my|your|her) ass\b|butt stuff|ass (training|play|slut|obsession|fixation|whore)/
+};
+function titleTagsFor(s){
+  var t = String(s.title || "").toLowerCase(), out = [];
+  for(var k in TITLE_TAGS){ if(TITLE_TAGS[k].test(t)) out.push(k); }
+  return out;
+}
+function matchesTag(s, tag){
+  if(tag === "Audio") return !!s.src;
+  if(tag === "Popular") return playsNum(s.plays) >= 10000;
+  if(tag === "Long audios") return s.dur != null && s.dur >= 1200;
+  if(tag === "Short audios") return s.dur != null && s.dur > 0 && s.dur <= 600;
+  if(TITLE_TAGS[tag]) return (s.tags || []).indexOf(tag) > -1 || TITLE_TAGS[tag].test(String(s.title || "").toLowerCase());
+  return (s.tags || []).indexOf(tag) > -1;
+}
+function filteredBase(){
+  if(!activeTags.length) return baseList;
+  return baseList.filter(function(s){ return activeTags.every(function(t){ return matchesTag(s, t); }); });
+}
+var tagPageList = [], tagPageLimit = 30;
+function tagPageFiltered(){
+  var all = songs.slice().sort(function(a,b){ return playsNum(b.plays)-playsNum(a.plays); });
+  if(!activeTags.length) return all;
+  return all.filter(function(s){ return activeTags.every(function(t){ return matchesTag(s, t); }); });
+}
+function renderTagPageTracks(){
+  var wrap = $("tagPageRows"); if(!wrap) return;
+  if(!tracksLoaded){ wrap.innerHTML = '<p class="load-note">Loading the full catalog\…</p>'; var m0 = $("tagPageMore"); if(m0) m0.style.display = "none"; return; }
+  tagPageList = tagPageFiltered();
+  wrap.innerHTML = "";
+  var show = tagPageList.slice(0, tagPageLimit);
+  if(!show.length){ wrap.innerHTML = '<p class="empty-note">No tracks match all of those tags — try removing one.</p>'; }
+  show.forEach(function(s, i){ wrap.appendChild(makeRow(s, i, tagPageList)); });
+  var more = $("tagPageMore");
+  more.style.display = tagPageList.length > tagPageLimit ? "" : "none";
+  more.textContent = "Show all " + tagPageList.length.toLocaleString() + " tracks";
+  $("tagResultsSub").textContent = activeTags.length
+    ? tagPageList.length.toLocaleString() + " tracks match all " + activeTags.length + " picked tag" + (activeTags.length > 1 ? "s" : "") + ": " + activeTags.join(" + ")
+    : "No tags picked yet — showing the most-played tracks across the whole catalog. Pick a tag above to filter.";
+  markNowRow();
+}
+function applyTagFilters(){
+  viewList = filteredBase(); viewLimit = 30;
+  $("thSub").textContent = baseSub + (activeTags.length ? " • " + viewList.length.toLocaleString() + " tracks match all " + activeTags.length + " picked tag" + (activeTags.length > 1 ? "s" : "") : "");
+  renderTracks();
+  renderTagUI();
+  tagPageLimit = 30;
+  renderTagPageTracks();
+}
+function makePillsInto(el){
+  if(!el) return; el.innerHTML = "";
+  if(!activeTags.length) return;
+  activeTags.forEach(function(t){
+    var pill = document.createElement("span");
+    pill.className = "tag-pill";
+    pill.innerHTML = esc(t) + '<button type="button" aria-label="Remove filter ' + esc(t) + '">×</button>';
+    pill.querySelector("button").addEventListener("click", function(){ toggleTag(t); });
+    el.appendChild(pill);
+  });
+}
+function renderTagUI(){
+  var badge = $("tagBadge");
+  badge.innerHTML = activeTags.length ? '<span class="badge">' + activeTags.length + " on</span>" : "";
+  makePillsInto($("tagPills"));
+  /* On the tags page the selected row only shows when something is picked */
+  var pagePills = $("tagPillsPage");
+  if(pagePills){
+    if(activeTags.length){ makePillsInto(pagePills); $("tagsSelectedWrap").style.display = ""; }
+    else { pagePills.innerHTML = '<span style="color:var(--muted);font-size:14px;font-weight:700">None picked yet — tap any tag below</span>'; }
+  }
+  document.querySelectorAll(".tag-chip").forEach(function(c){
+    c.setAttribute("aria-pressed", activeTags.indexOf(c.dataset.tag) > -1 ? "true" : "false");
+  });
+  var n = tracksLoaded ? tagPageFiltered().length : META.totalTracks;
+  var mc = $("tagMatchCount");
+  if(mc) mc.textContent = activeTags.length
+    ? n.toLocaleString() + " track" + (n === 1 ? "" : "s") + " across the whole catalog match" + (n === 1 ? "es" : "") + " all " + activeTags.length + " tag" + (activeTags.length > 1 ? "s" : "")
+    : songs.length.toLocaleString() + " tracks in the catalog — pick tags to narrow it down";
+  var tm = $("tagsMeta");
+  if(tm) tm.textContent = ALL_TAGS.length + " tags • " + songs.length.toLocaleString() + " tracks";
+  var ch = $("tagsCountHead");
+  if(ch) ch.textContent = "All " + ALL_TAGS.length + " tags";
+}
+function openTagsPage(){
+  ensureTracks(function(){ renderTagUI(); renderTagPageTracks(); });
+  $("homeView").hidden = true;
+  $("artistView").hidden = true;
+  $("tagsView").hidden = false;
+  renderTagUI();
+  renderTagPageTracks();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function toggleTag(t){
+  var i = activeTags.indexOf(t);
+  if(i > -1) activeTags.splice(i, 1); else activeTags.push(t);
+  applyTagFilters();
+}
+(function buildTagPanel(){
+  var wrap = $("tagChips");
+  ALL_TAGS.forEach(function(t){
+    var cnt = META.tagCounts[t] || 0;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tag-chip"; b.dataset.tag = t;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = esc(t) + ' <span class="cnt">' + cnt.toLocaleString() + '</span>';
+    b.addEventListener("click", function(){ toggleTag(t); });
+    wrap.appendChild(b);
+  });
+  $("tagToggle").addEventListener("click", function(){ openTagsPage(); });
+  var navTags = $("navTags");
+  if(navTags) navTags.addEventListener("click", function(e){ e.preventDefault(); openTagsPage(); });
+  $("tagDone").addEventListener("click", function(){
+    $("tagResultsSection").scrollIntoView({behavior:"smooth"});
+  });
+  $("tagClear").addEventListener("click", function(){ activeTags = []; applyTagFilters(); });
+  $("tagsBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+  $("tagPageMore").addEventListener("click", function(){ tagPageLimit = tagPageList.length; renderTagPageTracks(); });
+  $("tagSearch").addEventListener("input", function(){
+    var q = this.value.trim().toLowerCase(); var any = false;
+    document.querySelectorAll(".tag-chip").forEach(function(c){
+      var hit = !q || c.dataset.tag.toLowerCase().indexOf(q) > -1;
+      c.style.display = hit ? "" : "none"; if(hit) any = true;
     });
+    $("tagSearchEmpty").hidden = any;
+  });
+})();
+$("thPlay").addEventListener("click", function(){ if(viewList.length) playSong(viewList[0], viewList); });
 
-    /* ================= Playback ================= */
-    function playFromContext(contextIds, startId){
-      if (!contextIds.length) return;
-      if (currentId === startId && queue.join() === contextIds.join()){
-        togglePlay();
-        return;
-      }
-      queue = contextIds.slice();
-      queuePos = queue.indexOf(startId);
-      loadSong(startId, true);
-    }
-    function loadSong(id, autoplay){
-      var s = songById(id); if (!s) return;
-      currentId = id;
-      isLoading = !!autoplay;
-      audio.preload = "auto";
-      audio.src = s.src;
-      audio.load();
-      if (autoplay) audio.play().catch(function(){});
-      renderNowPlaying();
-      markPlayingRows();
-      renderSidebar();
-    }
+var popular = META.popular.slice();
+function showPopular(){ setView(popular, "Popular tracks", "The most-played audios across all " + ARTIST_NAMES.length + " artists", "assets/f3-angelfaceva.webp"); highlightLib(null); }
+/* ================= Artist page (Spotify-style) =================
+   Clicking an artist anywhere opens her own page: big header,
+   her full track list, an About area (bio written only from what
+   her real tracks/tags are about — no invented personal details)
+   with social buttons, and a recommended-artists row at the
+   bottom picked by shared content tags. Nothing on the page
+   links out anywhere, and
+   Instagram / Patreon / YouTube render as empty "add link" slots
+   until a real URL is known — no URL is ever invented. */
+var avList = [], avLimit = 20, avName = "";
+function artistAge(name){ return (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null; }
+function artistBio(name){
+  var st = STAT_BY_NAME[name] || {};
+  var list = byArtist[name] || [];
+  var tags = st.tags || contentTagsFor(list);
+  var total = st.plays != null ? st.plays : list.reduce(function(t,s){ return t + playsNum(s.plays); }, 0);
+  var parts = [];
+  if(tags.length >= 2){
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog. Her audios lean into " + tags[0] + " and " + tags[1] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
+  } else if(tags.length === 1){
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog, leaning into " + tags[0] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
+  } else {
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog.");
+  }
+  if(tags.length >= 3) parts.push("Also in heavy rotation across her catalog: " + tags.slice(2,5).join(", ") + ".");
+  var topT = st.top || list[0];
+  if(topT) parts.push("Her most-played track is “" + topT.title + "” (" + topT.plays + " plays), and her tracks have " + total.toLocaleString() + " plays in all. Every audio here is her real recording.");
+  return parts.join(" ");
+}
+function renderSocials(name){
+  /* No outbound links anywhere on the page — her socials render as
+     empty "add link" slots until a real URL is known. */
+  var wrap = $("avSocials"); wrap.innerHTML = "";
+  ["Instagram", "Patreon", "YouTube"].forEach(function(label){
+    var s = document.createElement("span");
+    s.className = "social-slot"; s.setAttribute("aria-disabled", "true");
+    s.innerHTML = esc(label) + " <small>Add link</small>";
+    wrap.appendChild(s);
+  });
+}
+function similarArtists(name){
+  var mine = {};
+  ((STAT_BY_NAME[name] || {}).tags || contentTagsFor(byArtist[name] || [])).slice(0, 10).forEach(function(t){ mine[t] = 1; });
+  var scored = ARTIST_NAMES.filter(function(n){ return n !== name; }).map(function(n){
+    var theirs = ((STAT_BY_NAME[n] || {}).tags || []).slice(0, 10);
+    var shared = theirs.filter(function(t){ return mine[t]; });
+    return { name:n, shared:shared, tracks:(STAT_BY_NAME[n] || {}).tracks || 0 };
+  });
+  scored.sort(function(a,b){ return b.shared.length - a.shared.length || b.tracks - a.tracks; });
+  return scored.slice(0, 6);
+}
+function renderAvTracks(){
+  var wrap = $("avRows"); wrap.innerHTML = "";
+  avList.slice(0, avLimit).forEach(function(s, i){ wrap.appendChild(makeRow(s, i, avList)); });
+  var more = $("avMore");
+  more.style.display = avList.length > avLimit ? "" : "none";
+  more.textContent = "Show all " + avList.length.toLocaleString() + " tracks";
+  markNowRow();
+}
+function openArtist(name){
+  avName = name; avList = byArtist[name] || []; avLimit = 20;
+  var age = artistAge(name);
+  var total = (STAT_BY_NAME[name] || {}).plays != null ? STAT_BY_NAME[name].plays : avList.reduce(function(t,s){ return t + playsNum(s.plays); }, 0);
+  $("avArt").src = ARTIST_ICONS[name] || "";
+  $("avArt").alt = "Icon for " + name;
+  $("avName").textContent = name;
+  $("avMeta").innerHTML = '<span class="who"><i>♪</i> ' + esc(name) + '</span>' + (age ? ' • <span>Age ' + esc(age) + '</span>' : '') + ' • <span>' + ((STAT_BY_NAME[name] || {}).tracks || avList.length) + ' tracks</span> • <span>' + total.toLocaleString() + ' plays</span>';
+  $("avBio").textContent = artistBio(name);
+  $("avRecH").innerHTML = 'More like ' + esc(name) + ' <span class="jp">おすすめ</span>';
+  renderSocials(name);
+  if(!tracksLoaded){
+    $("avRows").innerHTML = '<p class="load-note">Loading her tracks\…</p>';
+    $("avMore").style.display = "none";
+    ensureTracks(function(){ if(avName === name && !$("artistView").hidden){ avList = byArtist[name] || []; renderAvTracks(); } });
+  } else { renderAvTracks(); }
+  var recs = $("avRecs"); recs.innerHTML = "";
+  similarArtists(name).forEach(function(r){
+    var age2 = artistAge(r.name);
+    var c = document.createElement("button");
+    c.className = "rec-card"; c.type = "button";
+    c.innerHTML = '<img src="' + ARTIST_ICONS[r.name] + '" alt="Icon for ' + esc(r.name) + '" loading="lazy"><h3>' + esc(r.name) + '</h3><p>' + (age2 ? 'Age ' + esc(age2) + ' • ' : '') + 'Artist • ' + r.tracks + ' tracks</p>' + (r.shared.length ? '<p class="shared">Shares: ' + esc(r.shared.slice(0,3).join(", ")) + '</p>' : '');
+    c.addEventListener("click", function(){ openArtist(r.name); });
+    recs.appendChild(c);
+  });
+  $("homeView").hidden = true;
+  $("tagsView").hidden = true;
+  $("artistView").hidden = false;
+  highlightLib(name);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function showHome(){
+  $("artistView").hidden = true;
+  $("tagsView").hidden = true;
+  $("homeView").hidden = false;
+}
+function showArtist(name){ openArtist(name); }
+$("avBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+$("avPlay").addEventListener("click", function(){ if(avList.length) playSong(avList[0], avList); });
+$("avMore").addEventListener("click", function(){ avLimit = avList.length; renderAvTracks(); });
+document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags") return; a.addEventListener("click", function(){ showHome(); }); });
+function highlightLib(name){
+  document.querySelectorAll(".lib-item").forEach(function(b){ b.classList.toggle("active", b.dataset.artist === name); });
+  document.querySelectorAll(".artist-card").forEach(function(c){ c.style.outline = c.dataset.artist === name ? "2px solid var(--pink)" : ""; });
+}
 
-    /* Warm the browser cache in the background, one track at a time,
-       biggest (Arielliee) tracks first — so tapping play starts
-       right away instead of waiting on a multi-MB download. */
-    var preloadedSrcs = {};
-    function preloadTrack(src, done){
-      if (!src || preloadedSrcs[src]){ if (done) done(); return; }
-      preloadedSrcs[src] = true;
-      var finish = function(){ if (done) done(); };
-      if (window.fetch){
-        fetch(src).then(function(r){ return r.blob(); }).then(finish, finish);
-      } else {
-        var a = new Audio();
-        a.preload = "auto";
-        a.addEventListener("canplaythrough", finish, { once:true });
-        a.addEventListener("error", finish, { once:true });
-        a.src = src;
-        setTimeout(finish, 8000);
-      }
-    }
-    function preloadAllTracks(){
-      var order = songs.slice().sort(function(a, b){
-        var as = a.src.indexOf("arielliee") >= 0 ? 0 : 1;
-        var bs = b.src.indexOf("arielliee") >= 0 ? 0 : 1;
-        return as - bs;
-      });
-      var i = 0;
-      (function next(){
-        if (i >= order.length) return;
-        var s = order[i++];
-        if (s.uploaded || s.src.indexOf("http") === 0){ next(); return; }
-        preloadTrack(s.src, next);
-      })();
-    }
-    function togglePlay(){
-      if (currentId == null){
-        if (songs.length) playFromContext(songs.map(function(s){ return s.id; }), songs[0].id);
-        return;
-      }
-      if (audio.paused) audio.play().catch(function(){}); else audio.pause();
-    }
-    function markPlayingRows(){
-      document.querySelectorAll(".track-row").forEach(function(row){
-        row.classList.toggle("playing", +row.getAttribute("data-row") === currentId);
-      });
-      document.querySelectorAll("[data-add-row]").forEach(function(row){
-        row.classList.toggle("playing", +row.getAttribute("data-add-row") === currentId);
-      });
-    }
-    function nextSong(auto){
-      if (!queue.length) return;
-      if (repeatMode === 2 && auto){ audio.currentTime = 0; audio.play().catch(function(){}); return; }
-      var pos;
-      if (shuffle && queue.length > 1){
-        do { pos = Math.floor(Math.random() * queue.length); } while (pos === queuePos);
-      } else {
-        pos = queuePos + 1;
-        if (pos >= queue.length){
-          if (repeatMode === 1 || !auto) pos = 0;
-          else { audio.pause(); return; }
-        }
-      }
-      queuePos = pos;
-      loadSong(queue[queuePos], true);
-    }
-    function prevSong(){
-      if (!queue.length) return;
-      if (audio.currentTime > 3){ audio.currentTime = 0; return; }
-      queuePos = (queuePos - 1 + queue.length) % queue.length;
-      loadSong(queue[queuePos], true);
-    }
-    function renderNowPlaying(){
-      var np = $("nowPlaying");
-      var s = currentId != null ? songById(currentId) : null;
-      if (!s){
-        np.innerHTML = '<div class="now-empty">Pick a song to start listening</div>';
-      } else {
-        np.innerHTML =
-          (artistIcon(s.artist) ? '<img class="t-art" src="' + artistIcon(s.artist) + '" alt="' + esc(s.artist) + ' icon" loading="lazy"/>' : '<span class="t-art" style="background:' + gradFor(s) + '">' + esc(initials(s.title)) + '</span>') +
-          '<span class="now-texts"><span class="now-title" style="display:block">' + esc(s.title) + '</span>' +
-          '<span class="now-artist" style="display:block">' + esc(s.artist) + '</span>' +
-          (isLoading ? '<span class="now-status" style="display:block">Loading…</span>' : '') + '</span>' +
-          '<button class="heart-btn' + (liked[s.id] ? " liked" : "") + '" type="button" id="nowLike" aria-label="Like current song">' +
-          (liked[s.id] ? ICO.heartFill : ICO.heart) + '</button>';
-        $("nowLike").addEventListener("click", function(){ toggleLike(s.id); });
-      }
-      $("playIcon").classList.toggle("hidden", !audio.paused);
-      $("pauseIcon").classList.toggle("hidden", audio.paused);
-      $("playBtn").classList.toggle("loading", isLoading);
-      renderMiniPlayer();
-      renderNowPlayingOverlay();
-    }
+/* ================= Artists: sidebar library (Version Two) ================= */
+var libList = $("libList");
+ARTIST_NAMES.forEach(function(name){
+  var n = (STAT_BY_NAME[name] || {}).tracks || 0;
+  var age = (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null;
+  var b = document.createElement("button");
+  b.className = "lib-item"; b.type = "button"; b.dataset.artist = name; b.loading = "lazy";
+  b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
+  b.addEventListener("click", function(){ showArtist(name); });
+  libList.appendChild(b);
+});
 
-    /* player events */
-    audio.addEventListener("play", function(){ renderNowPlaying(); markPlayingRows(); renderSidebar(); });
-    audio.addEventListener("pause", function(){ isLoading = false; renderNowPlaying(); renderSidebar(); });
-    audio.addEventListener("waiting", function(){ isLoading = true; renderNowPlaying(); });
-    audio.addEventListener("playing", function(){ isLoading = false; renderNowPlaying(); });
-    audio.addEventListener("error", function(){
-      if (currentId == null) return;
-      isLoading = false;
-      renderNowPlaying();
-      toast("That one couldn't load — check your connection and tap it again");
-    });
-    audio.addEventListener("ended", function(){ nextSong(true); });
-    audio.addEventListener("loadedmetadata", function(){
-      $("timeDur").textContent = fmt(audio.duration);
-      var s = currentId != null ? songById(currentId) : null;
-      if (s && isFinite(audio.duration)){ s.dur = audio.duration; refreshDurations(); }
-    });
-    audio.addEventListener("timeupdate", function(){
-      if (seeking) return;
-      var d = audio.duration || 0;
-      $("timeCur").textContent = fmt(audio.currentTime);
-      var pct = d ? (audio.currentTime / d) * 1000 : 0;
-      var bar = $("seekBar");
-      bar.value = pct;
-      bar.style.setProperty("--fill", (pct / 10) + "%");
-      updateMiniProgress();
-      syncNpSeek();
-    });
-    $("seekBar").addEventListener("input", function(){
-      seeking = true;
-      var d = audio.duration || 0;
-      $("timeCur").textContent = fmt(d * this.value / 1000);
-      this.style.setProperty("--fill", (this.value / 10) + "%");
-    });
-    $("seekBar").addEventListener("change", function(){
-      var d = audio.duration || 0;
-      if (d) audio.currentTime = d * this.value / 1000;
-      seeking = false;
-    });
-    $("volBar").addEventListener("input", function(){
-      audio.volume = this.value / 100;
-      audio.muted = false;
-      this.style.setProperty("--fill", this.value + "%");
-    });
-    $("muteBtn").addEventListener("click", function(){
-      audio.muted = !audio.muted;
-      toast(audio.muted ? "Muted" : "Volume on");
-    });
-    $("playBtn").addEventListener("click", togglePlay);
-    $("nextBtn").addEventListener("click", function(){ nextSong(false); });
-    $("prevBtn").addEventListener("click", prevSong);
-    $("shuffleBtn").addEventListener("click", function(){
-      shuffle = !shuffle;
-      this.classList.toggle("on", shuffle);
-      toast(shuffle ? "Shuffle on" : "Shuffle off");
-    });
-    $("repeatBtn").addEventListener("click", function(){
-      repeatMode = (repeatMode + 1) % 3;
-      this.classList.toggle("on", repeatMode > 0);
-      this.title = repeatMode === 2 ? "Repeat one" : "Repeat";
-      toast(repeatMode === 0 ? "Repeat off" : repeatMode === 1 ? "Repeat all" : "Repeat one");
-    });
-    document.addEventListener("keydown", function(ev){
-      if (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA") return;
-      if (ev.code === "Space"){ ev.preventDefault(); togglePlay(); }
-    });
+/* ================= ASMR girls — shelves & browse (Version Two) ================= */
+var ARTIST_JP = {
+  "Arielliee":"アリエリー", "AngelFaceVA":"エンジェルフェイス", "thousandhunny":"サウザンドハニー",
+  "SereneTangerine":"セリーン・タンジェリン", "MamaYunya":"ママユーニャ", "smutwife":"スマートワイフ",
+  "The_Nurse_Audio":"ザ・ナース", "DejaMidnight":"デジャ・ミッドナイト", "muffinsmuffins":"マフィンズ",
+  "impatiently_yours":"インペイシェントリー", "MomentsOfIvy":"モーメンツ・オブ・アイビー", "fromyourmouth":"フロム・ユア・マウス",
+  "Technical_criy":"テクニカル・クライ", "VenusDeVelours":"ヴィーナス・ド・ヴェルール", "mothinhaler":"モス・インヘイラー",
+  "Lamiacy":"ラミアシー", "sleepyeepygworl":"スリーピー・ガール", "SensuaLina":"センシュアリーナ",
+  "misslofn":"ミス・ロフン", "lolabites":"ロラバイツ", "jupiter_june":"ジュピター・ジューン",
+  "pipsqueaky-toy":"ピップスキーキー", "r0tt3nl1ttl3b1tch":"ロッテン", "nuzzlemonster":"ナズルモンスター",
+  "kitty_catt_":"キティ・キャット", "Head_Violinist":"ヘッド・ヴァイオリニスト", "potentially_venus":"ポテンシャリー・ヴィーナス", "4_my_eyes_only":"フォー・マイ・アイズ・オンリー", "Evesrestrictedsection":"イヴズ・リストリクテッド", "TeacupAudioContent":"ティーカップ・オーディオ", "mysticmommy":"ミスティック・マミー", "LittleDirtyBirdy":"リトル・ダーティ・バーディ", "nixatniteva":"ニックス・アット・ナイト", "darlingmollie":"ダーリン・モリー", "QueenCocoKimmie":"クイーン・ココ・キミー", "scarletscomfortVA":"スカーレット・コンフォート", "kinkyshibby":"キンキー・シッビー", "ClemWhispers":"クレム・ウィスパーズ", "wildgonewild":"ワイルド・ゴーン・ワイルド", "DepravedDescent":"ディプレイブド・ディセント", "WillowTalk":"ウィロー・トーク", "softlygf":"ソフトリー・ジーエフ", "LunaMyMangos":"ルナ・マイ・マンゴーズ",
+  "byebutterflybye":"バイバタフライ", "chuwa":"チュワ", "DankMagicianGrill":"ダンク・マジシャン", "IvyWilde":"アイビー・ワイルド",
+  "kittycait":"キティ・ケイト", "PoisonIveh":"ポイズン・アイヴィー", "rosymaplemothwitch":"ロージー・メイプル", "summerbunny":"サマー・バニー",
+  "amelialuvly":"アメリア・ラブリー", "audio200":"オーディオ200", "audioharlot":"オーディオ・ハーロット", "babyhannah":"ベイビー・ハンナ", "butmaybeyes":"バット・メイビー・イエス", "erinthegato":"エリン・ザ・ガトー", "ghostie_mc":"ゴースティ", "gooneraudiolabs":"グーナー・オーディオ・ラボ", "greenbee09":"グリーン・ビー", "head_empty":"ヘッド・エンプティ", "jamescober2004":"ジェームズ・コーバー", "jassylazymoo":"ジャシー・レイジー・ムー", "kitty-vera":"キティ・ヴェラ", "lilbeachblonde":"リル・ビーチ・ブロンド", "ohshelly":"オー・シェリー", "pompompuppy":"ポンポン・パピー", "pretty_shy_girl":"プリティ・シャイ・ガール", "rosepetalkitty":"ローズ・ペタル・キティ", "singmypraise":"シング・マイ・プレイズ", "sweetformama":"スウィート・フォー・ママ", "thenaughtykettle":"ノーティ・ケトル", "willcumforpopplers":"ウィル・フォー・ポップラーズ", "bella-lune":"ベラ・ルーン", "ladyjenniferal":"レディ・ジェニファー", "lurkydip":"ラーキー・ディップ",
+  "dreams_of_peaches":"ドリームズ・オブ・ピーチズ", "jillyhorrorshow":"ジリー・ホラーショー", "pinkvelvetkat":"ピンク・ベルベット・キャット", "kduder86":"ケーデューダー86"
+};
+var SKIP_TAGS = { "F4M":1, "F4A":1, "F4F":1, "M4F":1, "Script Fill":1 };
+var WANT = {
+  "Sleep Aid":"help drifting off to sleep", "Comfort":"comfort after a long day", "Cuddling":"close, cuddly company",
+  "Girlfriend / GFE":"real girlfriend company", "Teasing":"playful teasing", "Aftercare":"gentle aftercare",
+  "Praise":"praise that melts you", "Kissing":"kisses and closeness", "JOI":"guided, encouraging JOI",
+  "Roleplay":"getting lost in a roleplay", "Mommy":"mommy-style care and attention", "Whispering":"soft whispers up close",
+  "Begging":"sweet, needy begging", "Dirty Talk":"filthy dirty talk", "Wet Sounds":"wet, close-up sounds",
+  "Moaning":"soft moaning in your ear", "Fdom":"a dominant streak", "Fsub":"a sweet submissive side",
+  "Gentle":"something soft and gentle", "Ramblefap":"unscripted, intimate ramblefap sessions", "Daddy":"daddy dynamics",
+  "Good Boy":"good-boy praise", "Good Girl":"good-girl energy", "Spanking":"spanking and discipline",
+  "Edging":"slow, torturous edging", "Handjob":"hands-on attention", "Blowjob":"oral attention",
+  "Whimpering":"soft whimpering", "Breeding":"breeding talk", "Cunnilingus":"her being eaten out"
+};
+function contentTagsFor(list){
+  var freq = {};
+  list.forEach(function(s){ (s.tags || []).forEach(function(t){ if(!SKIP_TAGS[t]) freq[t] = (freq[t] || 0) + 1; }); });
+  return Object.keys(freq).sort(function(a,b){ return freq[b] - freq[a]; });
+}
 
-    /* ================= Nav & search ================= */
-    $("navHome").addEventListener("click", function(){ view = { type:"home" }; render(); });
-    $("navSearch").addEventListener("click", function(){ $("searchInput").focus(); view = { type:"search", query: $("searchInput").value }; render(); });
-    $("mNavHome").addEventListener("click", function(){ view = { type:"home" }; render(); });
-    $("mNavSearch").addEventListener("click", function(){ view = { type:"search", query: $("searchInput").value }; render(); $("searchInput").focus(); });
-    $("mNavLibrary").addEventListener("click", function(){ view = { type:"library" }; render(); });
-    $("mNavPremium").addEventListener("click", function(){ view = { type:"premium" }; render(); });
-    $("mNavCreate").addEventListener("click", function(){ openCreatePlaylistModal(null); });
-    document.querySelectorAll("[data-mpill]").forEach(function(p){
-      p.addEventListener("click", function(){
-        mobilePill = p.getAttribute("data-mpill") || "all";
-        if (view.type !== "home"){ view = { type:"home" }; }
-        render();
-      });
+function artistStats(name){ var st = STAT_BY_NAME[name] || {}; return {name:name, tracks:st.tracks || 0, plays:st.plays || 0, tags:st.tags || [], age:artistAge(name), top:st.top}; }
+var ALL_STATS = ARTIST_NAMES.map(artistStats);
+function sortedStats(mode){
+  var a = ALL_STATS.slice();
+  if(mode==="tracks") a.sort(function(x,y){return y.tracks-x.tracks||y.plays-x.plays;});
+  else if(mode==="az") a.sort(function(x,y){return x.name.localeCompare(y.name);});
+  else a.sort(function(x,y){return y.plays-x.plays||y.tracks-x.tracks;}); /* popular & plays: by total plays */
+  return a;
+}
+function makeShelfCard(st){
+  var c=document.createElement("button"); c.className="shelf-card"; c.type="button";
+  c.innerHTML='<img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async"><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(st.tags[0]?esc(st.tags[0]):'ASMR')+'</small><span class="ap" aria-hidden="true">▶</span>';
+  c.addEventListener("click",function(e){ if(e.target.classList.contains("ap")){ if(st.top){ playSong(st.top, byArtist[st.name]); ensureTracks(function(){ if(currentSong === st.top){ queue = byArtist[st.name] || queue; qIdx = queue.indexOf(currentSong); } }); } return;} showArtist(st.name); });
+  return c;
+}
+var SHELVES=[
+  {id:"companions", title:"Start here — your companions", jp:"おかえり", type:"anime"},
+  {id:"popular", title:"Most popular", jp:"人気", filter:function(st){return true;}, sort:"popular"},
+  {id:"gfe", title:"Girlfriend experience", jp:"彼女", filter:function(st){return st.tags.indexOf("Girlfriend / GFE")>-1;}},
+  {id:"sleep", title:"Sleep & wind-down", jp:"おやすみ", filter:function(st){return st.tags.indexOf("Sleep Aid")>-1||st.tags.indexOf("Comfort")>-1;}},
+  {id:"roleplay", title:"Roleplay", jp:"ロールプレイ", filter:function(st){return st.tags.indexOf("Roleplay")>-1;}},
+  {id:"prolific", title:"Most tracks to explore", jp:"たくさん", filter:function(st){return true;}, sort:"tracks"}
+];
+var shelvesEl=$("shelves");
+SHELVES.forEach(function(sh){
+  var sec=document.createElement("div"); sec.className="shelf"; sec.dataset.shelf=sh.id;
+  sec.innerHTML='<div class="shelf-head"><h3>'+esc(sh.title)+' <span class="jp">'+esc(sh.jp)+'</span></h3><button class="see-all" type="button">See all</button></div><div class="shelf-row"></div>';
+  sec.querySelector(".see-all").addEventListener("click",function(){ openBrowse(sh); });
+  shelvesEl.appendChild(sec);
+});
+function renderShelf(sec){
+  if(sec.dataset.done) return;
+  var sh=SHELVES.find(function(x){return x.id===sec.dataset.shelf;});
+  var row=sec.querySelector(".shelf-row");
+  if(!sh||!row) return;
+  sec.dataset.done="1";
+  row.innerHTML="";
+  if(sh.type==="anime"){
+    GIRLS.forEach(function(g){
+      var c=document.createElement("button"); c.className="shelf-card"; c.type="button"; c.dataset.vibe=g.vibe;
+      c.innerHTML='<img src="'+g.img+'" alt="Portrait of '+esc(g.name)+'" loading="eager" decoding="async"><b>'+esc(g.name)+' <span class="age">· '+g.age+'</span></b><small>'+esc(g.tag)+'</small><span class="ap" aria-hidden="true">▶</span>';
+      c.addEventListener("click",function(){ selectGirl(g.id,true); });
+      row.appendChild(c);
     });
-    $("mobileAvatar").addEventListener("click", function(){ view = { type:"library" }; render(); });
-    $("createPlaylistBtn").addEventListener("click", function(){ openCreatePlaylistModal(null); });
-    $("uploadBtnSide").addEventListener("click", openUploadModal);
-    $("uploadBtnTop").addEventListener("click", openUploadModal);
-    var searchTimer = null;
-    $("searchInput").addEventListener("input", function(){
-      var q = this.value;
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(function(){
-        view = q.trim() ? { type:"search", query:q } : { type:"home" };
-        render();
-        var inp = $("searchInput");
-        inp.focus();
-        inp.setSelectionRange(inp.value.length, inp.value.length);
-      }, 180);
-    });
-    document.addEventListener("keydown", function(ev){ if (ev.key === "Escape"){ closeMenu(); closeModal(); } });
+    return;
+  }
+  var mode=sh.sort||$("sortSelect").value||"popular";
+  sortedStats(mode).filter(sh.filter).slice(0,18).forEach(function(st){ row.appendChild(makeShelfCard(st)); });
+}
+/* Render every shelf up front, scoped to #shelves only. The shelves are
+   the main browse UI, so they must be populated on load — and the
+   Favourites block in "Picked for you" also carries class="shelf" but
+   has no data-shelf: observing/rendering it cleared the favourites row
+   and threw, which aborted the whole lazy-load batch and left every
+   real shelf empty. */
+document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
+/* Favourites row */
+(function(){ var row=$("favRow"); sortedStats("popular").slice(0,14).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
+/* Browse-all grid: 4 across, paged, lazy images */
+var browseList=[], browseLimit=48, browseShelf=null;
+function currentBrowseList(){
+  var mode=$("sortSelect").value||"popular";
+  var a=sortedStats(mode);
+  if(browseShelf && browseShelf.filter) a=a.filter(browseShelf.filter);
+  if(browseShelf && browseShelf.type==="anime") return a; /* anime shelf See-all still browses all artists */
+  return a;
+}
+function renderBrowse(){
+  browseList=currentBrowseList();
+  var grid=$("browseGrid"); grid.innerHTML="";
+  browseList.slice(0,browseLimit).forEach(function(st){
+    var c=document.createElement("button"); c.className="browse-card"; c.type="button";
+    c.innerHTML='<img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy"><h3>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</h3><p>'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</p>';
+    c.addEventListener("click",function(){ showArtist(st.name); });
+    grid.appendChild(c);
+  });
+  $("browseCount").textContent=browseList.length.toLocaleString()+" ASMR girls — showing "+Math.min(browseLimit,browseList.length)+" (sorted: "+$("sortSelect").selectedOptions[0].text+")";
+  $("browseMore").style.display=browseList.length>browseLimit?"":"none";
+  $("browseMore").textContent="Show more ("+(browseList.length-Math.min(browseLimit,browseList.length))+" left)";
+}
+function openBrowse(sh){ browseShelf=sh||null; browseLimit=48; $("browseAll").hidden=false; renderBrowse(); $("browseAll").scrollIntoView({behavior:"smooth",block:"start"}); }
+$("browseAllBtn").addEventListener("click",function(){ openBrowse(null); });
+document.querySelectorAll("[data-seeall]").forEach(function(b){ b.addEventListener("click",function(){ openBrowse(SHELVES.find(function(x){return x.id===b.dataset.seeall;})); }); });
+$("browseClose").addEventListener("click",function(){ $("browseAll").hidden=true; });
+$("browseMore").addEventListener("click",function(){ browseLimit+=48; renderBrowse(); });
+$("sortSelect").addEventListener("change",function(){
+  document.querySelectorAll("#shelves .shelf").forEach(function(s){ delete s.dataset.done; });
+  document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
+  var fr=$("favRow"); fr.innerHTML=""; sortedStats($("sortSelect").value).slice(0,14).forEach(function(st){ fr.appendChild(makeShelfCard(st)); });
+  if(!$("browseAll").hidden) { browseLimit=48; renderBrowse(); }
+});
+$("moreFiltersBtn").addEventListener("click",function(){
+  var panel=$("moreFiltersPanel"); var open=panel.hidden; panel.hidden=!open; this.setAttribute("aria-expanded",open); this.textContent=open?"More filters ▴":"More filters ▾";
+});
 
-    /* ================= Init ================= */
-    $("volBar").style.setProperty("--fill", "80%");
-    render();
-    renderNowPlaying();
-    probeDurations();
-    /* No background audio preloading: the old cache-warming downloaded
-       the 8 MB of local audio on every page load and slowed everything down.
-       A track is warmed only when you touch/hover its row. */
-    </script>
-  </body>
+/* ================= Search — by title first, then artist & tags =================
+   Titles are searched word-by-word (order doesn't matter, punctuation
+   and curly apostrophes are ignored), so "girlfriend sleepy" finds
+   "Your sleepy girlfriend rides your cock". Best title matches rank
+   first, then artist matches, then tag matches; ties break by plays.
+   Searching scrolls straight to the Tracks list so results are visible. */
+function normSearch(s){
+  return String(s || "").toLowerCase()
+    .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function searchScore(s, qNorm, words){
+  var title = normSearch(s.title);
+  var artist = normSearch(s.artist);
+  var tags = (s.tags || []).concat(titleTagsFor(s)).map(normSearch).join(" ");
+  var hay = title + " " + artist + " " + tags;
+  for(var i = 0; i < words.length; i++){ if(hay.indexOf(words[i]) === -1) return -1; }
+  if(title === qNorm) return 100;
+  if(title.indexOf(qNorm) === 0) return 85;
+  if(title.indexOf(qNorm) > -1) return 65;
+  var inTitle = words.filter(function(w){ return title.indexOf(w) > -1; }).length;
+  if(inTitle === words.length) return 55;
+  if(inTitle > 0) return 30 + inTitle;
+  if(artist.indexOf(qNorm) > -1) return 20;
+  return 10;
+}
+var searchTimer = null;
+function runSearch(raw, scroll){
+  var q = String(raw || "").trim();
+  if(q && !tracksLoaded){
+    showHome();
+    $("thTitle").textContent = "Searching\…";
+    $("thSub").textContent = "Loading the full catalog \u2014 one moment";
+    ensureTracks(function(){ runSearch(raw, scroll); });
+    return;
+  }
+  var top = $("searchInput"), inTracks = $("titleSearchInput");
+  if(top && top.value !== q) top.value = q;
+  if(inTracks && inTracks.value !== q) inTracks.value = q;
+  var clearBtn = $("titleSearchClear");
+  if(clearBtn) clearBtn.style.display = q ? "" : "none";
+  showHome();
+  if(!q){ showPopular(); return; }
+  var qNorm = normSearch(q);
+  var words = qNorm.split(" ").filter(Boolean);
+  if(!words.length){ showPopular(); return; }
+  var scored = [];
+  songs.forEach(function(s){
+    var sc = searchScore(s, qNorm, words);
+    if(sc > -1) scored.push({ s:s, sc:sc, byTitle: normSearch(s.title).indexOf(qNorm) > -1 || words.every(function(w){ return normSearch(s.title).indexOf(w) > -1; }) });
+  });
+  scored.sort(function(a,b){ return b.sc - a.sc || playsNum(b.s.plays) - playsNum(a.s.plays); });
+  var hits = scored.map(function(x){ return x.s; });
+  var titleCount = scored.filter(function(x){ return x.byTitle; }).length;
+  setView(hits, "Results for “" + q + "”",
+    hits.length.toLocaleString() + " tracks match — " + titleCount.toLocaleString() + " by title" + (hits.length - titleCount > 0 ? ", " + (hits.length - titleCount).toLocaleString() + " by artist / tag" : ""),
+    "assets/hero3.webp");
+  highlightLib(null);
+  if(scroll){
+    var h = $("tracks-h");
+    if(h) h.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+}
+function queueSearch(raw, scroll){
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ runSearch(raw, scroll); }, 220);
+}
+$("searchInput").addEventListener("input", function(){ queueSearch(this.value, true); });
+$("titleSearchInput").addEventListener("input", function(){ queueSearch(this.value, false); });
+$("titleSearchClear").addEventListener("click", function(){ runSearch("", false); $("titleSearchInput").focus(); });
+
+/* ================= Girls UI — quick picks & themes ================= */
+var quick = $("quick"), themesEl = $("themes");
+GIRLS.forEach(function(g){
+  var q = document.createElement("button");
+  q.className = "quick-card"; q.type = "button";
+  q.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy"><b>' + g.name + ', ' + g.age + '<small>' + esc(g.theme) + '</small></b><span class="qp" aria-hidden="true">▶</span>';
+  q.addEventListener("click", function(){ selectGirl(g.id, true); });
+  quick.appendChild(q);
+  var th = document.createElement("button");
+  th.className = "theme"; th.type = "button";
+  th.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy"><div><h3>' + esc(g.theme) + ' — with ' + g.name + ', ' + g.age + '</h3><p>' + esc(g.themeDesc) + '</p></div><span class="go">›</span>';
+  th.addEventListener("click", function(){ selectGirl(g.id, false); window.scrollTo({top:0, behavior:"smooth"}); });
+  themesEl.appendChild(th);
+});
+$("filters").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-filter]"); if(!btn) return;
+  document.querySelectorAll("[data-filter]").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+  btn.setAttribute("aria-pressed","true");
+  var f = btn.dataset.filter;
+  var sec=document.querySelector('[data-shelf="companions"]');
+  if(sec){ renderShelf(sec); sec.scrollIntoView({behavior:"smooth",block:"center"}); sec.querySelectorAll(".shelf-card").forEach(function(card){ card.style.display=(f==="all"||card.dataset.vibe===f)?"":"none"; }); }
+});
+
+/* ================= Petals ================= */
+(function(){
+  var wrap = $("petals");
+  for(var i = 0; i < 12; i++){
+    var p = document.createElement("span"); p.className = "petal";
+    p.style.left = (Math.random()*100) + "%";
+    p.style.animationDuration = (10 + Math.random()*10) + "s";
+    p.style.animationDelay = (-Math.random()*12) + "s";
+    p.style.transform = "scale(" + (0.6 + Math.random()*0.9) + ")";
+    wrap.appendChild(p);
+  }
+})();
+
+showPopular();
+selectGirl("sakura", false);
+</script>
+</body>
 </html>
