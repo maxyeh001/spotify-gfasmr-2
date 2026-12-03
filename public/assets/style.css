@@ -882,3 +882,7 @@
         .capsule-scroll > .capsule{ flex:0 0 200px; width:200px; }
         .pl-arrow{ width:38px !important; height:38px; min-width:38px; min-height:38px !important; }
       }
+
+/* "Show all songs" button on home — loads the rest of the list on demand */
+.show-more-btn{ display:block; margin:18px auto 8px; padding:12px 26px; border-radius:999px; border:1px solid #7a4a66; background:#42243a; color:#fff5f9; font:600 15px Quicksand,sans-serif; cursor:pointer; }
+.show-more-btn:hover{ background:#513049; }

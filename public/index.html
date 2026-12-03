@@ -155,7 +155,7 @@
     <div id="menuRoot"></div>
     <div id="modalRoot"></div>
     <div class="toast" id="toast" role="status"></div>
-    <audio id="audio" preload="auto"></audio>
+    <audio id="audio" preload="none"></audio>
 
     <script src="assets/artists.js"></script>
     <script>
@@ -176,6 +176,7 @@
     /* FILTERS list: see assets/artists.js */
     var activeFilters = []; /* stacked filters — a song must match ALL of them */
     var sortMode = "new";    /* 'new' = library order, 'top' = most plays first */
+    var homeAllSongs = false; /* home shows the first 100 songs until "Show all" is tapped */
     var filterDropdownOpen = false; /* the Filters button opens a floating panel over the songs; there is no pill row in the bar itself */
     var filterDropdownBound = false; /* global outside-click / Escape handlers are bound once */
     function parsePlays(s){ var n = parseInt(String(s && s.plays || "").replace(/[^0-9]/g,""), 10); return isFinite(n) ? n : 0; }
@@ -360,7 +361,8 @@
     /* ================= Helpers ================= */
     function $(id){ return document.getElementById(id); }
     function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-    function songById(id){ for (var i=0;i<songs.length;i++) if (songs[i].id === id) return songs[i]; return null; }
+    function songById(id){ if (songByIdMapLen !== songs.length){ songByIdMap = {}; songs.forEach(function(s){ songByIdMap[s.id] = s; }); songByIdMapLen = songs.length; } return songByIdMap[id] || null; }
+    var songByIdMap = {}, songByIdMapLen = -1;
     function playlistById(id){ for (var i=0;i<playlists.length;i++) if (String(playlists[i].id) === String(id)) return playlists[i]; return null; }
     function initials(name){ var p = String(name||"?").trim().split(/\s+/); return ((p[0]||"")[0]||"?") + (p.length>1 ? (p[p.length-1][0]||"") : ""); }
     function gradFor(song){ return GRADS[song.grad % GRADS.length]; }
@@ -697,16 +699,23 @@
       });
       h += '</div>';
 
-      /* all songs */
+      /* all songs — first 100 only, so the page paints fast; "Show more" loads the rest */
       h += '<div class="section-head"><h2>All songs</h2></div>';
-      h += trackTableHTML(applySort(songs));
+      var homeAll = applySort(songs);
+      var homeShown = homeAllSongs ? homeAll : homeAll.slice(0, 100);
+      h += trackTableHTML(homeShown);
+      if (!homeAllSongs && homeAll.length > 100){
+        h += '<button class="show-more-btn" type="button" id="homeShowMore">Show all ' + homeAll.length.toLocaleString() + ' songs</button>';
+      }
       h += '</div>';
       c.innerHTML = h;
 
       bindCommonCards(c);
       bindMobileHome(c);
       var dh = c.querySelector(".desktop-home");
-      if (dh) bindTrackRows(dh, applySort(songs).map(function(s){ return s.id; }));
+      if (dh) bindTrackRows(dh, homeShown.map(function(s){ return s.id; }));
+      var sm = $("homeShowMore");
+      if (sm) sm.addEventListener("click", function(){ homeAllSongs = true; render(); });
     }
 
     function renderLibrary(){
@@ -1635,8 +1644,9 @@
     render();
     renderNowPlaying();
     probeDurations();
-    /* Start warming the cache shortly after first paint. */
-    setTimeout(preloadAllTracks, 600);
+    /* No background audio preloading: the old cache-warming downloaded
+       the 8 MB of local audio on every page load and slowed everything down.
+       A track is warmed only when you touch/hover its row. */
     </script>
   </body>
 </html>
