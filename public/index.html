@@ -144,7 +144,13 @@
   .track-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
   .big-play{width:56px;height:56px;border-radius:50%;background:var(--pink);border:none;color:#fff;font-size:21px;flex:none;display:grid;place-items:center;box-shadow:0 8px 20px rgba(120,40,66,.35)}
   .big-play:hover{background:var(--pink-strong);transform:scale(1.04)}
-  .thead,.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 52px 40px;gap:12px;align-items:center;padding:0 12px}
+  .thead,.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 52px 58px 40px;gap:12px;align-items:center;padding:0 12px}
+  .trow .share-track{background:var(--pink-tint);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:900;font-size:11.5px;border-radius:999px;padding:6px 0;min-height:32px;width:58px;text-align:center}
+  .trow .share-track:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .trow.shared-hl{background:var(--wash-strong);outline:2px solid var(--pink);outline-offset:-2px}
+  .share-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:118px;z-index:90;background:var(--pink);color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:11px 22px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+  .share-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:700px){ .share-toast{bottom:calc(140px + env(safe-area-inset-bottom))} }
   .thead{color:var(--muted);font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:8px;margin-top:14px}
   .thead .r,.trow .r{text-align:right}
   .trow{width:100%;background:none;border:none;text-align:left;border-radius:9px;min-height:56px;padding-top:6px;padding-bottom:6px;cursor:pointer}
@@ -360,7 +366,7 @@
     .p-center{grid-column:1/-1;grid-row:2}
     .p-right{display:none}
     .thead .plays-h{display:none}
-    .thead,.trow{grid-template-columns:30px minmax(0,1fr) 52px 40px}
+    .thead,.trow{grid-template-columns:30px minmax(0,1fr) 52px 54px 36px}
     .trow .plays{display:none}
     .top-jp{display:none}
   }
@@ -390,13 +396,13 @@
   .banner-content .hero-sub{color:#f3dbe4;text-shadow:0 1px 10px rgba(0,0,0,.6);margin:0;max-width:540px}
   .banner-content .hero-meta{color:#eecbd8;text-shadow:0 1px 8px rgba(0,0,0,.6);margin-top:10px}
   .banner-content .hero-meta .who{color:#fff}
-  .banner-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,6,13,.55);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(4px)}
+  .banner-arrow{position:absolute;top:16px;left:auto;transform:none;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,6,13,.55);color:#fff;font-size:19px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(4px)}
   .banner-arrow:hover{background:var(--pink);border-color:var(--pink)}
-  .banner-arrow.prev{left:14px}.banner-arrow.next{right:14px}
+  .banner-arrow.prev{right:62px}.banner-arrow.next{right:16px}
   .banner-dots{position:absolute;left:28px;bottom:20px;z-index:3;display:flex;gap:8px}
   .banner-dots button{width:10px;height:10px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.45);min-height:10px}
   .banner-dots button[aria-current="true"]{background:#fff;width:26px;border-radius:99px}
-  @media(max-width:560px){.banner,.banner-content{min-height:400px}.banner-content{padding:24px 20px 54px}.banner-arrow{display:none}.banner-dots{left:20px}}
+  @media(max-width:560px){.banner,.banner-content{min-height:400px}.banner-content{padding:24px 20px 54px}.banner-dots{left:20px}}
   @media (prefers-reduced-motion: reduce){ .banner-slide{transition:none} }
 
   /* ===== Blog ===== */
@@ -415,6 +421,81 @@
   .visits-counter{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
   .visits-counter img{height:20px;width:auto;display:inline-block;vertical-align:middle;filter:none}
   .visits-counter .visits-label{font-weight:800;color:var(--pink-strong)}
+
+  /* ===== Artist share link (/u/<slug>) ===== */
+  .av-share{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .av-share-label{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-strong)}
+  .av-share-link{color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;background:var(--field);border:1px solid var(--field-line);border-radius:999px;padding:8px 13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .av-share-link:hover{border-color:var(--pink);color:var(--pink-strong);text-decoration:underline}
+  .av-share-btn,.av-copy-btn{border-radius:999px;font-weight:900;font-size:13.5px;min-height:38px;padding:8px 16px}
+  .av-share-btn{background:var(--pink);border:1px solid var(--pink);color:#fff}
+  .av-share-btn:hover{background:var(--pink-strong)}
+  .av-copy-btn{background:none;border:1px solid var(--pink-soft);color:var(--pink-strong)}
+  .av-copy-btn:hover{background:var(--pink-tint)}
+  .av-share-msg{color:var(--pink-strong);font-weight:800;font-size:13px;min-height:18px}
+
+  /* ===== Loudness boost (Web Audio GainNode) ===== */
+  .p-controls .boost-btn{width:auto;min-width:0;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .p-controls .boost-btn:hover{color:#fff;background:var(--pink)}
+  .p-controls .boost-btn.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(120,40,66,.35)}
+  #volVal{color:var(--pink-strong);font-weight:900;font-size:12.5px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+  @media(max-width:900px){
+    .p-right{display:flex;grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+    .p-right #vol{width:56px}
+    .p-right #volVal{min-width:36px}
+  }
+
+  /* ===== Spotify-style mobile (phones only, ≤700px) =====
+     Desktop layout untouched. On phones: no sidebar / topbar /
+     desktop player bar — instead a fixed bottom tab bar
+     (Home / Search / Library), a mini-player pinned just above
+     it, and a full-screen player that expands from the mini. */
+  .tab-bar,.mini-player,.full-player{display:none}
+  @media(max-width:700px){
+    .sidebar{display:none}
+    .topbar{display:none}
+    .player{display:none}
+    .app{grid-template-columns:1fr;padding:8px 8px calc(148px + env(safe-area-inset-bottom))}
+    .main{border-radius:12px}
+    /* Tab bar */
+    .tab-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(18,7,13,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+    .tab-bar button{background:none;border:none;color:var(--muted);font-weight:800;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 2px;border-radius:10px;min-height:48px}
+    .tab-bar button .tic{font-size:21px;line-height:1}
+    .tab-bar button.on{color:var(--pink-strong)}
+    /* Mini-player */
+    .mini-player{display:none;align-items:center;gap:11px;position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:69;background:#2b1220;border:1px solid var(--pink-soft);border-radius:12px;padding:7px 10px 7px 7px;box-shadow:0 10px 26px rgba(0,0,0,.55);text-align:left;width:calc(100% - 16px);color:var(--ink)}
+    .mini-player.show{display:flex}
+    .mini-player img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pink-tint)}
+    .mini-player .mt{min-width:0;flex:1}
+    .mini-player .mt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mini-player .mt p{margin:0;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mini-player .mp-progress{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:99px;background:var(--range-track);overflow:hidden}
+    .mini-player .mp-progress i{display:block;height:100%;background:var(--pink);width:0%}
+    #miniPlayBtn{width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:16px;flex:none;display:grid;place-items:center}
+    /* Full-screen player */
+    .full-player{display:none;position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,var(--grad1),var(--bg) 70%);padding:calc(14px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
+    .full-player.open{display:flex;flex-direction:column;align-items:center}
+    .fp-close{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:20px;display:grid;place-items:center}
+    .full-player img.fp-art{width:min(68vw,290px);height:min(68vw,290px);border-radius:50%;object-fit:cover;margin-top:22px;box-shadow:0 18px 44px rgba(0,0,0,.5);background:var(--pink-tint)}
+    .full-player h2{font-size:21px;margin:22px 0 2px;text-align:center;line-height:1.3}
+    .full-player .fp-artist{color:var(--pink-strong);font-weight:800;font-size:15px;text-align:center;margin:0}
+    .fp-progress{display:flex;align-items:center;gap:9px;width:100%;max-width:520px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:26px}
+    .fp-progress input{flex:1}
+    .fp-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
+    .fp-controls button{background:none;border:none;color:var(--ink);font-size:24px;min-width:52px;min-height:52px;display:grid;place-items:center;border-radius:50%}
+    #fpPlay{background:var(--pink);color:#fff;width:66px;height:66px;font-size:24px;box-shadow:0 10px 24px rgba(120,40,66,.4)}
+    .fp-vol{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin-top:22px}
+    .fp-vol input{flex:1}
+    .fp-vol .boost-btn{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;white-space:nowrap}
+    .fp-vol .boost-btn.on{background:var(--pink);border-color:var(--pink);color:#fff}
+    /* Search & Library views */
+    .m-search-wrap{display:flex;align-items:center;gap:9px;background:var(--field);border:1px solid var(--field-line);border-radius:14px;padding:0 16px;min-height:54px;margin-top:16px}
+    .m-search-wrap:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px var(--wash-strong)}
+    .m-search-wrap span{color:var(--pink-strong);font-size:18px}
+    .m-search-wrap input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:16px;min-width:0}
+    .m-search-wrap input::placeholder{color:var(--faint)}
+    .lib-rows{margin-top:12px;display:flex;flex-direction:column}
+  }
 </style>
 </head>
 <body>
@@ -475,7 +556,7 @@
         <div class="kicker">Playlist <span>プレイリスト</span></div>
         <h1>Girlfriend ASMR</h1>
         <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
-        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">522 artists • 27,547 tracks</span> • <span>さくら カフェ</span></p>
+        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">521 artists • 26,839 tracks</span> • <span>さくら カフェ</span></p>
       </div>
       <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="Previous banner image">‹</button>
       <button class="banner-arrow next" id="bannerNext" type="button" aria-label="Next banner image">›</button>
@@ -491,7 +572,7 @@
       </section>
 
       <section aria-labelledby="asmr-h">
-        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 522 →</button></div>
+        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 521 →</button></div>
         <p class="sec-note">One unified browse — anime companions and the real voices together. Shelves are grouped by vibe and tag, sorted with the control in the top bar. Tap a portrait for her page, tap ▶ to play her top track.</p>
         <div id="shelves"></div>
         <div id="browseAll" hidden>
@@ -507,7 +588,7 @@
         <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="assets/f3-angelfaceva.webp" alt="">
-          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 522 artists</p></div>
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 521 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
@@ -546,6 +627,13 @@
           <div class="kicker">Artist <span>アーティスト</span></div>
           <h1 id="avName"></h1>
           <p class="hero-meta" id="avMeta"></p>
+          <div class="av-share">
+            <span class="av-share-label">Share her page</span>
+            <a id="avShareLink" class="av-share-link" href="https://www.girlfriendasmr.com/u/thousandhunny" target="_blank" rel="noopener">https://www.girlfriendasmr.com/u/thousandhunny</a>
+            <button id="avShareBtn" class="av-share-btn" type="button">Share</button>
+            <button id="avCopyBtn" class="av-copy-btn" type="button">Copy link</button>
+            <span id="avShareMsg" class="av-share-msg" aria-live="polite"></span>
+          </div>
         </div>
       </header>
       <div class="content">
@@ -628,6 +716,39 @@
         </div>
       </div>
     </div>
+
+    <!-- ============ MOBILE SEARCH VIEW (phones) ============ -->
+    <div id="searchView" hidden>
+      <header class="hero-head">
+        <div>
+          <div class="kicker">Search <span>さがす</span></div>
+          <h1>Search</h1>
+          <p class="hero-sub">Find a track by title, girl, or tag — try “sleepy girlfriend” or “good boy”.</p>
+        </div>
+      </header>
+      <div class="content">
+        <label class="m-search-wrap"><span>⌕</span><input id="mSearchInput" type="search" placeholder="Search titles, artists, tags…" aria-label="Search by track title, artist and tags"></label>
+        <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
+        <div id="mSearchRows"></div>
+      </div>
+    </div>
+
+    <!-- ============ MOBILE LIBRARY VIEW (phones) ============ -->
+    <div id="libraryView" hidden>
+      <header class="hero-head">
+        <div>
+          <div class="kicker">Your Library <span>ライブラリ</span></div>
+          <h1>Your Library</h1>
+          <p class="hero-sub">Girls from the tracks you've ♥-liked, and the most-played voices in the café.</p>
+        </div>
+      </header>
+      <div class="content">
+        <div class="sec-head"><h2 style="font-size:20px">From your liked tracks <span class="jp">お気に入り</span></h2></div>
+        <div class="lib-rows" id="mLikedRows"></div>
+        <div class="sec-head" style="margin-top:26px"><h2 style="font-size:20px">Most played girls <span class="jp">人気</span></h2></div>
+        <div class="lib-rows" id="mTopRows"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -642,6 +763,7 @@
       <button id="prevBtn" type="button" aria-label="Previous">⏮</button>
       <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
       <button id="nextBtn" type="button" aria-label="Next">⏭</button>
+      <button id="boostBtn" type="button" class="boost-btn on" aria-pressed="true" title="Make quiet whisper tracks louder — tap to change boost">Boost 2×</button>
     </div>
     <div class="p-progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
   </div>
@@ -649,8 +771,41 @@
     <button id="nextLineBtn" type="button" style="display:none">Next line →</button>
     <span class="vol-ic" aria-hidden="true">🔊</span>
     <input type="range" id="vol" min="0" max="100" value="90" aria-label="Volume">
+    <span id="volVal" aria-hidden="true">180%</span>
   </div>
 </div>
+
+<!-- ============ MOBILE: mini-player, full player, tab bar (≤700px) ============ -->
+<button class="mini-player" id="miniPlayer" type="button" aria-label="Open the full player">
+  <img id="miniFace" src="assets/f3-angelfaceva.webp" alt="">
+  <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
+  <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
+  <span class="mp-progress" aria-hidden="true"><i id="miniProg"></i></span>
+</button>
+<div class="full-player" id="fullPlayer" aria-hidden="true">
+  <button class="fp-close" id="fpClose" type="button" aria-label="Close the full player">⌄</button>
+  <img class="fp-art" id="fpArt" src="assets/f3-angelfaceva.webp" alt="">
+  <h2 id="fpTitle">Nothing playing yet</h2>
+  <p class="fp-artist" id="fpArtist">Pick a track or a girl to start listening</p>
+  <div class="fp-progress"><span id="fpCur">0:00</span><input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="fpDur">0:00</span></div>
+  <div class="fp-controls">
+    <button id="fpPrev" type="button" aria-label="Previous">⏮</button>
+    <button id="fpPlay" type="button" aria-label="Play or pause">▶</button>
+    <button id="fpNext" type="button" aria-label="Next">⏭</button>
+  </div>
+  <div class="fp-vol">
+    <span class="vol-ic" aria-hidden="true">🔊</span>
+    <input type="range" id="fpVol" min="0" max="100" value="90" aria-label="Volume">
+    <button id="fpBoostBtn" type="button" class="boost-btn on" aria-pressed="true" title="Make quiet whisper tracks louder — tap to change boost">Boost 2×</button>
+  </div>
+  <p style="color:var(--muted);font-size:13px;font-weight:700;margin:14px 0 0">Boost makes quiet whispers louder — up to 3× ♡</p>
+</div>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite">Link copied ✓</div>
+<nav class="tab-bar" id="tabBar" aria-label="Mobile">
+  <button type="button" data-mtab="home" class="on"><span class="tic">⌂</span>Home</button>
+  <button type="button" data-mtab="search"><span class="tic">⌕</span>Search</button>
+  <button type="button" data-mtab="library"><span class="tic">♡</span>Library</button>
+</nav>
 <audio id="audio" preload="none"></audio>
 
 <script src="assets/lib-v3/meta.js"></script>
@@ -712,14 +867,36 @@ document.addEventListener("error", function(e){
 /* ================= Catalog (rebuild v3) =================
    Home renders from light metadata only (assets/lib-v3/meta.js):
    artist stats, top track per artist, the 50 most-played tracks,
-   tag counts. The full 27,547-track catalog loads on demand in
+   tag counts. The full 26,839-track catalog loads on demand in
    chunks the first time you search, open Tags, or open an artist
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
 var FILTERS = META.filters;
 var liked = {};
 var ARTIST_ICONS = {}, ARTIST_AGES = {}, STAT_BY_NAME = {};
-META.artists.forEach(function(a){ ARTIST_ICONS[a.name] = a.img; ARTIST_AGES[a.name] = a.age; STAT_BY_NAME[a.name] = a; });
+/* Absolute assets base, captured from the meta.js script URL before
+   any /u/<slug> pushState can change how relative URLs resolve.
+   Dynamic images and track chunks use it so portraits keep loading
+   after the address bar moves to /u/... */
+var ASSET_BASE = (function(){
+  try{
+    var tags = document.getElementsByTagName("script");
+    for(var i = 0; i < tags.length; i++){
+      var s = tags[i].src || "";
+      var k = s.indexOf("assets/lib-v3/meta.js");
+      if(k > -1) return s.slice(0, k) + "assets/";
+    }
+  }catch(e){}
+  return "assets/";
+})();
+function assetUrl(p){
+  if(!p) return p;
+  if(/^(https?:)?\/\//.test(p) || p.indexOf("data:") === 0 || p.charAt(0) === "/") return p;
+  if(p.indexOf("assets/") === 0) return ASSET_BASE + p.slice(7);
+  return p;
+}
+META.artists.forEach(function(a){ ARTIST_ICONS[a.name] = assetUrl(a.img); ARTIST_AGES[a.name] = a.age; STAT_BY_NAME[a.name] = a; });
+GIRLS.forEach(function(g){ g.img = assetUrl(g.img); });
 var ARTIST_NAMES = META.artists.map(function(a){ return a.name; });
 var songs = META.popular.slice();
 var byArtist = {};
@@ -733,7 +910,7 @@ function ensureTracks(cb){
   var N = 6, done = 0;
   for(var i = 0; i < N; i++){
     var sc = document.createElement("script");
-    sc.src = "assets/lib-v3/tracks-" + i + ".js";
+    sc.src = ASSET_BASE + "lib-v3/tracks-" + i + ".js";
     sc.onload = sc.onerror = function(){
       if(++done === N){
         var all = [];
@@ -755,9 +932,78 @@ var mode = "none";              // "song" | "girl" | "none"
 var queue = [], qIdx = -1;      // current song queue
 var currentSong = null;
 var girl = GIRLS[1], lineIdx = 0;
+var playerEngaged = false; /* mini-player appears only once something is actually queued/played */
 
+/* ================= Loudness: Web Audio GainNode boost =================
+   The recordings are quiet whispers, so the element's own 100% is
+   not enough. Playback is routed through a GainNode (up to 3x)
+   followed by a DynamicsCompressor acting as a limiter, so the
+   top end gets loud without harsh clipping. The existing volume
+   slider keeps working exactly as before — it sets the base level
+   and the Boost multiplier stacks on top of it, for every track.
+   Safety: the audio host serves no CORS headers, and routing a
+   non-CORS media element through Web Audio would silence it. So
+   the graph is only built after a one-time CORS probe of the
+   audio host succeeds; if the probe fails, playback stays direct
+   (never silent) and the slider still works up to 100%. If the
+   host ever serves CORS (or audio is proxied same-origin), boost
+   engages automatically. The AudioContext is created/resumed on
+   a user gesture, per browser autoplay rules. */
+var volLevel = 0.9;
+var boostLevels = [1, 1.5, 2, 3], boostIdx = 2; /* starts at 2x — whispers are quiet */
+var actx = null, gainNode = null, graphState = "idle"; /* idle | probing | on | off */
+function boostMult(){ return boostLevels[boostIdx]; }
+function renderBoost(){
+  var on = boostMult() > 1, label = on ? "Boost " + boostMult() + "×" : "Boost Off";
+  ["boostBtn", "fpBoostBtn"].forEach(function(id){
+    var b = $(id); if(!b) return;
+    b.textContent = label; b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var vv = $("volVal"); if(vv) vv.textContent = Math.round(volLevel * boostMult() * 100) + "%";
+  var fv = $("fpVol"); if(fv && +fv.value !== Math.round(volLevel * 100)) fv.value = Math.round(volLevel * 100);
+}
+function applyVolume(){
+  if(gainNode && actx){
+    audio.volume = 1;
+    try{ gainNode.gain.setTargetAtTime(volLevel * boostMult(), actx.currentTime, 0.03); }
+    catch(e){ gainNode.gain.value = volLevel * boostMult(); }
+  } else {
+    audio.volume = Math.min(1, volLevel * boostMult());
+  }
+  renderBoost();
+}
+function buildAudioGraph(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ graphState = "off"; return; }
+    actx = new AC();
+    var srcNode = actx.createMediaElementSource(audio);
+    gainNode = actx.createGain();
+    var comp = actx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 24; comp.ratio.value = 12;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    srcNode.connect(gainNode); gainNode.connect(comp); comp.connect(actx.destination);
+    graphState = "on"; applyVolume();
+  }catch(e){ graphState = "off"; actx = null; gainNode = null; applyVolume(); }
+}
+function pokeAudio(){
+  if(actx){ if(actx.state === "suspended") actx.resume().catch(function(){}); return; }
+  if(graphState !== "idle") return;
+  var src = (currentSong && currentSong.src) || (girl && girl.song && girl.song.src) || audio.getAttribute("src");
+  if(!src) return;
+  graphState = "probing";
+  try{
+    fetch(src, { method:"HEAD", mode:"cors" }).then(function(r){
+      if(r && r.ok) buildAudioGraph(); else { graphState = "off"; }
+    }).catch(function(){ graphState = "off"; });
+  }catch(e){ graphState = "off"; }
+}
+function cycleBoost(){ boostIdx = (boostIdx + 1) % boostLevels.length; applyVolume(); }
 audio.volume = 0.9;
-$("vol").addEventListener("input", function(){ audio.volume = this.value/100; });
+$("vol").addEventListener("input", function(){ volLevel = this.value / 100; applyVolume(); });
+$("boostBtn").addEventListener("click", cycleBoost);
+applyVolume();
 
 function setPlayIcon(playing){ $("playBtn").textContent = playing ? "⏸" : "▶"; }
 
@@ -765,7 +1011,9 @@ function playSong(song, list){
   if(list) queue = list;
   qIdx = queue.indexOf(song);
   currentSong = song; mode = "song";
+  playerEngaged = true;
   audio.src = song.src;
+  pokeAudio();
   audio.play().catch(function(){});
   $("pFace").src = ARTIST_ICONS[song.artist] || "";
   $("pFace").alt = "Icon for " + song.artist;
@@ -815,11 +1063,13 @@ function girlLineText(){
 function playGirlAudio(){
   if(!girl.song) return; /* no real audio for her — text only, never a fake voice */
   mode = "girl"; currentSong = null;
+  playerEngaged = true;
   if(audio.getAttribute("src") !== girl.song.src){
     audio.src = girl.song.src;
     try{ audio.currentTime = 0; }catch(e){}
     $("tDur").textContent = fmt(girl.song.dur);
   }
+  pokeAudio();
   audio.play().catch(function(){});
 }
 function selectGirl(id, autoplay){
@@ -842,6 +1092,7 @@ function stepLine(dir){
 }
 $("nextLineBtn").addEventListener("click", function(){ stepLine(1); });
 $("playBtn").addEventListener("click", function(){
+  pokeAudio();
   if(mode === "song"){
     if(audio.paused) audio.play().catch(function(){}); else audio.pause();
   } else if(mode === "girl"){
@@ -869,8 +1120,14 @@ function makeRow(s, i, list){
     '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small></span>' +
     '<span class="plays">' + esc(s.plays) + '</span>' +
     '<span class="dur">' + fmt(s.dur) + '</span>' +
+    '<button class="share-track" type="button" aria-label="Share this track">Share</button>' +
     '<span class="like' + (liked[s.id] ? " on" : "") + '" aria-hidden="true">♥</span>';
   row.addEventListener("click", function(e){
+    if(e.target.classList && e.target.classList.contains("share-track")){
+      e.stopPropagation();
+      shareTrack(s);
+      return;
+    }
     if(e.target.classList.contains("like")){
       liked[s.id] = !liked[s.id];
       e.target.classList.toggle("on", !!liked[s.id]);
@@ -882,6 +1139,47 @@ function makeRow(s, i, list){
     if((e.key === "Enter" || e.key === " ") && e.target === row){ e.preventDefault(); playSong(s, list); }
   });
   return row;
+}
+/* ================= Per-track share: /u/<slug>?track=<id> =================
+   The stable track identifier is the catalog's numeric track id.
+   Share uses the phone share sheet (navigator.share) when the
+   device supports it; otherwise the link is copied and a toast
+   confirms it. */
+var shareToastTimer = null;
+function showShareToast(msg){
+  var t = $("shareToast"); if(!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function trackShareUrl(s){ return artistShareUrl(s.artist) + "?track=" + s.id; }
+function shareTrack(s){
+  var url = trackShareUrl(s);
+  if(navigator.share){
+    navigator.share({ title: s.title + " — " + s.artist, text: "Listen to \u201C" + s.title + "\u201D by " + s.artist + " on Girlfriend ASMR \u2661", url: url }).catch(function(){});
+  } else {
+    copyTextToClipboard(url, function(ok){ showShareToast(ok ? "Track link copied \u2713" : url); });
+  }
+}
+/* Deep link: open artist + expand her list to the shared track,
+   highlight its row, scroll it into view, and try to play it
+   (if autoplay is blocked, the highlighted row is ready to tap). */
+function focusSharedTrack(artistName, trackId){
+  var list = byArtist[artistName] || [];
+  var song = null, idx = -1;
+  for(var i = 0; i < list.length; i++){ if(String(list[i].id) === String(trackId)){ song = list[i]; idx = i; break; } }
+  if(!song) return;
+  avList = list;
+  if(idx >= avLimit) avLimit = idx + 1;
+  renderAvTracks();
+  setTimeout(function(){
+    var row = document.querySelector('#avRows .trow[data-id="' + song.id + '"]');
+    if(row){
+      row.classList.add("shared-hl");
+      row.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+    playSong(song, avList);
+  }, 60);
 }
 function renderTracks(){
   var wrap = $("trackRows"); wrap.innerHTML = "";
@@ -897,7 +1195,7 @@ var baseList = [], baseTitle = "", baseSub = "", baseArt = "";
 function setView(list, title, sub, art){
   baseList = list; baseTitle = title; baseSub = sub; baseArt = art || baseArt;
   $("thTitle").textContent = title;
-  if(art) $("thArt").src = art;
+  if(art) $("thArt").src = assetUrl(art);
   applyTagFilters();
 }
 
@@ -1039,7 +1337,11 @@ function openTagsPage(){
   $("homeView").hidden = true;
   $("artistView").hidden = true;
   var bv = $("blogView"); if(bv) bv.hidden = true;
+  var sv = $("searchView"); if(sv) sv.hidden = true;
+  var lv = $("libraryView"); if(lv) lv.hidden = true;
   $("tagsView").hidden = false;
+  pushHomeUrl();
+  if(window.__syncTabs) window.__syncTabs();
   renderTagUI();
   renderTagPageTracks();
   window.scrollTo({top:0, behavior:"smooth"});
@@ -1091,6 +1393,43 @@ function showPopular(){ setView(popular, "Popular tracks", "The most-played audi
    links out anywhere, and
    Instagram / Patreon / YouTube render as empty "add link" slots
    until a real URL is known — no URL is ever invented. */
+/* ================= Shareable artist links: /u/<slug> =================
+   Slug = the artist's URL-safe name, lowercase (catalog names are
+   already [A-Za-z0-9_-]). Opening an artist pushStates /u/<slug>
+   with no reload; loading /u/<slug> opens her page directly. */
+function artistSlug(name){ return String(name || "").toLowerCase(); }
+function artistShareUrl(name){ return "https://www.girlfriendasmr.com/u/" + artistSlug(name); }
+function artistFromSlug(slug){
+  if(!slug) return null;
+  var s = String(slug).toLowerCase();
+  try{ s = decodeURIComponent(s); }catch(e){}
+  for(var i = 0; i < ARTIST_NAMES.length; i++){ if(ARTIST_NAMES[i].toLowerCase() === s) return ARTIST_NAMES[i]; }
+  return null;
+}
+function pushArtistUrl(name){
+  try{
+    var p = "/u/" + artistSlug(name);
+    if(window.location.pathname !== p) history.pushState({ view:"artist", artist:name }, "", p);
+  }catch(e){}
+}
+function pushHomeUrl(){
+  try{
+    if(/^\/u\//.test(window.location.pathname)) history.pushState({ view:"home" }, "", "/");
+  }catch(e){}
+}
+function copyTextToClipboard(text, done){
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta); done(true);
+    }catch(e){ done(false); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
 var avList = [], avLimit = 20, avName = "";
 function artistAge(name){ return (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null; }
 function artistBio(name){
@@ -1141,7 +1480,8 @@ function renderAvTracks(){
   more.textContent = "Show all " + avList.length.toLocaleString() + " tracks";
   markNowRow();
 }
-function openArtist(name){
+function openArtist(name, opts){
+  opts = opts || {};
   avName = name; avList = byArtist[name] || []; avLimit = 20;
   var age = artistAge(name);
   var total = (STAT_BY_NAME[name] || {}).plays != null ? STAT_BY_NAME[name].plays : avList.reduce(function(t,s){ return t + playsNum(s.plays); }, 0);
@@ -1166,22 +1506,52 @@ function openArtist(name){
     c.addEventListener("click", function(){ openArtist(r.name); });
     recs.appendChild(c);
   });
+  var shareUrl = artistShareUrl(name);
+  var sl = $("avShareLink");
+  if(sl){ sl.href = shareUrl; sl.textContent = shareUrl; }
+  var sm = $("avShareMsg"); if(sm) sm.textContent = "";
   $("homeView").hidden = true;
   $("tagsView").hidden = true;
   var bv2 = $("blogView"); if(bv2) bv2.hidden = true;
+  var sv2 = $("searchView"); if(sv2) sv2.hidden = true;
+  var lv2 = $("libraryView"); if(lv2) lv2.hidden = true;
   $("artistView").hidden = false;
   highlightLib(name);
+  if(!opts.noPush) pushArtistUrl(name);
+  if(window.__syncTabs) window.__syncTabs();
   window.scrollTo({top:0, behavior:"smooth"});
 }
-function showHome(){
+function showHome(opts){
+  opts = opts || {};
   $("artistView").hidden = true;
   $("tagsView").hidden = true;
   var bv3 = $("blogView"); if(bv3) bv3.hidden = true;
+  var sv3 = $("searchView"); if(sv3) sv3.hidden = true;
+  var lv3 = $("libraryView"); if(lv3) lv3.hidden = true;
   $("homeView").hidden = false;
+  if(!opts.noPush) pushHomeUrl();
+  if(window.__syncTabs) window.__syncTabs("home");
 }
 function showArtist(name){ openArtist(name); }
 $("avBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
 $("avPlay").addEventListener("click", function(){ if(avList.length) playSong(avList[0], avList); });
+$("avCopyBtn").addEventListener("click", function(){
+  if(!avName) return;
+  copyTextToClipboard(artistShareUrl(avName), function(ok){
+    var m = $("avShareMsg"); if(m) m.textContent = ok ? "Link copied ✓" : artistShareUrl(avName);
+  });
+});
+$("avShareBtn").addEventListener("click", function(){
+  if(!avName) return;
+  var url = artistShareUrl(avName);
+  if(navigator.share){
+    navigator.share({ title: avName + " — Girlfriend ASMR", text: "Listen to " + avName + " on Girlfriend ASMR ♡", url: url }).catch(function(){});
+  } else {
+    copyTextToClipboard(url, function(ok){
+      var m = $("avShareMsg"); if(m) m.textContent = ok ? "Link copied ✓" : url;
+    });
+  }
+});
 $("avMore").addEventListener("click", function(){ avLimit = avList.length; renderAvTracks(); });
 document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags" || a.id === "navBlog") return; a.addEventListener("click", function(){ showHome(); }); });
 function highlightLib(name){
@@ -1449,11 +1819,11 @@ var BLOG_POSTS = [
     title: "Welcome to Girlfriend ASMR — We're Live! 🌸",
     date: "December 3, 2026",
     tag: "Announcement",
-    excerpt: "The café doors are open. Girlfriend ASMR has officially launched in beta — a free, Spotify-style home for girlfriend ASMR with 522 artists and 27,547 tracks, all in one cozy place.",
+    excerpt: "The café doors are open. Girlfriend ASMR has officially launched in beta — a free, Spotify-style home for girlfriend ASMR with 521 artists and 26,839 tracks, all in one cozy place.",
     body: [
       "Okaeri — welcome home! We're so happy you're here. Girlfriend ASMR has officially launched, and this little sakura café is now open for listening.",
       "Think of it as a Spotify-style home made just for girlfriend ASMR — and completely free to browse and listen. No endless wall of videos to scroll through: everything here is browsed by mood, so you can find exactly the voice and vibe you need tonight.",
-      "At launch, the café holds 522 artists and 27,547 tracks. That's thousands of hours of whispers, comfort, cuddles, roleplay, and sleepy goodnights — from soft and shy to playful and teasing.",
+      "At launch, the café holds 521 artists and 26,839 tracks. That's thousands of hours of whispers, comfort, cuddles, roleplay, and sleepy goodnights — from soft and shy to playful and teasing.",
       "Getting started is easy. Browse the shelves by mood — start with your anime companions, drift into sleep & wind-down, or explore girlfriend experience and roleplay. Use the search bar at the top to search by title (try “sleepy girlfriend” or “good boy”), or open the Tags page and stack tags to narrow things down to exactly your thing.",
       "Found a voice you love? Tap her portrait to open her own page — her full track list, her most-played audios, and more girls like her. Tap any track and it plays right here in the player at the bottom, no detours.",
       "This is a beta launch, which means we're still polishing — new girls are being added as we find them, and the blog is where we'll share every update: new artists, new features, and what's coming next. Check back often.",
@@ -1478,7 +1848,11 @@ function openBlogPage(){
   $("homeView").hidden = true;
   $("artistView").hidden = true;
   $("tagsView").hidden = true;
+  var svb = $("searchView"); if(svb) svb.hidden = true;
+  var lvb = $("libraryView"); if(lvb) lvb.hidden = true;
   $("blogView").hidden = false;
+  pushHomeUrl();
+  if(window.__syncTabs) window.__syncTabs();
   $("blogDetail").hidden = true;
   $("blogList").hidden = false;
   window.scrollTo({top:0, behavior:"smooth"});
@@ -1567,6 +1941,181 @@ function openBlogPage(){
 
 showPopular();
 selectGirl("sakura", false);
+
+/* ================= Routing: /u/<slug> deep links =================
+   On load, /u/<slug> (or the #/u/<slug> fallback) opens that
+   artist directly; ?track=<id> also highlights + plays the
+   shared track. Existing in-page hash links (#top, #asmr-h…)
+   are untouched. Back/forward follows popstate. */
+function parseArtistRoute(){
+  var slug = null, track = null;
+  var m = window.location.pathname.match(/\/u\/([^\/]+)\/?$/);
+  if(m) slug = m[1];
+  try{ track = new URLSearchParams(window.location.search).get("track"); }catch(e){}
+  if(!slug && window.location.hash){
+    var hm = window.location.hash.match(/^#\/?u\/([^\/\?\s]+)(?:\?(.*))?$/);
+    if(hm){
+      slug = hm[1];
+      if(!track && hm[2]){ try{ track = new URLSearchParams(hm[2]).get("track"); }catch(e){} }
+    }
+  }
+  return { slug: slug, track: track };
+}
+function applyArtistRoute(){
+  var r = parseArtistRoute();
+  var n = r.slug ? artistFromSlug(r.slug) : null;
+  if(!n) return false;
+  openArtist(n, { noPush: true });
+  if(r.track != null && r.track !== ""){
+    if(tracksLoaded) focusSharedTrack(n, r.track);
+    else ensureTracks(function(){ if(avName === n) focusSharedTrack(n, r.track); });
+  }
+  return true;
+}
+window.addEventListener("popstate", function(){
+  if(!applyArtistRoute()) showHome({ noPush: true });
+});
+applyArtistRoute();
+
+/* ================= Mobile: tab bar, Search, Library, players ================= */
+(function mobileUI(){
+  var searchView = $("searchView"), libraryView = $("libraryView");
+  if(!searchView || !libraryView) return;
+  function currentTab(){
+    if(!searchView.hidden) return "search";
+    if(!libraryView.hidden) return "library";
+    return "home";
+  }
+  window.__syncTabs = function(force){
+    var t = force || currentTab();
+    document.querySelectorAll("#tabBar [data-mtab]").forEach(function(b){
+      b.classList.toggle("on", b.dataset.mtab === t);
+    });
+  };
+  function hideAllViews(){
+    $("homeView").hidden = true; $("artistView").hidden = true;
+    $("tagsView").hidden = true; $("blogView").hidden = true;
+    searchView.hidden = true; libraryView.hidden = true;
+  }
+  function makeLibRow(name){
+    var st = STAT_BY_NAME[name] || {};
+    var age = artistAge(name);
+    var b = document.createElement("button");
+    b.className = "lib-item"; b.type = "button";
+    b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
+    b.addEventListener("click", function(){ openArtist(name); });
+    return b;
+  }
+  function renderLibrary(){
+    var likedWrap = $("mLikedRows"); likedWrap.innerHTML = "";
+    var seen = {}, names = [];
+    songs.forEach(function(s){ if(liked[s.id] && !seen[s.artist]){ seen[s.artist] = 1; names.push(s.artist); } });
+    if(names.length){ names.forEach(function(n){ likedWrap.appendChild(makeLibRow(n)); }); }
+    else likedWrap.innerHTML = '<p class="empty-note">Tap \u2665 on any track and her page will live here.</p>';
+    var topWrap = $("mTopRows"); topWrap.innerHTML = "";
+    sortedStats("popular").slice(0, 12).forEach(function(st){ topWrap.appendChild(makeLibRow(st.name)); });
+  }
+  var mTimer = null;
+  function renderMSearch(){
+    var wrap = $("mSearchRows"); if(!wrap) return;
+    var q = ($("mSearchInput").value || "").trim();
+    if(!q){
+      var pop = META.popular.slice(0, 20);
+      wrap.innerHTML = "";
+      pop.forEach(function(s, i){ wrap.appendChild(makeRow(s, i, pop)); });
+      markNowRow(); return;
+    }
+    if(!tracksLoaded){
+      wrap.innerHTML = '<p class="load-note">Loading the full catalog\u2026</p>';
+      ensureTracks(function(){ renderMSearch(); });
+      return;
+    }
+    var qNorm = normSearch(q), words = qNorm.split(" ").filter(Boolean);
+    var scored = [];
+    songs.forEach(function(s){ var sc = searchScore(s, qNorm, words); if(sc > -1) scored.push({ s: s, sc: sc }); });
+    scored.sort(function(a, b){ return b.sc - a.sc || playsNum(b.s.plays) - playsNum(a.s.plays); });
+    var hits = scored.slice(0, 40).map(function(x){ return x.s; });
+    wrap.innerHTML = "";
+    if(!hits.length) wrap.innerHTML = '<p class="empty-note">No tracks found \u2014 try another search.</p>';
+    hits.forEach(function(s, i){ wrap.appendChild(makeRow(s, i, hits)); });
+    markNowRow();
+  }
+  function showMobile(which){
+    if(which === "home"){ showHome(); return; }
+    hideAllViews();
+    if(which === "search"){
+      searchView.hidden = false; renderMSearch();
+      setTimeout(function(){ var i = $("mSearchInput"); if(i) i.focus({ preventScroll: true }); }, 60);
+    } else if(which === "library"){
+      libraryView.hidden = false; renderLibrary();
+    }
+    pushHomeUrl();
+    window.__syncTabs(which);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("#tabBar [data-mtab]").forEach(function(b){
+    b.addEventListener("click", function(){ showMobile(b.dataset.mtab); });
+  });
+  $("mSearchInput").addEventListener("input", function(){
+    clearTimeout(mTimer); mTimer = setTimeout(renderMSearch, 200);
+  });
+  /* Mini + full player: mirror the desktop player, reuse its controls */
+  function syncMobilePlayer(){
+    var mini = $("miniPlayer"); if(!mini) return;
+    mini.classList.toggle("show", !!playerEngaged);
+    $("miniFace").src = $("pFace").src;
+    $("miniTitle").textContent = $("pName").textContent;
+    $("miniArtist").textContent = $("pLine").textContent;
+    var ic = audio.paused ? "\u25B6" : "\u23F8";
+    $("miniPlayBtn").textContent = ic;
+    $("fpPlay").textContent = ic;
+    $("fpArt").src = $("pFace").src;
+    $("fpTitle").textContent = $("pName").textContent;
+    $("fpArtist").textContent = $("pLine").textContent;
+    if(isFinite(audio.duration) && audio.duration > 0){
+      var pct = Math.round(audio.currentTime / audio.duration * 1000);
+      $("fpSeek").value = pct;
+      $("miniProg").style.width = (pct / 10) + "%";
+      $("fpCur").textContent = fmt(audio.currentTime);
+      $("fpDur").textContent = fmt(audio.duration);
+    }
+  }
+  audio.addEventListener("play", syncMobilePlayer);
+  audio.addEventListener("pause", syncMobilePlayer);
+  audio.addEventListener("loadedmetadata", syncMobilePlayer);
+  audio.addEventListener("timeupdate", syncMobilePlayer);
+  $("miniPlayBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    $("playBtn").click();
+    setTimeout(syncMobilePlayer, 50);
+  });
+  $("miniPlayer").addEventListener("click", function(){
+    syncMobilePlayer();
+    $("fullPlayer").classList.add("open");
+    $("fullPlayer").setAttribute("aria-hidden", "false");
+  });
+  $("fpClose").addEventListener("click", function(){
+    $("fullPlayer").classList.remove("open");
+    $("fullPlayer").setAttribute("aria-hidden", "true");
+  });
+  $("fpPlay").addEventListener("click", function(){ $("playBtn").click(); setTimeout(syncMobilePlayer, 50); });
+  $("fpPrev").addEventListener("click", function(){ $("prevBtn").click(); setTimeout(syncMobilePlayer, 80); });
+  $("fpNext").addEventListener("click", function(){ $("nextBtn").click(); setTimeout(syncMobilePlayer, 80); });
+  $("fpSeek").addEventListener("input", function(){
+    if(isFinite(audio.duration) && audio.duration > 0){
+      audio.currentTime = this.value / 1000 * audio.duration;
+      syncMobilePlayer();
+    }
+  });
+  $("fpVol").addEventListener("input", function(){
+    volLevel = this.value / 100;
+    $("vol").value = this.value;
+    applyVolume();
+  });
+  $("fpBoostBtn").addEventListener("click", cycleBoost);
+  syncMobilePlayer();
+  window.__syncTabs("home");
+})();
 </script>
 </body>
 </html>

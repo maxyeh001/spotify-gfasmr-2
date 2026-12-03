@@ -5,6 +5,9 @@ const nextConfig = {
       beforeFiles: [
         // Serve the Simple Spotify static site at the root URL.
         { source: "/", destination: "/index.html" },
+        // Share links: /u/<artist-slug> (and ?track=...) open the same page,
+        // which deep-links to that artist / track on load.
+        { source: "/u/:slug", destination: "/index.html" },
       ],
     };
   },
