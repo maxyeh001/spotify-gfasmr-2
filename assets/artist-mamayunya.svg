@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fce7f3"/><stop offset=".55" stop-color="#fbcfe8"/><stop offset="1" stop-color="#e9d5ff"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#701a4a"/><stop offset=".55" stop-color="#4a1030"/><stop offset="1" stop-color="#2b0a24"/></linearGradient>
+<linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".6" stop-color="#9333ea"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<radialGradient id="blush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f472b6" stop-opacity=".8"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="480" height="480" fill="url(#bg)"/>
+<g fill="#fff" opacity=".55"><ellipse cx="66" cy="416" rx="92" ry="32"/><ellipse cx="414" cy="424" rx="100" ry="36"/><ellipse cx="240" cy="454" rx="150" ry="38"/></g>
+<g fill="#fbcfe8"><ellipse cx="56" cy="92" rx="11" ry="19" transform="rotate(-24 56 92)"/><ellipse cx="424" cy="112" rx="10" ry="17" transform="rotate(24 424 112)"/><ellipse cx="440" cy="300" rx="8" ry="14" transform="rotate(40 440 300)"/><ellipse cx="40" cy="292" rx="8" ry="14" transform="rotate(-40 40 292)"/></g>
+<g fill="#fff"><path d="M60 170l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 190l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="88" cy="330" r="3.5"/><circle cx="394" cy="336" r="3.5"/></g>
+<!-- back hair very long fluffy elegant -->
+<path d="M240 44C152 44 110 104 112 182c1 66-11 128-27 180 24 11 47 7 61-10-4-50 0-94 10-132 6 54 24 96 46 122h76c22-26 40-68 46-122 10 38 14 82 10 132 14 17 37 21 61 10-16-52-28-114-27-180 2-78-40-138-128-138z" fill="url(#hair)"/>
+<path d="M130 160c-4 62 2 118 16 168M350 160c4 62-2 118-16 168" stroke="#a855f7" stroke-width="8" fill="none" stroke-linecap="round" opacity=".35"/>
+<!-- dress elegant rose -->
+<path d="M142 480c5-66 38-110 98-110s93 44 98 110z" fill="#f9a8d4"/>
+<path d="M188 388l52 34 52-34-12-24H200z" fill="#fff1f2"/>
+<circle cx="240" cy="410" r="8" fill="#fbbf24"/><circle cx="240" cy="410" r="3.5" fill="#fff"/>
+<g fill="#fff" opacity=".95"><circle cx="184" cy="386" r="11"/><circle cx="208" cy="394" r="11"/><circle cx="280" cy="394" r="11"/><circle cx="302" cy="386" r="11"/></g>
+<!-- face mature soft -->
+<rect x="220" y="292" width="40" height="54" rx="16" fill="#eab68f"/>
+<ellipse cx="240" cy="212" rx="90" ry="101" fill="#f7d2a7"/>
+<circle cx="150" cy="222" r="15" fill="#f7d2a7"/><circle cx="330" cy="222" r="15" fill="#f7d2a7"/>
+<circle cx="330" cy="240" r="5" fill="#fbbf24"/>
+<!-- peony flower ornament -->
+<g transform="translate(322 112)"><g fill="#fda4af"><ellipse cx="0" cy="-15" rx="9" ry="15"/><ellipse cx="14" cy="-4" rx="9" ry="15" transform="rotate(72)"/><ellipse cx="9" cy="13" rx="9" ry="15" transform="rotate(144)"/><ellipse cx="-9" cy="13" rx="9" ry="15" transform="rotate(216)"/><ellipse cx="-14" cy="-4" rx="9" ry="15" transform="rotate(288)"/></g><circle cx="0" cy="0" r="7.5" fill="#fde68a"/><circle cx="0" cy="0" r="3.5" fill="#f59e0b"/></g>
+<!-- center-part bangs -->
+<path d="M150 212c-4-90 36-148 90-148s94 58 90 148c-8-24-14-50-18-74-16 27-41 42-72 42s-56-15-72-42c-4 24-10 50-18 74z" fill="url(#hair)"/>
+<path d="M240 84c-3 24-3 48 0 72 3-24 3-48 0-72z" fill="#f7d2a7"/>
+<path d="M182 100c14-10 32-16 50-17M196 90c-6 9-9 19-10 30" stroke="#c084fc" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M183 196q16-8 31-2M266 194q16-6 31 2" fill="none" stroke="#500724" stroke-width="5" stroke-linecap="round"/>
+<!-- purple glossy eyes with lashes -->
+<g><ellipse cx="199" cy="233" rx="19" ry="26" fill="#fff"/><ellipse cx="199" cy="236" rx="15" ry="23" fill="url(#iris)"/><ellipse cx="199" cy="243" rx="8" ry="11" fill="#2e1065"/><circle cx="206" cy="225" r="6" fill="#fff"/><circle cx="192" cy="247" r="3.5" fill="#e9d5ff"/><path d="M199 217l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path d="M178 215q21-12 42 0M178 215l-9-8M220 215l9-8" stroke="#2b0a24" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g><ellipse cx="281" cy="233" rx="19" ry="26" fill="#fff"/><ellipse cx="281" cy="236" rx="15" ry="23" fill="url(#iris)"/><ellipse cx="281" cy="243" rx="8" ry="11" fill="#2e1065"/><circle cx="288" cy="225" r="6" fill="#fff"/><circle cx="274" cy="247" r="3.5" fill="#e9d5ff"/><path d="M281 217l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path d="M260 215q21-12 42 0M260 215l-9-8M302 215l9-8" stroke="#2b0a24" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="177" cy="267" rx="25" ry="14" fill="url(#blush)"/><ellipse cx="303" cy="267" rx="25" ry="14" fill="url(#blush)"/>
+<g fill="#fff" opacity=".8"><circle cx="170" cy="263" r="2.2"/><circle cx="181" cy="269" r="1.8"/><circle cx="296" cy="263" r="2.2"/><circle cx="307" cy="269" r="1.8"/></g>
+<path d="M223 274q17 13 34 0-5 14-17 14t-17-14z" fill="#be185d"/><path d="M230 276q10 5 20 0" stroke="#fda4af" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
