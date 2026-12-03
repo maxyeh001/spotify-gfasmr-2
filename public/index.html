@@ -373,6 +373,48 @@
     background:linear-gradient(135deg,#6b3049 0%,#47203a 55%,#351625 100%);
   }
   .load-note{color:var(--muted);padding:18px 4px;font-size:15px}
+
+  /* ===== Scrolling banner carousel (replaces the old static hero) =====
+     Four wide watercolor sakura scenes cross-fade behind the title.
+     A plum scrim keeps the title, tagline and stats readable on the
+     lightest slides too. */
+  .banner{position:relative;min-height:340px;overflow:hidden;isolation:isolate;background:#2e1421}
+  .banner-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+  .banner-slide.is-active{opacity:1;pointer-events:auto}
+  .banner-slide img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:brightness(.92) saturate(.98)}
+  .banner-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,6,13,.88) 0%,rgba(18,6,13,.72) 42%,rgba(18,6,13,.18) 78%,rgba(18,6,13,.05) 100%),linear-gradient(0deg,rgba(18,6,13,.72) 0%,rgba(18,6,13,0) 55%)}
+  .banner-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:28px 72px 52px 28px;max-width:760px}
+  .banner-content .kicker{font-size:13px;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  .banner-content .kicker span{font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
+  .banner-content h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);margin:6px 0 8px}
+  .banner-content .hero-sub{color:#f3dbe4;text-shadow:0 1px 10px rgba(0,0,0,.6);margin:0;max-width:540px}
+  .banner-content .hero-meta{color:#eecbd8;text-shadow:0 1px 8px rgba(0,0,0,.6);margin-top:10px}
+  .banner-content .hero-meta .who{color:#fff}
+  .banner-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,6,13,.55);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(4px)}
+  .banner-arrow:hover{background:var(--pink);border-color:var(--pink)}
+  .banner-arrow.prev{left:14px}.banner-arrow.next{right:14px}
+  .banner-dots{position:absolute;left:28px;bottom:20px;z-index:3;display:flex;gap:8px}
+  .banner-dots button{width:10px;height:10px;border-radius:50%;border:none;padding:0;background:rgba(255,255,255,.45);min-height:10px}
+  .banner-dots button[aria-current="true"]{background:#fff;width:26px;border-radius:99px}
+  @media(max-width:560px){.banner,.banner-content{min-height:400px}.banner-content{padding:24px 20px 54px}.banner-arrow{display:none}.banner-dots{left:20px}}
+  @media (prefers-reduced-motion: reduce){ .banner-slide{transition:none} }
+
+  /* ===== Blog ===== */
+  .blog-card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .blog-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
+  .blog-card .bmeta{color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .blog-card h3{margin:7px 0 6px;font-size:21px;line-height:1.25}
+  .blog-card p{margin:0;color:var(--muted);font-size:14.5px}
+  .blog-card .readmore{color:var(--pink-strong);font-weight:800;font-size:14px;display:inline-block;margin-top:10px}
+  .blog-post-body{max-width:700px}
+  .blog-post-body p{color:var(--ink);font-size:16px;line-height:1.75;margin:0 0 16px}
+  .blog-post-body p.lede{font-size:18px;color:var(--ink)}
+  .blog-teaser{margin-top:14px}
+
+  /* ===== Visits counter ===== */
+  .visits-counter{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  .visits-counter img{height:20px;width:auto;display:inline-block;vertical-align:middle;filter:none}
+  .visits-counter .visits-label{font-weight:800;color:var(--pink-strong)}
 </style>
 </head>
 <body>
@@ -388,6 +430,7 @@
         <a href="#asmr-h"><span class="ic">♡</span> ASMR girls</a>
         <a href="#tracks-h"><span class="ic">♪</span> Tracks</a>
         <a href="#" id="navTags"><span class="ic">#</span> Tags</a>
+        <a href="#" id="navBlog"><span class="ic">✎</span> Blog</a>
         <a href="#themes-h"><span class="ic">☰</span> Tonight's themes</a>
       </nav>
     </div>
@@ -422,15 +465,21 @@
     </div>
 
     <div id="homeView">
-    <header class="hero-head hero-compact">
-      <img class="art" src="assets/hero3.webp" alt="Six anime girlfriend characters smiling together in a cozy Tokyo café with cherry blossoms outside">
-      <div>
+    <header class="banner" id="banner" aria-roledescription="carousel" aria-label="Girlfriend ASMR — scrolling banner">
+      <div class="banner-slide is-active"><img src="assets/banner-1.webp" alt="Watercolor anime girls sharing tea and strawberry cake in a cozy sakura café" fetchpriority="high"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="assets/banner-2.webp" alt="Watercolor anime girl resting with headphones on, surrounded by pillows and sakura petals" loading="lazy"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="assets/banner-3.webp" alt="Watercolor anime girls in pajamas under a cherry blossom tree on a moonlit night with lanterns" loading="lazy"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="assets/banner-4.webp" alt="Watercolor anime girl reading in a warm cozy bed with plush toys and a sakura view" loading="lazy"></div>
+      <div class="banner-scrim" aria-hidden="true"></div>
+      <div class="banner-content">
         <div class="kicker">Playlist <span>プレイリスト</span></div>
         <h1>Girlfriend ASMR</h1>
         <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
         <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">522 artists • 27,547 tracks</span> • <span>さくら カフェ</span></p>
-        
       </div>
+      <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="Previous banner image">‹</button>
+      <button class="banner-arrow next" id="bannerNext" type="button" aria-label="Next banner image">›</button>
+      <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Banner slides"></div>
     </header>
 
     <div class="content">
@@ -472,7 +521,19 @@
         <div class="themes" id="themes"></div>
       </section>
 
-      <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span></footer>
+      <section aria-labelledby="blog-teaser-h">
+        <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><button class="show-all-link" type="button" id="blogTeaserAll">All posts →</button></div>
+        <p class="sec-note">News, updates, and notes from the café.</p>
+        <div id="blogTeaser"></div>
+      </section>
+
+      <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span>
+        <div class="visits-counter" id="visitsCounter">
+          <span class="visits-label">🌸 Site visits</span>
+          <img id="visitsBadge" src="https://api.visitorbadge.io/api/visitors?path=girlfriendasmr.com&amp;label=VISITS&amp;countColor=%23dd8aa6&amp;labelColor=%233a1e2d&amp;style=flat" alt="Total site visits" loading="lazy">
+          <span id="visitsFallback" hidden>— counting visits from today onward ♡</span>
+        </div>
+      </footer>
     </div>
     </div><!-- #homeView -->
 
@@ -542,6 +603,29 @@
           <div id="tagPageRows"></div>
           <button class="list-more" id="tagPageMore" type="button" style="display:none">Show all</button>
         </section>
+      </div>
+    </div>
+
+    <!-- ============ BLOG PAGE ============ -->
+    <div id="blogView" hidden>
+      <div class="av-top"><button class="back-btn" id="blogBack" type="button">← Back to browse</button></div>
+      <header class="hero-head">
+        <div>
+          <div class="kicker">Blog <span>ブログ</span></div>
+          <h1>The Sakura Café Blog</h1>
+          <p class="hero-sub">News, updates, and little notes from Girlfriend ASMR — new girls, new features, and what's coming next.</p>
+        </div>
+      </header>
+      <div class="content">
+        <div id="blogList"></div>
+        <div id="blogDetail" hidden>
+          <button class="back-btn" id="blogDetailBack" type="button">← All posts</button>
+          <article style="margin-top:20px">
+            <p id="blogDetailMeta" style="color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:0"></p>
+            <h2 id="blogDetailTitle" style="font-size:30px;margin:8px 0 14px;line-height:1.2"></h2>
+            <div class="blog-post-body" id="blogDetailBody"></div>
+          </article>
+        </div>
       </div>
     </div>
   </div>
@@ -954,6 +1038,7 @@ function openTagsPage(){
   ensureTracks(function(){ renderTagUI(); renderTagPageTracks(); });
   $("homeView").hidden = true;
   $("artistView").hidden = true;
+  var bv = $("blogView"); if(bv) bv.hidden = true;
   $("tagsView").hidden = false;
   renderTagUI();
   renderTagPageTracks();
@@ -1083,6 +1168,7 @@ function openArtist(name){
   });
   $("homeView").hidden = true;
   $("tagsView").hidden = true;
+  var bv2 = $("blogView"); if(bv2) bv2.hidden = true;
   $("artistView").hidden = false;
   highlightLib(name);
   window.scrollTo({top:0, behavior:"smooth"});
@@ -1090,13 +1176,14 @@ function openArtist(name){
 function showHome(){
   $("artistView").hidden = true;
   $("tagsView").hidden = true;
+  var bv3 = $("blogView"); if(bv3) bv3.hidden = true;
   $("homeView").hidden = false;
 }
 function showArtist(name){ openArtist(name); }
 $("avBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
 $("avPlay").addEventListener("click", function(){ if(avList.length) playSong(avList[0], avList); });
 $("avMore").addEventListener("click", function(){ avLimit = avList.length; renderAvTracks(); });
-document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags") return; a.addEventListener("click", function(){ showHome(); }); });
+document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags" || a.id === "navBlog") return; a.addEventListener("click", function(){ showHome(); }); });
 function highlightLib(name){
   document.querySelectorAll(".lib-item").forEach(function(b){ b.classList.toggle("active", b.dataset.artist === name); });
   document.querySelectorAll(".artist-card").forEach(function(c){ c.style.outline = c.dataset.artist === name ? "2px solid var(--pink)" : ""; });
@@ -1350,6 +1437,132 @@ $("filters").addEventListener("click", function(e){
     p.style.transform = "scale(" + (0.6 + Math.random()*0.9) + ")";
     wrap.appendChild(p);
   }
+})();
+
+/* ================= Blog =================
+   Posts live in this one simple list — to add a post, copy an entry,
+   give it a new id / title / date, and write its paragraphs in body.
+   Newest first. No outbound links, ever. */
+var BLOG_POSTS = [
+  {
+    id: "welcome-we-are-live",
+    title: "Welcome to Girlfriend ASMR — We're Live! 🌸",
+    date: "December 3, 2026",
+    tag: "Announcement",
+    excerpt: "The café doors are open. Girlfriend ASMR has officially launched in beta — a free, Spotify-style home for girlfriend ASMR with 522 artists and 27,547 tracks, all in one cozy place.",
+    body: [
+      "Okaeri — welcome home! We're so happy you're here. Girlfriend ASMR has officially launched, and this little sakura café is now open for listening.",
+      "Think of it as a Spotify-style home made just for girlfriend ASMR — and completely free to browse and listen. No endless wall of videos to scroll through: everything here is browsed by mood, so you can find exactly the voice and vibe you need tonight.",
+      "At launch, the café holds 522 artists and 27,547 tracks. That's thousands of hours of whispers, comfort, cuddles, roleplay, and sleepy goodnights — from soft and shy to playful and teasing.",
+      "Getting started is easy. Browse the shelves by mood — start with your anime companions, drift into sleep & wind-down, or explore girlfriend experience and roleplay. Use the search bar at the top to search by title (try “sleepy girlfriend” or “good boy”), or open the Tags page and stack tags to narrow things down to exactly your thing.",
+      "Found a voice you love? Tap her portrait to open her own page — her full track list, her most-played audios, and more girls like her. Tap any track and it plays right here in the player at the bottom, no detours.",
+      "This is a beta launch, which means we're still polishing — new girls are being added as we find them, and the blog is where we'll share every update: new artists, new features, and what's coming next. Check back often.",
+      "Thank you for being one of our very first visitors. Pick a girl, press play, and stay a while. ♡"
+    ]
+  }
+];
+function blogCardHTML(p){
+  return '<span class="bmeta">' + esc(p.tag) + ' • ' + esc(p.date) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="readmore">Read post →</span>';
+}
+function openBlogPost(id){
+  var p = BLOG_POSTS.find(function(x){ return x.id === id; });
+  if(!p) return;
+  $("blogList").hidden = true;
+  $("blogDetail").hidden = false;
+  $("blogDetailMeta").textContent = p.tag + " • " + p.date;
+  $("blogDetailTitle").textContent = p.title;
+  $("blogDetailBody").innerHTML = p.body.map(function(par, i){ return '<p' + (i === 0 ? ' class="lede"' : '') + '>' + esc(par) + '</p>'; }).join("");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function openBlogPage(){
+  $("homeView").hidden = true;
+  $("artistView").hidden = true;
+  $("tagsView").hidden = true;
+  $("blogView").hidden = false;
+  $("blogDetail").hidden = true;
+  $("blogList").hidden = false;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+(function buildBlog(){
+  var list = $("blogList"); if(!list) return;
+  BLOG_POSTS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "blog-card";
+    b.innerHTML = blogCardHTML(p);
+    b.addEventListener("click", function(){ openBlogPost(p.id); });
+    list.appendChild(b);
+  });
+  var teaser = $("blogTeaser");
+  if(teaser && BLOG_POSTS.length){
+    var t = document.createElement("button");
+    t.type = "button"; t.className = "blog-card blog-teaser";
+    t.innerHTML = blogCardHTML(BLOG_POSTS[0]);
+    t.addEventListener("click", function(){ openBlogPage(); openBlogPost(BLOG_POSTS[0].id); });
+    teaser.appendChild(t);
+  }
+  var navBlog = $("navBlog");
+  if(navBlog) navBlog.addEventListener("click", function(e){ e.preventDefault(); openBlogPage(); });
+  var teaserAll = $("blogTeaserAll");
+  if(teaserAll) teaserAll.addEventListener("click", function(){ openBlogPage(); });
+  var bb = $("blogBack"); if(bb) bb.addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+  var db = $("blogDetailBack"); if(db) db.addEventListener("click", function(){ $("blogDetail").hidden = true; $("blogList").hidden = false; window.scrollTo({top:0, behavior:"smooth"}); });
+})();
+
+/* ================= Scrolling banner carousel =================
+   Auto-advances every 5 seconds, pauses on hover / touch, arrows +
+   dots + swipe. Title, tagline and stats stay overlaid on top. */
+(function bannerCarousel(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".banner-slide"));
+  var dotsWrap = $("bannerDots");
+  if(!slides.length || !dotsWrap) return;
+  var idx = 0, timer = null;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  slides.forEach(function(_, i){
+    var d = document.createElement("button");
+    d.type = "button"; d.setAttribute("aria-label", "Show banner image " + (i + 1));
+    d.setAttribute("aria-current", i === 0 ? "true" : "false");
+    d.addEventListener("click", function(){ go(i); restart(); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+  function go(n){
+    slides[idx].classList.remove("is-active"); slides[idx].setAttribute("aria-hidden", "true");
+    dots[idx].setAttribute("aria-current", "false");
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add("is-active"); slides[idx].setAttribute("aria-hidden", "false");
+    dots[idx].setAttribute("aria-current", "true");
+  }
+  function restart(){ if(reduced) return; clearInterval(timer); timer = setInterval(function(){ go(idx + 1); }, 5000); }
+  var prev = $("bannerPrev"), next = $("bannerNext");
+  if(prev) prev.addEventListener("click", function(){ go(idx - 1); restart(); });
+  if(next) next.addEventListener("click", function(){ go(idx + 1); restart(); });
+  var banner = $("banner");
+  if(banner){
+    banner.addEventListener("mouseenter", function(){ clearInterval(timer); });
+    banner.addEventListener("mouseleave", restart);
+    var tx = null;
+    banner.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; clearInterval(timer); }, {passive:true});
+    banner.addEventListener("touchend", function(e){
+      if(tx == null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if(Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+      tx = null; restart();
+    }, {passive:true});
+  }
+  restart();
+})();
+
+/* ================= Visits counter =================
+   Badge counts visits to girlfriendasmr.com from today onward.
+   If the badge can't load (offline, blocked, audit sandbox), hide
+   the image and show a plain label instead — never a broken icon. */
+(function visitsCounter(){
+  var img = $("visitsBadge"), fb = $("visitsFallback");
+  if(!img) return;
+  function fail(){ img.style.display = "none"; if(fb) fb.hidden = false; }
+  img.addEventListener("error", fail);
+  img.addEventListener("load", function(){ if(!img.naturalWidth) fail(); });
+  setTimeout(function(){ if(!img.complete || !img.naturalWidth) fail(); }, 6000);
 })();
 
 showPopular();
