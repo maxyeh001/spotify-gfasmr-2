@@ -1,8 +1,19 @@
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createClient } from "@supabase/supabase-js";
+
+// Service-role client, same as /api/popular-artists: the anon key used
+// by the server-component client cannot read the artists table (RLS),
+// which is why the homepage stayed blank even after the fill-from-table
+// fix. The service-role key IS set on Max's Vercel project (the API
+// routes use it and return data).
+function serviceClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  );
+}
 
 export async function getPopularArtists(limit = 12) {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = serviceClient();
 
   // 1) Pinned popular artists first
   const { data: pinnedRows, error: pinnedErr } = await supabase

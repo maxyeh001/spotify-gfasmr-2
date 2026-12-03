@@ -1,8 +1,19 @@
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createClient } from "@supabase/supabase-js";
+
+// Service-role client, same as /api/popular-songs: the anon key used
+// by the server-component client cannot read the songs table (RLS),
+// which is why the homepage stayed blank even after the fill-from-table
+// fix. The service-role key IS set on Max's Vercel project (the API
+// routes use it and return data).
+function serviceClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  );
+}
 
 export async function getPopularSongs(limit = 100) {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = serviceClient();
 
   // Same direct query the Popular Songs page (/api/popular-songs)
   // uses: most-viewed songs first. The old version used the
