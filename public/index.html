@@ -1027,9 +1027,19 @@ applyVolume();
 
 function setPlayIcon(playing){ $("playBtn").textContent = playing ? "⏸" : "▶"; }
 
+/* Find a song in a list by object, falling back to its track id —
+   the catalog reload (ensureTracks) swaps in fresh song objects,
+   so identity alone can miss and leave the queue index at -1. */
+function queueIndexOf(list, song){
+  if(!song) return -1;
+  var i = list.indexOf(song);
+  if(i > -1) return i;
+  for(var k = 0; k < list.length; k++){ if(list[k] && String(list[k].id) === String(song.id)) return k; }
+  return -1;
+}
 function playSong(song, list){
   if(list) queue = list;
-  qIdx = queue.indexOf(song);
+  qIdx = queueIndexOf(queue, song);
   currentSong = song; mode = "song";
   playerEngaged = true;
   audio.src = song.src;
@@ -1046,14 +1056,41 @@ function playSong(song, list){
 }
 function stepSong(dir){
   if(mode !== "song" || !queue.length) return;
+  if(qIdx < 0 || queue[qIdx] !== currentSong) qIdx = queueIndexOf(queue, currentSong);
   var n = qIdx + dir;
   if(n < 0) n = queue.length - 1;
   if(n >= queue.length) n = 0;
   playSong(queue[n]);
 }
-$("prevBtn").addEventListener("click", function(){ if(mode === "girl") stepLine(-1); else stepSong(-1); });
-$("nextBtn").addEventListener("click", function(){ if(mode === "girl") stepLine(1); else stepSong(1); });
-audio.addEventListener("ended", function(){ stepSong(1); });
+/* The ⏮ / ⏭ arrows always move between AUDIOS. In girl mode the
+   loaded audio is her matched track, so the arrows step through
+   that track's own artist list — her written lines are flipped
+   by the separate "Next line →" button instead. (Before this,
+   the arrows only changed her line text and the audio never
+   moved, which read as the buttons doing nothing.) */
+function stepTrack(dir){
+  if(mode === "girl"){
+    var s = girl && girl.song;
+    if(!s){ stepLine(dir); return; }
+    var list = (byArtist[s.artist] || []).slice();
+    if(queueIndexOf(list, s) < 0) list.unshift(s);
+    var i = queueIndexOf(list, s);
+    var n = (i + dir + list.length) % list.length;
+    if(String(list[n].id) === String(s.id) && !tracksLoaded){
+      /* Her list still holds only this one track — the full
+         catalog hasn't loaded yet. Load it, then take the step,
+         instead of restarting the same audio. */
+      ensureTracks(function(){ if(mode === "girl") stepTrack(dir); });
+      return;
+    }
+    playSong(list[n], list);
+    return;
+  }
+  stepSong(dir);
+}
+$("prevBtn").addEventListener("click", function(){ stepTrack(-1); });
+$("nextBtn").addEventListener("click", function(){ stepTrack(1); });
+audio.addEventListener("ended", function(){ stepTrack(1); });
 audio.addEventListener("play", function(){ setPlayIcon(true); document.body.classList.add("playing-bars"); markNowRow(); });
 audio.addEventListener("pause", function(){ setPlayIcon(false); document.body.classList.remove("playing-bars"); });
 audio.addEventListener("loadedmetadata", function(){ if(isFinite(audio.duration)) $("tDur").textContent = fmt(audio.duration); });
@@ -1683,7 +1720,7 @@ function sortedStats(mode){
 function makeShelfCard(st){
   var c=document.createElement("button"); c.className="shelf-card"; c.type="button";
   c.innerHTML='<img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async"><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(st.tags[0]?esc(st.tags[0]):'ASMR')+'</small><span class="ap" aria-hidden="true">▶</span>';
-  c.addEventListener("click",function(e){ if(e.target.classList.contains("ap")){ if(st.top){ playSong(st.top, byArtist[st.name]); ensureTracks(function(){ if(currentSong === st.top){ queue = byArtist[st.name] || queue; qIdx = queue.indexOf(currentSong); } }); } return;} showArtist(st.name); });
+  c.addEventListener("click",function(e){ if(e.target.classList.contains("ap")){ if(st.top){ playSong(st.top, byArtist[st.name]); ensureTracks(function(){ if(currentSong && String(currentSong.id) === String(st.top.id)){ queue = byArtist[st.name] || queue; qIdx = queueIndexOf(queue, currentSong); } }); } return;} showArtist(st.name); });
   return c;
 }
 var SHELVES=[
