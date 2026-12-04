@@ -4,14 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <script>
-/* Deep-link fix: when the app is opened directly at a /u/<slug> artist
-   URL, every relative asset path (meta.js, track chunks, portraits,
-   banner) would resolve under /u/ and 404 — leaving an empty catalog
-   ("0 artists • 0 tracks") and broken images. Pin the document base
-   to the site root in that case only, before any asset is requested,
-   so the full catalog and artwork always load. Normal loads at /
-   keep relative paths untouched. */
-(function(){ try{ if(/^\/u\//.test(window.location.pathname)){ var b = document.createElement("base"); b.href = "/"; document.head.appendChild(b); } }catch(e){} })();
+/* Deep-link fix: when the app is opened directly at a /u/<slug> or
+   /u/<slug>/audio URL, every relative asset path (meta.js, track
+   chunks, portraits, banner) would resolve under /u/ and 404 —
+   leaving an empty catalog ("0 artists • 0 tracks") and broken
+   images. Pin the document base to the app root in that case only,
+   before any asset is requested, so the full catalog and artwork
+   always load. The app root is everything before the /u/ segment:
+   "/" when the app is served at the domain root, or the subpath
+   the app is mounted under when it is served from one. Normal
+   loads without a /u/ route keep relative paths untouched. */
+(function(){ try{ var p = window.location.pathname, i = p.indexOf("/u/"); if(i > -1){ var b = document.createElement("base"); b.href = p.slice(0, i + 1); document.head.appendChild(b); } }catch(e){} })();
 </script>
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Girlfriend ASMR — every ASMR girl in one place, browsed by mood." />
@@ -453,10 +456,6 @@
   .av-copy-btn:hover{background:var(--pink-tint)}
   .av-share-msg{color:var(--pink-strong);font-weight:800;font-size:13px;min-height:18px}
 
-  /* ===== Loudness boost (Web Audio GainNode) ===== */
-  .p-controls .boost-btn{width:auto;min-width:0;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
-  .p-controls .boost-btn:hover{color:#fff;background:var(--pink)}
-  .p-controls .boost-btn.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(120,40,66,.35)}
   .p-controls .share-btn{width:auto;min-width:0;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
   .p-controls .share-btn:hover{color:#fff;background:var(--pink)}
   #volVal{color:var(--pink-strong);font-weight:900;font-size:12.5px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
@@ -524,8 +523,6 @@
     #fpPlay{background:var(--pink);color:#fff;width:66px;height:66px;font-size:24px;box-shadow:0 10px 24px rgba(120,40,66,.4)}
     .fp-vol{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin-top:22px}
     .fp-vol input{flex:1}
-    .fp-vol .boost-btn{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;white-space:nowrap}
-    .fp-vol .boost-btn.on{background:var(--pink);border-color:var(--pink);color:#fff}
     /* Search & Library views */
     .m-search-wrap{display:flex;align-items:center;gap:9px;background:var(--field);border:1px solid var(--field-line);border-radius:14px;padding:0 16px;min-height:54px;margin-top:16px}
     .m-search-wrap:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px var(--wash-strong)}
@@ -800,7 +797,6 @@
       <button id="prevBtn" type="button" aria-label="Previous">⏮</button>
       <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
       <button id="nextBtn" type="button" aria-label="Next">⏭</button>
-      <button id="boostBtn" type="button" class="boost-btn on" aria-pressed="true" title="Make quiet whisper tracks louder — tap to change boost">Boost 2×</button>
       <button id="shareBtn" type="button" class="share-btn" aria-label="Share the track that is playing">Share</button>
     </div>
     <div class="p-progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
@@ -809,7 +805,7 @@
     <button id="nextLineBtn" type="button" style="display:none">Next line →</button>
     <span class="vol-ic" aria-hidden="true">🔊</span>
     <input type="range" id="vol" min="0" max="100" value="90" aria-label="Volume">
-    <span id="volVal" aria-hidden="true">180%</span>
+    <span id="volVal" aria-hidden="true">90%</span>
   </div>
 </div>
 
@@ -840,9 +836,7 @@
   <div class="fp-vol">
     <span class="vol-ic" aria-hidden="true">🔊</span>
     <input type="range" id="fpVol" min="0" max="100" value="90" aria-label="Volume">
-    <button id="fpBoostBtn" type="button" class="boost-btn on" aria-pressed="true" title="Make quiet whisper tracks louder — tap to change boost">Boost 2×</button>
   </div>
-  <p style="color:var(--muted);font-size:13px;font-weight:700;margin:14px 0 0">Boost makes quiet whispers louder — up to 3× ♡</p>
 </div>
 <div class="share-toast" id="shareToast" role="status" aria-live="polite">Link copied ✓</div>
 <nav class="tab-bar" id="tabBar" aria-label="Mobile">
@@ -978,44 +972,28 @@ var currentSong = null;
 var girl = GIRLS[1], lineIdx = 0;
 var playerEngaged = false; /* mini-player appears only once something is actually queued/played */
 
-/* ================= Loudness: Web Audio GainNode boost =================
-   The recordings are quiet whispers, so the element's own 100% is
-   not enough. Playback is routed through a GainNode (up to 3x)
-   followed by a DynamicsCompressor acting as a limiter, so the
-   top end gets loud without harsh clipping. The existing volume
-   slider keeps working exactly as before — it sets the base level
-   and the Boost multiplier stacks on top of it, for every track.
-   Safety: the audio host serves no CORS headers, and routing a
-   non-CORS media element through Web Audio would silence it. So
-   the graph is only built after a one-time CORS probe of the
-   audio host succeeds; if the probe fails, playback stays direct
-   (never silent) and the slider still works up to 100%. If the
-   host ever serves CORS (or audio is proxied same-origin), boost
-   engages automatically. The AudioContext is created/resumed on
-   a user gesture, per browser autoplay rules. */
+/* ================= Volume =================
+   Playback runs at the plain slider level, nothing added on top.
+   The audio still routes through a GainNode + compressor limiter
+   (built only after a one-time CORS probe of the audio host
+   succeeds, so non-CORS audio is never silenced), but the gain is
+   just the slider level, 1:1. The AudioContext is created/resumed
+   on a user gesture, per browser autoplay rules. */
 var volLevel = 0.9;
-var boostLevels = [1, 1.5, 2, 3], boostIdx = 2; /* starts at 2x — whispers are quiet */
 var actx = null, gainNode = null, graphState = "idle"; /* idle | probing | on | off */
-function boostMult(){ return boostLevels[boostIdx]; }
-function renderBoost(){
-  var on = boostMult() > 1, label = on ? "Boost " + boostMult() + "×" : "Boost Off";
-  ["boostBtn", "fpBoostBtn"].forEach(function(id){
-    var b = $(id); if(!b) return;
-    b.textContent = label; b.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  var vv = $("volVal"); if(vv) vv.textContent = Math.round(volLevel * boostMult() * 100) + "%";
+function renderVolume(){
+  var vv = $("volVal"); if(vv) vv.textContent = Math.round(volLevel * 100) + "%";
   var fv = $("fpVol"); if(fv && +fv.value !== Math.round(volLevel * 100)) fv.value = Math.round(volLevel * 100);
 }
 function applyVolume(){
   if(gainNode && actx){
     audio.volume = 1;
-    try{ gainNode.gain.setTargetAtTime(volLevel * boostMult(), actx.currentTime, 0.03); }
-    catch(e){ gainNode.gain.value = volLevel * boostMult(); }
+    try{ gainNode.gain.setTargetAtTime(volLevel, actx.currentTime, 0.03); }
+    catch(e){ gainNode.gain.value = volLevel; }
   } else {
-    audio.volume = Math.min(1, volLevel * boostMult());
+    audio.volume = Math.min(1, volLevel);
   }
-  renderBoost();
+  renderVolume();
 }
 function buildAudioGraph(){
   try{
@@ -1043,10 +1021,8 @@ function pokeAudio(){
     }).catch(function(){ graphState = "off"; });
   }catch(e){ graphState = "off"; }
 }
-function cycleBoost(){ boostIdx = (boostIdx + 1) % boostLevels.length; applyVolume(); }
 audio.volume = 0.9;
 $("vol").addEventListener("input", function(){ volLevel = this.value / 100; applyVolume(); });
-$("boostBtn").addEventListener("click", cycleBoost);
 applyVolume();
 
 function setPlayIcon(playing){ $("playBtn").textContent = playing ? "⏸" : "▶"; }
@@ -1480,15 +1456,23 @@ function artistFromSlug(slug){
   for(var i = 0; i < ARTIST_NAMES.length; i++){ if(ARTIST_NAMES[i].toLowerCase() === s) return ARTIST_NAMES[i]; }
   return null;
 }
+/* The app root the page was served from: "/" at the domain root,
+   or the mount subpath when served under one. In-app navigation
+   builds /u/ URLs on top of it so they stay inside the app. */
+var APP_ROOT = (function(){
+  var p = window.location.pathname, i = p.indexOf("/u/");
+  if(i > -1) return p.slice(0, i + 1);
+  return p.replace(/[^\/]*$/, "");
+})();
 function pushArtistUrl(name){
   try{
-    var p = "/u/" + artistSlug(name);
+    var p = APP_ROOT + "u/" + artistSlug(name);
     if(window.location.pathname !== p) history.pushState({ view:"artist", artist:name }, "", p);
   }catch(e){}
 }
 function pushHomeUrl(){
   try{
-    if(/^\/u\//.test(window.location.pathname)) history.pushState({ view:"home" }, "", "/");
+    if(window.location.pathname.indexOf("/u/") > -1) history.pushState({ view:"home" }, "", APP_ROOT);
   }catch(e){}
 }
 function copyTextToClipboard(text, done){
@@ -2233,7 +2217,6 @@ applyArtistRoute();
     $("vol").value = this.value;
     applyVolume();
   });
-  $("fpBoostBtn").addEventListener("click", cycleBoost);
   syncMobilePlayer();
   window.__syncTabs("home");
 })();
