@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>
+/* Deep-link fix: when the app is opened directly at a /u/<slug> artist
+   URL, every relative asset path (meta.js, track chunks, portraits,
+   banner) would resolve under /u/ and 404 — leaving an empty catalog
+   ("0 artists • 0 tracks") and broken images. Pin the document base
+   to the site root in that case only, before any asset is requested,
+   so the full catalog and artwork always load. Normal loads at /
+   keep relative paths untouched. */
+(function(){ try{ if(/^\/u\//.test(window.location.pathname)){ var b = document.createElement("base"); b.href = "/"; document.head.appendChild(b); } }catch(e){} })();
+</script>
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Girlfriend ASMR — every ASMR girl in one place, browsed by mood." />
 <link rel="icon" href="data:," />
@@ -64,7 +74,9 @@
   /* Sidebar */
   .sidebar{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 122px)}
   .side-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;box-shadow:var(--shadow)}
-  .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 12px}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 12px;width:100%;background:none;border:none;text-align:left;color:inherit;font:inherit;border-radius:9px}
+  .brand:hover{background:var(--wash)}
+  .brand:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
   .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:15px;flex:none}
   .brand b{font-size:17px;letter-spacing:.01em;line-height:1.15}
   .brand small{display:block;color:var(--pink-strong);font-weight:700;font-size:11.5px;font-family:"Noto Sans JP",sans-serif;letter-spacing:.14em}
@@ -144,9 +156,7 @@
   .track-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
   .big-play{width:56px;height:56px;border-radius:50%;background:var(--pink);border:none;color:#fff;font-size:21px;flex:none;display:grid;place-items:center;box-shadow:0 8px 20px rgba(120,40,66,.35)}
   .big-play:hover{background:var(--pink-strong);transform:scale(1.04)}
-  .thead,.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 52px 58px 40px;gap:12px;align-items:center;padding:0 12px}
-  .trow .share-track{background:var(--pink-tint);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:900;font-size:11.5px;border-radius:999px;padding:6px 0;min-height:32px;width:58px;text-align:center}
-  .trow .share-track:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .thead,.trow{display:grid;grid-template-columns:34px minmax(0,1fr) 96px 52px 40px;gap:12px;align-items:center;padding:0 12px}
   .trow.shared-hl{background:var(--wash-strong);outline:2px solid var(--pink);outline-offset:-2px}
   .share-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:118px;z-index:90;background:var(--pink);color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:11px 22px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
   .share-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -159,6 +169,9 @@
   .trow .tt{min-width:0}
   .trow .tt b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .trow .tt small{color:var(--muted);font-size:13px;font-weight:700}
+  .trow .tt .row-link{display:none}
+  .trow.now .tt .row-link{display:block;margin-top:1px;color:var(--pink-strong);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trow.now .tt .row-link:hover{text-decoration:underline}
   .trow .plays{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
   .trow .dur{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
   .trow .like{background:none;border:none;font-size:16px;color:var(--faint);min-height:40px}
@@ -257,6 +270,12 @@
   .p-left .pt{min-width:0}
   .p-left b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .p-left p{margin:1px 0 0;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-left .p-meta{display:flex;align-items:center;gap:8px;margin-top:3px;min-width:0}
+  .p-left .p-meta[hidden]{display:none}
+  .p-left .p-artist-link{flex:none;color:var(--pink-strong);background:var(--pink-tint);border:1px solid var(--pink-soft);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}
+  .p-left .p-artist-link:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+  .p-left .p-audio-link{display:block;min-width:0;color:var(--pink-strong);font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-left .p-audio-link:hover{text-decoration:underline}
   .p-center{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
   .p-controls{display:flex;align-items:center;gap:8px}
   .p-controls button{background:none;border:none;color:var(--muted);font-size:17px;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:50%}
@@ -305,19 +324,19 @@
   .shelf-card small{color:var(--muted);font-weight:700;font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .shelf-card .ap{position:absolute;right:10px;top:96px;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;border:none;display:grid;place-items:center;opacity:0;transform:translateY(4px);transition:.15s}
   .shelf-card:hover .ap,.shelf-card:focus-visible .ap{opacity:1;transform:none}
-  .browse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-  .browse-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%;position:relative}
+  .browse-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+  .browse-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%;min-width:0;position:relative}
   .browse-card:hover{background:var(--card-hover)}
   .browse-card img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--pink-tint)}
   .browse-card h3{margin:10px 0 2px;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .browse-card h3 .age{color:var(--pink-strong)}
   .browse-card p{margin:0;color:var(--muted);font-size:13px;font-weight:700}
   .fav-note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
-  @media(max-width:900px){.browse-grid{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:560px){.browse-grid{grid-template-columns:repeat(2,1fr)}.shelf-card{flex-basis:132px;width:132px}.topbar .search{max-width:none;flex:1 1 100%}}
+  @media(max-width:900px){.browse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:560px){.browse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-card{flex-basis:132px;width:132px}.topbar .search{max-width:none;flex:1 1 100%}}
 
   /* ---------- Artist page (Spotify-style) ---------- */
-  .av-top{padding:14px 20px 0}
+  .av-top{padding:22px 20px 0}
   .back-btn{background:var(--card);border:1px solid var(--pink-soft);color:var(--pink-strong);font-weight:800;border-radius:999px;padding:9px 18px;min-height:40px;font-size:14px}
   .back-btn:hover{background:var(--pink-tint)}
   .av-head img.art{border-radius:50%}
@@ -366,7 +385,7 @@
     .p-center{grid-column:1/-1;grid-row:2}
     .p-right{display:none}
     .thead .plays-h{display:none}
-    .thead,.trow{grid-template-columns:30px minmax(0,1fr) 52px 54px 36px}
+    .thead,.trow{grid-template-columns:30px minmax(0,1fr) 52px 36px}
     .trow .plays{display:none}
     .top-jp{display:none}
   }
@@ -438,6 +457,8 @@
   .p-controls .boost-btn{width:auto;min-width:0;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
   .p-controls .boost-btn:hover{color:#fff;background:var(--pink)}
   .p-controls .boost-btn.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(120,40,66,.35)}
+  .p-controls .share-btn{width:auto;min-width:0;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .p-controls .share-btn:hover{color:#fff;background:var(--pink)}
   #volVal{color:var(--pink-strong);font-weight:900;font-size:12.5px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
   @media(max-width:900px){
     .p-right{display:flex;grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
@@ -457,21 +478,31 @@
     .player{display:none}
     .app{grid-template-columns:1fr;padding:8px 8px calc(148px + env(safe-area-inset-bottom))}
     .main{border-radius:12px}
+    /* Girl-card grids: exactly 2 columns that shrink to fit the phone —
+       minmax(0,1fr) + min-width:0 stop the 240px portraits from forcing
+       the second card off the right edge. */
+    body{overflow-x:hidden;overflow-x:clip}
+    .artists{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .artist-card{min-width:0;padding:13px}
+    .browse-grid{gap:10px}
+    .browse-card{padding:12px}
     /* Tab bar */
     .tab-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(18,7,13,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
     .tab-bar button{background:none;border:none;color:var(--muted);font-weight:800;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 2px;border-radius:10px;min-height:48px}
     .tab-bar button .tic{font-size:21px;line-height:1}
     .tab-bar button.on{color:var(--pink-strong)}
     /* Mini-player */
-    .mini-player{display:none;align-items:center;gap:11px;position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:69;background:#2b1220;border:1px solid var(--pink-soft);border-radius:12px;padding:7px 10px 7px 7px;box-shadow:0 10px 26px rgba(0,0,0,.55);text-align:left;width:calc(100% - 16px);color:var(--ink)}
+    .mini-player{display:none;flex-direction:column;align-items:stretch;gap:6px;position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:69;background:#2b1220;border:1px solid var(--pink-soft);border-radius:12px;padding:7px 10px 8px 7px;box-shadow:0 10px 26px rgba(0,0,0,.55);text-align:left;width:calc(100% - 16px);color:var(--ink)}
     .mini-player.show{display:flex}
+    .mini-player .mp-row{display:flex;align-items:center;gap:11px;width:100%}
     .mini-player img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pink-tint)}
     .mini-player .mt{min-width:0;flex:1}
     .mini-player .mt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mini-player .mt p{margin:0;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .mini-player .mp-progress{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:99px;background:var(--range-track);overflow:hidden}
-    .mini-player .mp-progress i{display:block;height:100%;background:var(--pink);width:0%}
+    .mini-player .mp-seek{display:flex;align-items:center;gap:8px;width:100%;padding:0 3px 0 6px;color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+    .mini-player .mp-seek input{flex:1;min-width:0}
     #miniPlayBtn{width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:16px;flex:none;display:grid;place-items:center}
+    #miniShareBtn{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;display:grid;place-items:center}
     /* Full-screen player */
     .full-player{display:none;position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,var(--grad1),var(--bg) 70%);padding:calc(14px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
     .full-player.open{display:flex;flex-direction:column;align-items:center}
@@ -479,10 +510,17 @@
     .full-player img.fp-art{width:min(68vw,290px);height:min(68vw,290px);border-radius:50%;object-fit:cover;margin-top:22px;box-shadow:0 18px 44px rgba(0,0,0,.5);background:var(--pink-tint)}
     .full-player h2{font-size:21px;margin:22px 0 2px;text-align:center;line-height:1.3}
     .full-player .fp-artist{color:var(--pink-strong);font-weight:800;font-size:15px;text-align:center;margin:0}
+    .full-player .fp-artist-link{color:var(--pink-strong);background:var(--pink-tint);border:1px solid var(--pink-soft);border-radius:999px;padding:4px 14px;font-weight:900;font-size:13.5px;text-decoration:none;margin-top:10px}
+    .full-player .fp-artist-link[hidden]{display:none}
+    .full-player .fp-audio-link{color:var(--pink-strong);font-weight:800;font-size:13px;text-decoration:none;margin-top:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .full-player .fp-audio-link:hover{text-decoration:underline}
+    .full-player .fp-audio-link[hidden]{display:none}
     .fp-progress{display:flex;align-items:center;gap:9px;width:100%;max-width:520px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:26px}
     .fp-progress input{flex:1}
     .fp-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
     .fp-controls button{background:none;border:none;color:var(--ink);font-size:24px;min-width:52px;min-height:52px;display:grid;place-items:center;border-radius:50%}
+    .fp-controls .fp-share-btn{width:auto;min-width:0;height:44px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink);color:#fff;font-size:14px;font-weight:900}
+    .fp-controls .fp-share-btn:hover{background:var(--pink-strong)}
     #fpPlay{background:var(--pink);color:#fff;width:66px;height:66px;font-size:24px;box-shadow:0 10px 24px rgba(120,40,66,.4)}
     .fp-vol{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin-top:22px}
     .fp-vol input{flex:1}
@@ -505,7 +543,7 @@
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar">
     <div class="side-panel">
-      <div class="brand"><span class="dot">🌸</span><b>Girlfriend ASMR<small>ガールフレンド ASMR</small></b></div>
+      <button class="brand" id="brandHome" type="button" aria-label="Girlfriend ASMR — go to home page" title="Home"><span class="dot">🌸</span><b>Girlfriend ASMR<small>ガールフレンド ASMR</small></b></button>
       <nav class="nav" aria-label="Main">
         <a href="#top" class="on"><span class="ic">⌂</span> Home</a>
         <a href="#asmr-h"><span class="ic">♡</span> ASMR girls</a>
@@ -556,7 +594,7 @@
         <div class="kicker">Playlist <span>プレイリスト</span></div>
         <h1>Girlfriend ASMR</h1>
         <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
-        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">521 artists • 26,839 tracks</span> • <span>さくら カフェ</span></p>
+        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">508 artists • 26,492 tracks</span> • <span>さくら カフェ</span></p>
       </div>
       <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="Previous banner image">‹</button>
       <button class="banner-arrow next" id="bannerNext" type="button" aria-label="Next banner image">›</button>
@@ -572,7 +610,7 @@
       </section>
 
       <section aria-labelledby="asmr-h">
-        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 521 →</button></div>
+        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 508 →</button></div>
         <p class="sec-note">One unified browse — anime companions and the real voices together. Shelves are grouped by vibe and tag, sorted with the control in the top bar. Tap a portrait for her page, tap ▶ to play her top track.</p>
         <div id="shelves"></div>
         <div id="browseAll" hidden>
@@ -588,7 +626,7 @@
         <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="assets/f3-angelfaceva.webp" alt="">
-          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 521 artists</p></div>
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 508 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
@@ -631,7 +669,6 @@
             <span class="av-share-label">Share her page</span>
             <a id="avShareLink" class="av-share-link" href="https://www.girlfriendasmr.com/u/thousandhunny" target="_blank" rel="noopener">https://www.girlfriendasmr.com/u/thousandhunny</a>
             <button id="avShareBtn" class="av-share-btn" type="button">Share</button>
-            <button id="avCopyBtn" class="av-copy-btn" type="button">Copy link</button>
             <span id="avShareMsg" class="av-share-msg" aria-live="polite"></span>
           </div>
         </div>
@@ -756,7 +793,7 @@
 <div class="player" id="player" aria-live="polite">
   <div class="p-left">
     <img id="pFace" src="assets/f3-angelfaceva.webp" alt="">
-    <div class="pt"><b id="pName">Nothing playing yet</b><p id="pLine">Pick a track or a girl to start listening</p></div>
+    <div class="pt"><b id="pName">Nothing playing yet</b><p id="pLine">Pick a track or a girl to start listening</p><div class="p-meta" id="pMeta" hidden><a id="pArtistLink" class="p-artist-link" href="#">u/</a><a id="pAudioLink" class="p-audio-link" href="#" target="_blank" rel="noopener"></a></div></div>
   </div>
   <div class="p-center">
     <div class="p-controls">
@@ -764,6 +801,7 @@
       <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
       <button id="nextBtn" type="button" aria-label="Next">⏭</button>
       <button id="boostBtn" type="button" class="boost-btn on" aria-pressed="true" title="Make quiet whisper tracks louder — tap to change boost">Boost 2×</button>
+      <button id="shareBtn" type="button" class="share-btn" aria-label="Share the track that is playing">Share</button>
     </div>
     <div class="p-progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
   </div>
@@ -777,21 +815,27 @@
 
 <!-- ============ MOBILE: mini-player, full player, tab bar (≤700px) ============ -->
 <button class="mini-player" id="miniPlayer" type="button" aria-label="Open the full player">
-  <img id="miniFace" src="assets/f3-angelfaceva.webp" alt="">
-  <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
-  <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
-  <span class="mp-progress" aria-hidden="true"><i id="miniProg"></i></span>
+  <span class="mp-row">
+    <img id="miniFace" src="assets/f3-angelfaceva.webp" alt="">
+    <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
+    <span id="miniShareBtn" role="button" aria-label="Share the track that is playing">Share</span>
+    <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
+  </span>
+  <span class="mp-seek"><span id="miniCur">0:00</span><input type="range" id="miniSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="miniDur">0:00</span></span>
 </button>
 <div class="full-player" id="fullPlayer" aria-hidden="true">
   <button class="fp-close" id="fpClose" type="button" aria-label="Close the full player">⌄</button>
   <img class="fp-art" id="fpArt" src="assets/f3-angelfaceva.webp" alt="">
   <h2 id="fpTitle">Nothing playing yet</h2>
   <p class="fp-artist" id="fpArtist">Pick a track or a girl to start listening</p>
+  <a id="fpArtistLink" class="fp-artist-link" href="#" hidden>u/</a>
+  <a id="fpAudioLink" class="fp-audio-link" href="#" target="_blank" rel="noopener" hidden></a>
   <div class="fp-progress"><span id="fpCur">0:00</span><input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="fpDur">0:00</span></div>
   <div class="fp-controls">
     <button id="fpPrev" type="button" aria-label="Previous">⏮</button>
     <button id="fpPlay" type="button" aria-label="Play or pause">▶</button>
     <button id="fpNext" type="button" aria-label="Next">⏭</button>
+    <button id="fpShareBtn" type="button" class="fp-share-btn" aria-label="Share the track that is playing">Share</button>
   </div>
   <div class="fp-vol">
     <span class="vol-ic" aria-hidden="true">🔊</span>
@@ -867,7 +911,7 @@ document.addEventListener("error", function(e){
 /* ================= Catalog (rebuild v3) =================
    Home renders from light metadata only (assets/lib-v3/meta.js):
    artist stats, top track per artist, the 50 most-played tracks,
-   tag counts. The full 26,839-track catalog loads on demand in
+   tag counts. The full 26,492-track catalog loads on demand in
    chunks the first time you search, open Tags, or open an artist
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
@@ -1019,6 +1063,7 @@ function playSong(song, list){
   $("pFace").alt = "Icon for " + song.artist;
   $("pName").textContent = song.title;
   $("pLine").textContent = song.artist + (song.tags && song.tags.length ? " • " + song.tags.slice(0,3).join(" • ") : "");
+  setPlayerAudioLink(song);
   $("nextLineBtn").style.display = "none";
   $("tDur").textContent = fmt(song.dur);
   markNowRow();
@@ -1080,6 +1125,7 @@ function selectGirl(id, autoplay){
   $("pFace").src = g.img; $("pFace").alt = "Face icon for " + g.name;
   $("pName").textContent = g.name + ", " + g.age + " — " + g.theme;
   $("pLine").textContent = girlLineText();
+  setPlayerAudioLink(g.song);
   $("tCur").textContent = "0:00"; $("tDur").textContent = g.song ? fmt(g.song.dur) : "0:00"; $("seek").value = 0;
   $("nextLineBtn").style.display = "";
   setPlayIcon(false); markNowRow();
@@ -1117,17 +1163,12 @@ function makeRow(s, i, list){
   row.setAttribute("aria-label", "Play " + s.title + " by " + s.artist);
   row.innerHTML =
     '<span class="num"><span class="numtxt">' + (i+1) + '</span><span class="bars"><i></i><i></i><i></i></span></span>' +
-    '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small></span>' +
+    '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small><a class="row-link" href="' + trackAudioUrl(s) + '" target="_blank" rel="noopener">' + esc(trackAudioShort(s)) + '</a></span>' +
     '<span class="plays">' + esc(s.plays) + '</span>' +
     '<span class="dur">' + fmt(s.dur) + '</span>' +
-    '<button class="share-track" type="button" aria-label="Share this track">Share</button>' +
     '<span class="like' + (liked[s.id] ? " on" : "") + '" aria-hidden="true">♥</span>';
   row.addEventListener("click", function(e){
-    if(e.target.classList && e.target.classList.contains("share-track")){
-      e.stopPropagation();
-      shareTrack(s);
-      return;
-    }
+    if(e.target.closest && e.target.closest(".row-link")){ e.stopPropagation(); return; }
     if(e.target.classList.contains("like")){
       liked[s.id] = !liked[s.id];
       e.target.classList.toggle("on", !!liked[s.id]);
@@ -1153,6 +1194,32 @@ function showShareToast(msg){
   shareToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
 function trackShareUrl(s){ return artistShareUrl(s.artist) + "?track=" + s.id; }
+/* Each audio also has its own page link: /u/<slug>/audio?track=<id>.
+   The moment a track is clicked and playing, the player shows her
+   username AND the link to that exact audio at the same time: a
+   u/<name> pill (tap it to open her page) beside the audio's own
+   link, in the desktop bar and the mobile full player. The playing
+   track's row shows the same link under her username. The /audio
+   route is understood by the deep-link router below, so the link
+   lands on her page with this track playing. */
+function trackAudioUrl(s){ return artistShareUrl(s.artist) + "/audio?track=" + s.id; }
+function trackAudioShort(s){ return trackAudioUrl(s).replace("https://www.", ""); }
+function setPlayerAudioLink(s){
+  var meta = $("pMeta"), nameLink = $("pArtistLink"), a = $("pAudioLink");
+  if(!meta || !a) return;
+  if(s && s.artist && s.id != null){
+    if(nameLink){ nameLink.textContent = "u/" + artistSlug(s.artist); nameLink.dataset.artist = s.artist; }
+    a.href = trackAudioUrl(s); a.textContent = trackAudioShort(s);
+    meta.hidden = false;
+  } else {
+    meta.hidden = true; a.removeAttribute("href"); a.textContent = "";
+    if(nameLink){ nameLink.textContent = "u/"; delete nameLink.dataset.artist; }
+  }
+}
+$("pArtistLink").addEventListener("click", function(e){
+  e.preventDefault();
+  if(this.dataset.artist) openArtist(this.dataset.artist);
+});
 function shareTrack(s){
   var url = trackShareUrl(s);
   if(navigator.share){
@@ -1161,6 +1228,13 @@ function shareTrack(s){
     copyTextToClipboard(url, function(ok){ showShareToast(ok ? "Track link copied \u2713" : url); });
   }
 }
+/* Share lives in the player now (desktop bar, mini-player, full
+   player) — it shares whatever track is currently playing. */
+function shareCurrentTrack(){
+  if(currentSong) shareTrack(currentSong);
+  else showShareToast("Play a track first, then tap Share \u2661");
+}
+$("shareBtn").addEventListener("click", shareCurrentTrack);
 /* Deep link: open artist + expand her list to the shared track,
    highlight its row, scroll it into view, and try to play it
    (if autoplay is blocked, the highlighted row is ready to tap). */
@@ -1431,6 +1505,16 @@ function copyTextToClipboard(text, done){
   } else fallback();
 }
 var avList = [], avLimit = 20, avName = "";
+var avOpenedAt = 0;
+/* Artist pages must open at the very top, instantly — a smooth
+   scroll could be interrupted mid-animation (focus scroll, late
+   track rendering, scroll anchoring) and leave the Back to browse
+   button half-clipped at the top edge. */
+function scrollTopNow(){
+  try{ window.scrollTo(0, 0); }catch(e){}
+  if(document.documentElement) document.documentElement.scrollTop = 0;
+  if(document.body) document.body.scrollTop = 0;
+}
 function artistAge(name){ return (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null; }
 function artistBio(name){
   var st = STAT_BY_NAME[name] || {};
@@ -1495,7 +1579,7 @@ function openArtist(name, opts){
   if(!tracksLoaded){
     $("avRows").innerHTML = '<p class="load-note">Loading her tracks\…</p>';
     $("avMore").style.display = "none";
-    ensureTracks(function(){ if(avName === name && !$("artistView").hidden){ avList = byArtist[name] || []; renderAvTracks(); } });
+    ensureTracks(function(){ if(avName === name && !$("artistView").hidden){ avList = byArtist[name] || []; renderAvTracks(); if(Date.now() - avOpenedAt < 4000) scrollTopNow(); } });
   } else { renderAvTracks(); }
   var recs = $("avRecs"); recs.innerHTML = "";
   similarArtists(name).forEach(function(r){
@@ -1519,7 +1603,9 @@ function openArtist(name, opts){
   highlightLib(name);
   if(!opts.noPush) pushArtistUrl(name);
   if(window.__syncTabs) window.__syncTabs();
-  window.scrollTo({top:0, behavior:"smooth"});
+  avOpenedAt = Date.now();
+  scrollTopNow();
+  if(window.requestAnimationFrame) requestAnimationFrame(scrollTopNow);
 }
 function showHome(opts){
   opts = opts || {};
@@ -1534,13 +1620,8 @@ function showHome(opts){
 }
 function showArtist(name){ openArtist(name); }
 $("avBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+var brandHomeEl = $("brandHome"); if(brandHomeEl) brandHomeEl.addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
 $("avPlay").addEventListener("click", function(){ if(avList.length) playSong(avList[0], avList); });
-$("avCopyBtn").addEventListener("click", function(){
-  if(!avName) return;
-  copyTextToClipboard(artistShareUrl(avName), function(ok){
-    var m = $("avShareMsg"); if(m) m.textContent = ok ? "Link copied ✓" : artistShareUrl(avName);
-  });
-});
 $("avShareBtn").addEventListener("click", function(){
   if(!avName) return;
   var url = artistShareUrl(avName);
@@ -1819,11 +1900,11 @@ var BLOG_POSTS = [
     title: "Welcome to Girlfriend ASMR — We're Live! 🌸",
     date: "December 3, 2026",
     tag: "Announcement",
-    excerpt: "The café doors are open. Girlfriend ASMR has officially launched in beta — a free, Spotify-style home for girlfriend ASMR with 521 artists and 26,839 tracks, all in one cozy place.",
+    excerpt: "The café doors are open. Girlfriend ASMR has officially launched in beta — a free, Spotify-style home for girlfriend ASMR with 508 artists and 26,492 tracks, all in one cozy place.",
     body: [
       "Okaeri — welcome home! We're so happy you're here. Girlfriend ASMR has officially launched, and this little sakura café is now open for listening.",
       "Think of it as a Spotify-style home made just for girlfriend ASMR — and completely free to browse and listen. No endless wall of videos to scroll through: everything here is browsed by mood, so you can find exactly the voice and vibe you need tonight.",
-      "At launch, the café holds 521 artists and 26,839 tracks. That's thousands of hours of whispers, comfort, cuddles, roleplay, and sleepy goodnights — from soft and shy to playful and teasing.",
+      "At launch, the café holds 508 artists and 26,492 tracks. That's thousands of hours of whispers, comfort, cuddles, roleplay, and sleepy goodnights — from soft and shy to playful and teasing.",
       "Getting started is easy. Browse the shelves by mood — start with your anime companions, drift into sleep & wind-down, or explore girlfriend experience and roleplay. Use the search bar at the top to search by title (try “sleepy girlfriend” or “good boy”), or open the Tags page and stack tags to narrow things down to exactly your thing.",
       "Found a voice you love? Tap her portrait to open her own page — her full track list, her most-played audios, and more girls like her. Tap any track and it plays right here in the player at the bottom, no detours.",
       "This is a beta launch, which means we're still polishing — new girls are being added as we find them, and the blog is where we'll share every update: new artists, new features, and what's coming next. Check back often.",
@@ -1949,11 +2030,11 @@ selectGirl("sakura", false);
    are untouched. Back/forward follows popstate. */
 function parseArtistRoute(){
   var slug = null, track = null;
-  var m = window.location.pathname.match(/\/u\/([^\/]+)\/?$/);
+  var m = window.location.pathname.match(/\/u\/([^\/]+)(?:\/audio)?\/?$/);
   if(m) slug = m[1];
   try{ track = new URLSearchParams(window.location.search).get("track"); }catch(e){}
   if(!slug && window.location.hash){
-    var hm = window.location.hash.match(/^#\/?u\/([^\/\?\s]+)(?:\?(.*))?$/);
+    var hm = window.location.hash.match(/^#\/?u\/([^\/\?\s]+)(?:\/audio)?(?:\?(.*))?$/);
     if(hm){
       slug = hm[1];
       if(!track && hm[2]){ try{ track = new URLSearchParams(hm[2]).get("track"); }catch(e){} }
@@ -1975,6 +2056,9 @@ function applyArtistRoute(){
 window.addEventListener("popstate", function(){
   if(!applyArtistRoute()) showHome({ noPush: true });
 });
+/* A fresh load of a /u/<slug> link must start at the top of her page,
+   never at the browser's restored scroll position. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
 applyArtistRoute();
 
 /* ================= Mobile: tab bar, Search, Library, players ================= */
@@ -2072,10 +2156,25 @@ applyArtistRoute();
     $("fpArt").src = $("pFace").src;
     $("fpTitle").textContent = $("pName").textContent;
     $("fpArtist").textContent = $("pLine").textContent;
+    var pal = $("pAudioLink"), fal = $("fpAudioLink");
+    if(pal && fal){
+      var pm = $("pMeta");
+      fal.hidden = pm ? pm.hidden : true;
+      if(!fal.hidden){ fal.href = pal.getAttribute("href") || ""; fal.textContent = pal.textContent; }
+    }
+    var pnm = $("pArtistLink"), fnm = $("fpArtistLink");
+    if(pnm && fnm){
+      var pm2 = $("pMeta");
+      fnm.hidden = pm2 ? pm2.hidden : true;
+      fnm.textContent = pnm.textContent;
+      if(pnm.dataset.artist) fnm.dataset.artist = pnm.dataset.artist; else delete fnm.dataset.artist;
+    }
     if(isFinite(audio.duration) && audio.duration > 0){
       var pct = Math.round(audio.currentTime / audio.duration * 1000);
       $("fpSeek").value = pct;
-      $("miniProg").style.width = (pct / 10) + "%";
+      var msk = $("miniSeek"); if(msk) msk.value = pct;
+      $("miniCur").textContent = fmt(audio.currentTime);
+      $("miniDur").textContent = fmt(audio.duration);
       $("fpCur").textContent = fmt(audio.currentTime);
       $("fpDur").textContent = fmt(audio.duration);
     }
@@ -2089,6 +2188,21 @@ applyArtistRoute();
     $("playBtn").click();
     setTimeout(syncMobilePlayer, 50);
   });
+  $("miniShareBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    shareCurrentTrack();
+  });
+  var miniSeekEl = $("miniSeek");
+  if(miniSeekEl){
+    miniSeekEl.addEventListener("click", function(e){ e.stopPropagation(); });
+    miniSeekEl.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+    miniSeekEl.addEventListener("input", function(){
+      if(isFinite(audio.duration) && audio.duration > 0){
+        audio.currentTime = this.value / 1000 * audio.duration;
+        $("miniCur").textContent = fmt(audio.currentTime);
+      }
+    });
+  }
   $("miniPlayer").addEventListener("click", function(){
     syncMobilePlayer();
     $("fullPlayer").classList.add("open");
@@ -2098,9 +2212,16 @@ applyArtistRoute();
     $("fullPlayer").classList.remove("open");
     $("fullPlayer").setAttribute("aria-hidden", "true");
   });
+  $("fpArtistLink").addEventListener("click", function(e){
+    e.preventDefault();
+    var n = this.dataset.artist;
+    $("fpClose").click();
+    if(n) openArtist(n);
+  });
   $("fpPlay").addEventListener("click", function(){ $("playBtn").click(); setTimeout(syncMobilePlayer, 50); });
   $("fpPrev").addEventListener("click", function(){ $("prevBtn").click(); setTimeout(syncMobilePlayer, 80); });
   $("fpNext").addEventListener("click", function(){ $("nextBtn").click(); setTimeout(syncMobilePlayer, 80); });
+  $("fpShareBtn").addEventListener("click", function(){ shareCurrentTrack(); });
   $("fpSeek").addEventListener("input", function(){
     if(isFinite(audio.duration) && audio.duration > 0){
       audio.currentTime = this.value / 1000 * audio.duration;
