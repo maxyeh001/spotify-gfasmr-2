@@ -174,9 +174,12 @@
   .trow .tt{min-width:0}
   .trow .tt b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .trow .tt small{color:var(--muted);font-size:13px;font-weight:700}
-  .trow .tt .row-link{display:none}
-  .trow.now .tt .row-link{display:block;margin-top:1px;color:var(--pink-strong);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .trow.now .tt .row-link:hover{text-decoration:underline}
+  .trow .tt .row-link-wrap{display:none}
+  .trow.now .tt .row-link-wrap{display:flex;align-items:center;gap:8px;margin-top:1px;min-width:0}
+  .trow .tt .row-link{color:var(--pink-strong);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .trow .tt .row-link:hover{text-decoration:underline}
+  .row-copy{flex:none;background:var(--pink-tint);border:1px solid var(--pink-soft);color:var(--pink-strong);font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;min-height:24px;line-height:1}
+  .row-copy:hover{background:var(--pink);border-color:var(--pink);color:#fff}
   .trow .plays{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
   .trow .dur{color:var(--muted);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
   .trow .like{background:none;border:none;font-size:16px;color:var(--faint);min-height:40px}
@@ -430,7 +433,7 @@
   @media (prefers-reduced-motion: reduce){ .banner-slide{transition:none} }
 
   /* ===== Blog ===== */
-  .blog-card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .blog-card{display:block;width:100%;text-align:left;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
   .blog-card:hover{background:var(--card-hover);border-color:var(--pink-soft)}
   .blog-card .bmeta{color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
   .blog-card h3{margin:7px 0 6px;font-size:21px;line-height:1.25}
@@ -458,8 +461,6 @@
   .av-copy-btn:hover{background:var(--pink-tint)}
   .av-share-msg{color:var(--pink-strong);font-weight:800;font-size:13px;min-height:18px}
 
-  .p-controls .share-btn{width:auto;min-width:0;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
-  .p-controls .share-btn:hover{color:#fff;background:var(--pink)}
   #volVal{color:var(--pink-strong);font-weight:900;font-size:12.5px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
   @media(max-width:900px){
     .p-right{display:flex;grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
@@ -503,7 +504,6 @@
     .mini-player .mp-seek{display:flex;align-items:center;gap:8px;width:100%;padding:0 3px 0 6px;color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
     .mini-player .mp-seek input{flex:1;min-width:0}
     #miniPlayBtn{width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:16px;flex:none;display:grid;place-items:center}
-    #miniShareBtn{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink-tint);color:var(--pink-strong);font-size:12.5px;font-weight:900;display:grid;place-items:center}
     /* Full-screen player */
     .full-player{display:none;position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,var(--grad1),var(--bg) 70%);padding:calc(14px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
     .full-player.open{display:flex;flex-direction:column;align-items:center}
@@ -520,8 +520,6 @@
     .fp-progress input{flex:1}
     .fp-controls{display:flex;align-items:center;gap:14px;margin-top:14px}
     .fp-controls button{background:none;border:none;color:var(--ink);font-size:24px;min-width:52px;min-height:52px;display:grid;place-items:center;border-radius:50%}
-    .fp-controls .fp-share-btn{width:auto;min-width:0;height:44px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--pink-soft);background:var(--pink);color:#fff;font-size:14px;font-weight:900}
-    .fp-controls .fp-share-btn:hover{background:var(--pink-strong)}
     #fpPlay{background:var(--pink);color:#fff;width:66px;height:66px;font-size:24px;box-shadow:0 10px 24px rgba(120,40,66,.4)}
     .fp-vol{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin-top:22px}
     .fp-vol input{flex:1}
@@ -548,7 +546,7 @@
         <a href="#asmr-h"><span class="ic">♡</span> ASMR girls</a>
         <a href="#tracks-h"><span class="ic">♪</span> Tracks</a>
         <a href="#" id="navTags"><span class="ic">#</span> Tags</a>
-        <a href="#" id="navBlog"><span class="ic">✎</span> Blog</a>
+        <a href="assets/blog/index.html" id="navBlog"><span class="ic">✎</span> Blog</a>
         <a href="#themes-h"><span class="ic">☰</span> Tonight's themes</a>
       </nav>
     </div>
@@ -593,7 +591,7 @@
         <div class="kicker">Playlist <span>プレイリスト</span></div>
         <h1>Girlfriend ASMR</h1>
         <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
-        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">508 artists • 26,492 tracks</span> • <span>さくら カフェ</span></p>
+        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">1,941 artists • 36,011 tracks</span> • <span>さくら カフェ</span></p>
       </div>
       <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="Previous banner image">‹</button>
       <button class="banner-arrow next" id="bannerNext" type="button" aria-label="Next banner image">›</button>
@@ -625,7 +623,7 @@
         <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="assets/f3-angelfaceva.webp" alt="">
-          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 508 artists</p></div>
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,941 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
@@ -640,7 +638,7 @@
       </section>
 
       <section aria-labelledby="blog-teaser-h">
-        <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><button class="show-all-link" type="button" id="blogTeaserAll">All posts →</button></div>
+        <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><a class="show-all-link" href="assets/blog/index.html" id="blogTeaserAll" style="text-decoration:none">All posts →</a></div>
         <p class="sec-note">News, updates, and notes from the café.</p>
         <div id="blogTeaser"></div>
       </section>
@@ -730,29 +728,6 @@
       </div>
     </div>
 
-    <!-- ============ BLOG PAGE ============ -->
-    <div id="blogView" hidden>
-      <div class="av-top"><button class="back-btn" id="blogBack" type="button">← Back to browse</button></div>
-      <header class="hero-head">
-        <div>
-          <div class="kicker">Blog <span>ブログ</span></div>
-          <h1>The Sakura Café Blog</h1>
-          <p class="hero-sub">News, updates, and little notes from Girlfriend ASMR — new girls, new features, and what's coming next.</p>
-        </div>
-      </header>
-      <div class="content">
-        <div id="blogList"></div>
-        <div id="blogDetail" hidden>
-          <button class="back-btn" id="blogDetailBack" type="button">← All posts</button>
-          <article style="margin-top:20px">
-            <p id="blogDetailMeta" style="color:var(--pink-strong);font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:0"></p>
-            <h2 id="blogDetailTitle" style="font-size:30px;margin:8px 0 14px;line-height:1.2"></h2>
-            <div class="blog-post-body" id="blogDetailBody"></div>
-          </article>
-        </div>
-      </div>
-    </div>
-
     <!-- ============ MOBILE SEARCH VIEW (phones) ============ -->
     <div id="searchView" hidden>
       <header class="hero-head">
@@ -799,7 +774,6 @@
       <button id="prevBtn" type="button" aria-label="Previous">⏮</button>
       <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
       <button id="nextBtn" type="button" aria-label="Next">⏭</button>
-      <button id="shareBtn" type="button" class="share-btn" aria-label="Share the track that is playing">Share</button>
     </div>
     <div class="p-progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
   </div>
@@ -816,7 +790,6 @@
   <span class="mp-row">
     <img id="miniFace" src="assets/f3-angelfaceva.webp" alt="">
     <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
-    <span id="miniShareBtn" role="button" aria-label="Share the track that is playing">Share</span>
     <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
   </span>
   <span class="mp-seek"><span id="miniCur">0:00</span><input type="range" id="miniSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="miniDur">0:00</span></span>
@@ -833,7 +806,6 @@
     <button id="fpPrev" type="button" aria-label="Previous">⏮</button>
     <button id="fpPlay" type="button" aria-label="Play or pause">▶</button>
     <button id="fpNext" type="button" aria-label="Next">⏭</button>
-    <button id="fpShareBtn" type="button" class="fp-share-btn" aria-label="Share the track that is playing">Share</button>
   </div>
   <div class="fp-vol">
     <span class="vol-ic" aria-hidden="true">🔊</span>
@@ -907,7 +879,7 @@ document.addEventListener("error", function(e){
 /* ================= Catalog (rebuild v3) =================
    Home renders from light metadata only (assets/lib-v3/meta.js):
    artist stats, top track per artist, the 50 most-played tracks,
-   tag counts. The full 26,492-track catalog loads on demand in
+   tag counts. The full 36,011-track catalog loads on demand in
    chunks the first time you search, open Tags, or open an artist
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
@@ -1178,11 +1150,27 @@ function makeRow(s, i, list){
   row.setAttribute("aria-label", "Play " + s.title + " by " + s.artist);
   row.innerHTML =
     '<span class="num"><span class="numtxt">' + (i+1) + '</span><span class="bars"><i></i><i></i><i></i></span></span>' +
-    '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small><a class="row-link" href="' + trackAudioUrl(s) + '" target="_blank" rel="noopener">' + esc(trackAudioShort(s)) + '</a></span>' +
+    '<span class="tt"><b>' + esc(s.title) + '</b><small>' + esc(s.artist) + '</small><span class="row-link-wrap"><a class="row-link" href="' + trackAudioUrl(s) + '" target="_blank" rel="noopener">' + esc(trackAudioShort(s)) + '</a><button type="button" class="row-copy" aria-label="Copy this audio\'s link">Copy</button></span></span>' +
     '<span class="plays">' + esc(s.plays) + '</span>' +
     '<span class="dur">' + fmt(s.dur) + '</span>' +
     '<span class="like' + (liked[s.id] ? " on" : "") + '" aria-hidden="true">♥</span>';
   row.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest(".row-copy")){
+      e.stopPropagation();
+      var btn = e.target.closest(".row-copy");
+      var fullUrl = trackAudioUrl(s);
+      copyTextToClipboard(fullUrl, function(ok){
+        if(ok){
+          btn.textContent = "Copied ✓";
+          showShareToast("Audio link copied ✓");
+          setTimeout(function(){ btn.textContent = "Copy"; }, 1800);
+        } else {
+          btn.textContent = "Copy";
+          showShareToast(fullUrl);
+        }
+      });
+      return;
+    }
     if(e.target.closest && e.target.closest(".row-link")){ e.stopPropagation(); return; }
     if(e.target.classList.contains("like")){
       liked[s.id] = !liked[s.id];
@@ -1243,13 +1231,9 @@ function shareTrack(s){
     copyTextToClipboard(url, function(ok){ showShareToast(ok ? "Track link copied \u2713" : url); });
   }
 }
-/* Share lives in the player now (desktop bar, mini-player, full
-   player) — it shares whatever track is currently playing. */
-function shareCurrentTrack(){
-  if(currentSong) shareTrack(currentSong);
-  else showShareToast("Play a track first, then tap Share \u2661");
-}
-$("shareBtn").addEventListener("click", shareCurrentTrack);
+/* Sharing lives on the artist page (Share + Copy link there) and
+   in the playing track's row (Copy button beside the audio link) —
+   the player bar itself has no Share button. */
 /* Deep link: open artist + expand her list to the shared track,
    highlight its row, scroll it into view, and try to play it
    (if autoplay is blocked, the highlighted row is ready to tap). */
@@ -1914,9 +1898,11 @@ $("filters").addEventListener("click", function(e){
 })();
 
 /* ================= Blog =================
-   Posts live in this one simple list — to add a post, copy an entry,
-   give it a new id / title / date, and write its paragraphs in body.
-   Newest first. No outbound links, ever. */
+   The blog itself is separate real pages under assets/blog/
+   (list: index.html; one page per post: <id>.html). This list only
+   feeds the home-page teaser card — keep it in sync with the post
+   pages: same id (= page file name), title, date, tag and excerpt.
+   Newest first. */
 var BLOG_POSTS = [
   {
     id: "welcome-we-are-live",
@@ -1936,54 +1922,22 @@ var BLOG_POSTS = [
   }
 ];
 function blogCardHTML(p){
-  return '<span class="bmeta">' + esc(p.tag) + ' • ' + esc(p.date) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="readmore">Read post →</span>';
+  return '<span class="bmeta">' + esc(p.tag) + ' \u2022 ' + esc(p.date) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="readmore">Read post \u2192</span>';
 }
-function openBlogPost(id){
-  var p = BLOG_POSTS.find(function(x){ return x.id === id; });
-  if(!p) return;
-  $("blogList").hidden = true;
-  $("blogDetail").hidden = false;
-  $("blogDetailMeta").textContent = p.tag + " • " + p.date;
-  $("blogDetailTitle").textContent = p.title;
-  $("blogDetailBody").innerHTML = p.body.map(function(par, i){ return '<p' + (i === 0 ? ' class="lede"' : '') + '>' + esc(par) + '</p>'; }).join("");
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-function openBlogPage(){
-  $("homeView").hidden = true;
-  $("artistView").hidden = true;
-  $("tagsView").hidden = true;
-  var svb = $("searchView"); if(svb) svb.hidden = true;
-  var lvb = $("libraryView"); if(lvb) lvb.hidden = true;
-  $("blogView").hidden = false;
-  pushHomeUrl();
-  if(window.__syncTabs) window.__syncTabs();
-  $("blogDetail").hidden = true;
-  $("blogList").hidden = false;
-  window.scrollTo({top:0, behavior:"smooth"});
-}
+/* The blog is a real multi-page section now: the list lives at
+   assets/blog/index.html (served as /blog) and each post has its
+   own page, assets/blog/<post-slug>.html (served as /blog/<slug>).
+   The sidebar Blog link and "All posts" point at the list page;
+   the home teaser card links straight to the newest post's page. */
 (function buildBlog(){
-  var list = $("blogList"); if(!list) return;
-  BLOG_POSTS.forEach(function(p){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "blog-card";
-    b.innerHTML = blogCardHTML(p);
-    b.addEventListener("click", function(){ openBlogPost(p.id); });
-    list.appendChild(b);
-  });
   var teaser = $("blogTeaser");
   if(teaser && BLOG_POSTS.length){
-    var t = document.createElement("button");
-    t.type = "button"; t.className = "blog-card blog-teaser";
+    var t = document.createElement("a");
+    t.className = "blog-card blog-teaser";
+    t.href = "assets/blog/" + BLOG_POSTS[0].id + ".html";
     t.innerHTML = blogCardHTML(BLOG_POSTS[0]);
-    t.addEventListener("click", function(){ openBlogPage(); openBlogPost(BLOG_POSTS[0].id); });
     teaser.appendChild(t);
   }
-  var navBlog = $("navBlog");
-  if(navBlog) navBlog.addEventListener("click", function(e){ e.preventDefault(); openBlogPage(); });
-  var teaserAll = $("blogTeaserAll");
-  if(teaserAll) teaserAll.addEventListener("click", function(){ openBlogPage(); });
-  var bb = $("blogBack"); if(bb) bb.addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
-  var db = $("blogDetailBack"); if(db) db.addEventListener("click", function(){ $("blogDetail").hidden = true; $("blogList").hidden = false; window.scrollTo({top:0, behavior:"smooth"}); });
 })();
 
 /* ================= Scrolling banner carousel =================
@@ -2101,7 +2055,7 @@ applyArtistRoute();
   };
   function hideAllViews(){
     $("homeView").hidden = true; $("artistView").hidden = true;
-    $("tagsView").hidden = true; $("blogView").hidden = true;
+    $("tagsView").hidden = true; var bvv = $("blogView"); if(bvv) bvv.hidden = true;
     searchView.hidden = true; libraryView.hidden = true;
   }
   function makeLibRow(name){
@@ -2211,10 +2165,6 @@ applyArtistRoute();
     $("playBtn").click();
     setTimeout(syncMobilePlayer, 50);
   });
-  $("miniShareBtn").addEventListener("click", function(e){
-    e.stopPropagation();
-    shareCurrentTrack();
-  });
   var miniSeekEl = $("miniSeek");
   if(miniSeekEl){
     miniSeekEl.addEventListener("click", function(e){ e.stopPropagation(); });
@@ -2244,7 +2194,6 @@ applyArtistRoute();
   $("fpPlay").addEventListener("click", function(){ $("playBtn").click(); setTimeout(syncMobilePlayer, 50); });
   $("fpPrev").addEventListener("click", function(){ $("prevBtn").click(); setTimeout(syncMobilePlayer, 80); });
   $("fpNext").addEventListener("click", function(){ $("nextBtn").click(); setTimeout(syncMobilePlayer, 80); });
-  $("fpShareBtn").addEventListener("click", function(){ shareCurrentTrack(); });
   $("fpSeek").addEventListener("input", function(){
     if(isFinite(audio.duration) && audio.duration > 0){
       audio.currentTime = this.value / 1000 * audio.duration;

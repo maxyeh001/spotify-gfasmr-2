@@ -10,6 +10,9 @@ const nextConfig = {
         { source: "/u/:slug", destination: "/index.html" },
         // Track links: /u/<artist-slug>/audio (and ?track=...) open the same page.
         { source: "/u/:slug/audio", destination: "/index.html" },
+        // Blog: real separate pages at /blog and /blog/<post-slug>.
+        { source: "/blog", destination: "/assets/blog/index.html" },
+        { source: "/blog/:slug", destination: "/assets/blog/:slug.html" },
       ],
     };
   },
