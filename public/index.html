@@ -17,27 +17,44 @@
 (function(){ try{ var p = window.location.pathname, i = p.indexOf("/u/"); if(i > -1){ var b = document.createElement("base"); b.href = p.slice(0, i + 1); document.head.appendChild(b); } }catch(e){} })();
 </script>
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Listen free to girlfriend ASMR audio and roleplays from 1,934 artists and 35,311 tracks. Browse by mood — comfort, cuddling, sleep aid, teasing and more — and press play. No sign-up, always free." />
-<link rel="canonical" href="https://www.girlfriendasmr.com/" />
-<meta property="og:title" content="Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays" />
-<meta property="og:description" content="Listen free to girlfriend ASMR audio and roleplays from 1,934 artists and 35,311 tracks. Browse by mood — comfort, cuddling, sleep aid, teasing and more — and press play. No sign-up, always free." />
+<meta name="robots" id="metaRobots" content="index, follow, max-image-preview:large" />
+<meta name="description" id="metaDesc" content="Listen free to girlfriend ASMR audio and roleplays from 1,646 artists and 21,883 tracks. Browse by mood — comfort, cuddling, sleep aid, whispering and more — and press play. No sign-up, always free." />
+<link rel="canonical" id="metaCanonical" href="https://www.girlfriendasmr.com/" />
+<meta property="og:title" id="ogTitle" content="Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays" />
+<meta property="og:description" id="ogDesc" content="Listen free to girlfriend ASMR audio and roleplays from 1,646 artists and 21,883 tracks. Browse by mood — comfort, cuddling, sleep aid, whispering and more — and press play. No sign-up, always free." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://www.girlfriendasmr.com/" />
+<meta property="og:url" id="ogUrl" content="https://www.girlfriendasmr.com/" />
 <meta property="og:image" content="https://www.girlfriendasmr.com/assets/hero3.webp" />
 <meta property="og:site_name" content="Girlfriend ASMR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays" />
-<meta name="twitter:description" content="Listen free to girlfriend ASMR audio and roleplays from 1,934 artists and 35,311 tracks. Browse by mood — comfort, cuddling, sleep aid, teasing and more — and press play. No sign-up, always free." />
+<meta name="twitter:description" content="Listen free to girlfriend ASMR audio and roleplays from 1,646 artists and 21,883 tracks. Browse by mood — comfort, cuddling, sleep aid, whispering and more — and press play. No sign-up, always free." />
 <meta name="twitter:image" content="https://www.girlfriendasmr.com/assets/hero3.webp" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Girlfriend ASMR",
-  "url": "https://www.girlfriendasmr.com/",
-  "description": "Free girlfriend ASMR audio and roleplays from 1,934 artists and 35,311 tracks, browsable by mood — comfort, cuddling, sleep aid, teasing and more."
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.girlfriendasmr.com/#website",
+      "name": "Girlfriend ASMR",
+      "url": "https://www.girlfriendasmr.com/",
+      "description": "Free girlfriend ASMR audio and roleplays from 1,646 artists and 21,883 tracks, browsable by mood — comfort, cuddling, sleep aid, whispering and more.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.girlfriendasmr.com/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.girlfriendasmr.com/#org",
+      "name": "Girlfriend ASMR",
+      "url": "https://www.girlfriendasmr.com/",
+      "logo": "https://www.girlfriendasmr.com/assets/favicon.png",
+      "description": "A free library of girlfriend ASMR audio and roleplays from 1,646 independent voice artists, browsed by mood and theme."
+    }
+  ]
 }
 </script>
+<script type="application/ld+json" id="seoJsonLd"></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png" />
 <link rel="apple-touch-icon" sizes="512x512" href="assets/favicon.png" />
@@ -408,7 +425,7 @@
   .browse-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px 8px 8px;width:100%;min-width:0}
   .browse-row:hover{background:var(--card-hover);border-color:var(--pink-soft)}
   .browse-row .card-play{position:static;flex:none;width:40px;height:40px;font-size:14px}
-  .browse-row .row-name{flex:1;min-width:0;background:none;border:none;color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:left;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .browse-row .row-name{flex:1;min-width:0;background:none;border:none;color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:left;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-decoration:none}
   .browse-row .row-name .age{color:var(--pink-strong)}
   .browse-row .row-name:hover{color:var(--pink-strong)}
   .browse-row .row-meta{color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
@@ -536,6 +553,36 @@
   .av-share-msg{color:var(--pink-strong);font-weight:800;font-size:13px;min-height:18px}
 
   #volVal{color:var(--pink-strong);font-weight:900;font-size:12.5px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ===== SEO revamp: crawlable link cards, guide & hub text =====
+     Artist cards, library rows and recommendation cards are real
+     <a href="/u/<slug>"> links now (Google can only crawl links,
+     not buttons). Anchors need the button look reset. */
+  a.lib-item,a.shelf-card,a.browse-card,a.rec-card,a.artist-card{text-decoration:none;color:inherit}
+  a.lib-item{display:flex}
+  a.browse-card{display:block}
+  .crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--faint);margin-bottom:12px}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--pink-strong);text-decoration:underline}
+  .crumbs .cur{color:var(--pink-strong)}
+  .seo-copy{max-width:720px}
+  .seo-copy p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 14px}
+  .seo-copy p b,.seo-copy p strong{color:var(--ink)}
+  .seo-copy a{color:var(--pink-strong);font-weight:700;text-decoration:none}
+  .seo-copy a:hover{text-decoration:underline}
+  .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  @media(max-width:700px){.hub-grid{grid-template-columns:1fr}}
+  .hub-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
+  .hub-card h3{margin:0 0 8px;font-size:18px}
+  .hub-card h3 .jp{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
+  .hub-card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 10px}
+  .hub-card .hub-links{font-size:13.5px;font-weight:700;line-height:1.9}
+  .hub-card .hub-links a{color:var(--pink-strong);text-decoration:none}
+  .hub-card .hub-links a:hover{text-decoration:underline}
+  .pop-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pop-links a{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
+  .pop-links a:hover{border-color:var(--pink-soft);color:var(--pink-strong);background:var(--card-hover)}
+  .pop-links a span{color:var(--muted);font-weight:700}
   @media(max-width:900px){
     .p-right{display:flex;grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
     .p-right #vol{width:56px}
@@ -665,7 +712,7 @@
         <div class="kicker">Playlist <span>プレイリスト</span></div>
         <h1>Girlfriend ASMR</h1>
         <p class="hero-sub">Every ASMR girl in one place — browsed by mood, not one endless wall. Okaeri. 🌸</p>
-        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">1,934 artists • 35,311 tracks</span> • <span>さくら カフェ</span></p>
+        <p class="hero-meta"><span class="who"><i>🌸</i> Girlfriend ASMR</span> • <span id="heroMeta">1,646 artists • 21,883 tracks</span> • <span>さくら カフェ</span></p>
       </div>
       <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="Previous banner image">‹</button>
       <button class="banner-arrow next" id="bannerNext" type="button" aria-label="Next banner image">›</button>
@@ -681,7 +728,7 @@
       </section>
 
       <section aria-labelledby="asmr-h">
-        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 1,934 →</button></div>
+        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 1,646 →</button></div>
         <p class="sec-note">One unified browse — anime companions and the real voices together. Shelves are grouped by vibe and tag, sorted with the control in the top bar. Tap a portrait for her page, tap ▶ to play her top track.</p>
         <div id="shelves"></div>
         <div id="browseAll" hidden>
@@ -704,7 +751,7 @@
         <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="assets/f3-angelfaceva.webp" alt="">
-          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,934 artists</p></div>
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,646 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
@@ -718,10 +765,133 @@
         <div class="themes" id="themes"></div>
       </section>
 
-      <section aria-labelledby="blog-teaser-h">
+      <section aria-labelledby="blog-teaser-h" class="sfw-only">
         <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><a class="show-all-link" href="assets/blog/index.html" id="blogTeaserAll" style="text-decoration:none">All posts →</a></div>
         <p class="sec-note">News, updates, and notes from the café.</p>
         <div id="blogTeaser"></div>
+      </section>
+
+      <section aria-labelledby="guide-h" class="sfw-only">
+        <div class="sec-head"><h2 id="guide-h">What is girlfriend ASMR? <span class="jp">ガイド</span></h2></div>
+        <div class="seo-copy">
+          <p><strong>Girlfriend ASMR</strong> is a style of audio roleplay where a voice artist plays the part of a caring girlfriend — welcoming you home, comforting you after a hard day, cuddling you to sleep, or just keeping you company in a soft, close whisper. It sits inside the wider ASMR world of whispering, personal attention and gentle sounds, but the focus is the relationship: one voice, talking to <em>you</em>, like she means it.</p>
+          <p>Girlfriend ASMR is a free library of that audio: <strong>1,646 artists and 21,883 tracks</strong> on this main site, all real recordings by the artists themselves, organised by mood instead of one endless feed. Browse <a href="#themes-h">tonight's themes</a>, search by title, or stack tags — <a href="u/kinkyshibby">sleep aid</a>, comfort, cuddling, roleplay and more — until the results match exactly the kind of company you want. Every artist has her own page with her full track list, her most-played audios and girls like her. No sign-up, no paywall: press play and stay a while.</p>
+          <p>New to the community shorthand? Tags like <strong>F4A</strong> (female voice, for any listener), <strong>F4M</strong> and <strong>F4F</strong> simply say who is speaking and who the audio is made for. Our blog explains them all in <a href="assets/blog/what-do-f4a-f4m-f4f-mean.html">What do F4A, F4M and F4F mean?</a>, and <a href="assets/blog/what-is-girlfriend-asmr.html">What is girlfriend ASMR?</a> goes deeper into how the genre works and how to find your first favourite voice.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="hubs-h" class="sfw-only">
+        <div class="sec-head"><h2 id="hubs-h">Browse by mood <span class="jp">気分で選ぶ</span></h2></div>
+        <p class="sec-note">The moods listeners come here for most — what each one feels like, and the voices who do it best.</p>
+        <div class="hub-grid">
+          <div class="hub-card">
+            <h3>Girlfriend ASMR for sleep <span class="jp">おやすみ</span></h3>
+            <p>Sleep-aid audios are the slow end of the library: soft whispering, unhurried pacing, and a voice that stays close while you drift off. Listeners use them as a wind-down ritual — lights off, volume low, one long gentle track instead of scrolling. If your mind races at night, start with a sleep-aid artist and let her do the talking until you stop listening. Our guide <a href="assets/blog/girlfriend-asmr-for-sleep.html">Girlfriend ASMR for sleep</a> explains how to choose.</p>
+            <p class="hub-links">Start with: <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/lurkydip">lurkydip</a> · <a href="u/sassmastah77">sassmastah77</a> · <a href="u/pompompuppy">pompompuppy</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Comfort &amp; reassurance <span class="jp">慰め</span></h3>
+            <p>Comfort audios are for the bad days: a girlfriend who notices you're struggling, tells you it's going to be okay, and stays until it feels true. Expect praise, reassurance, L-bombs and aftercare energy — the emotional equivalent of a lap to rest your head in. These tracks are entertainment and company, not therapy, but on a rough evening a kind voice at the right moment is exactly the point.</p>
+            <p class="hub-links">Start with: <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/lurkydip">lurkydip</a> · <a href="u/tarkustrooper">tarkustrooper</a> · <a href="u/ruthieren">ruthieren</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Girlfriend experience (GFE) <span class="jp">彼女</span></h3>
+            <p>The girlfriend experience is the heart of the site: everyday intimacy in audio form. Welcome-home greetings, morning cuddles, long-distance calls, cooking together, falling asleep on the phone — scenarios built to feel like a real relationship rather than a performance. With 874 GFE tracks in the catalog, it's the biggest single mood here, and the shelf most listeners never leave.</p>
+            <p class="hub-links">Start with: <a href="u/ivywilde">IvyWilde</a> · <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/lurkydip">lurkydip</a> · <a href="u/pompompuppy">pompompuppy</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>ASMR roleplay <span class="jp">ロールプレイ</span></h3>
+            <p>Roleplay audios put the girlfriend in a story: the roommate, the best friend who finally confesses, the nurse, the classmate, the girl next door. A clear scenario gives the whispering somewhere to go, and the best roleplay artists build a whole little world out of one voice and a microphone. Pick a scenario you like, then follow the artist — most record whole series in the same character.</p>
+            <p class="hub-links">Start with: <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/tarkustrooper">tarkustrooper</a> · <a href="u/ruthieren">ruthieren</a> · <a href="u/princessdulci">princessdulci</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Whispering <span class="jp">ささやき</span></h3>
+            <p>Whispering is ASMR's original trigger: a voice dropped to a breath, close enough to the microphone that every word feels like it's meant only for you. Whispered girlfriend audios strip away everything else — no plot to follow, no volume to ride — just presence, paced slowly. They pair naturally with sleep and study listening, and 448 tracks in the catalog carry the tag.</p>
+            <p class="hub-links">Start with: <a href="u/ivywilde">IvyWilde</a> · <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/lurkydip">lurkydip</a> · <a href="u/sassmastah77">sassmastah77</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Cuddles <span class="jp">抱擁</span></h3>
+            <p>Cuddle audios are closeness without a storyline: arms around you, head on a chest, breathing slowing down together. Artists build them from soft fabric sounds, heartbeat-quiet pacing and low conversation that trails off — the audio version of being held. It's one of the most re-played moods in the library, especially late at night, and a gentle first stop for new listeners.</p>
+            <p class="hub-links">Start with: <a href="u/ivywilde">IvyWilde</a> · <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/mythosva">MythosVA</a> · <a href="u/lurkydip">lurkydip</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Praise &amp; affirmations <span class="jp">褒め言葉</span></h3>
+            <p>Praise audios do one thing wholeheartedly: a girlfriend tells you, in detail and at length, what she likes about you. Good-boy praise, proud-of-you speeches, L-bombs (declarations of love dropped mid-track) — it sounds simple, and for a lot of listeners it's the most affecting mood here. Short, warm, and endlessly replayable on the days you need to hear it from someone.</p>
+            <p class="hub-links">Start with: <a href="u/pompompuppy">pompompuppy</a> · <a href="u/princessdulci">princessdulci</a> · <a href="u/queencocokimmie">QueenCocoKimmie</a> · <a href="u/kinkyshibby">kinkyshibby</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Aftercare <span class="jp">アフターケア</span></h3>
+            <p>Aftercare is the wind-down after intensity — in this library it mostly means the soft landing: water, blankets, breathing together, being talked back down to calm. Listeners also use aftercare tracks on their own, as a reset after a stressful day, because the whole shape of the audio is "you're safe now, it's over, rest." Pair one with a sleep-aid track and the night is handled.</p>
+            <p class="hub-links">Start with: <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/tarkustrooper">tarkustrooper</a> · <a href="u/addicted2unow">addicted2unow</a> · <a href="u/ruthieren">ruthieren</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Gentle &amp; soft <span class="jp">優しい</span></h3>
+            <p>The gentle shelf is the library at its lowest volume: soft-spoken girlfriends, unhurried scenarios, nothing sharp or sudden. It's the mood new listeners are pointed to first and the one long-time listeners return to when everything else feels like too much. If a track ever surprises you here, it will be with kindness.</p>
+            <p class="hub-links">Start with: <a href="u/kinkyshibby">kinkyshibby</a> · <a href="u/lurkydip">lurkydip</a> · <a href="u/tarkustrooper">tarkustrooper</a> · <a href="u/ruthieren">ruthieren</a></p>
+          </div>
+          <div class="hub-card">
+            <h3>Morning &amp; wake-up <span class="jp">おはよう</span></h3>
+            <p>Morning audios are the other end of the sleep shelf: a girlfriend waking you slowly — soft voice first, then teasing, then plans for the day. Listeners set them as a gentler alarm philosophy: instead of a buzzer, the first voice you hear is glad you're awake. They are short, bright, and pair well with the welcome-home tracks in the GFE shelf for a full day of company.</p>
+            <p class="hub-links">Start with: <a href="u/tarkustrooper">tarkustrooper</a> · <a href="u/ruthieren">ruthieren</a> · <a href="u/lookingformybluesky">lookingformybluesky</a> · <a href="u/princessdulci">princessdulci</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="pop-h" class="sfw-only">
+        <div class="sec-head"><h2 id="pop-h">Most popular artists <span class="jp">人気アーティスト</span></h2></div>
+        <p class="sec-note">The most-played voices in the café right now. Every name is a real page — her tracks, her style, and more girls like her.</p>
+        <nav class="pop-links" aria-label="Most popular artists">
+          <a href="u/ivywilde">IvyWilde <span>· 194 tracks</span></a>
+          <a href="u/mythosva">MythosVA <span>· 220 tracks</span></a>
+          <a href="u/kinkyshibby">kinkyshibby <span>· 225 tracks</span></a>
+          <a href="u/lurkydip">lurkydip <span>· 370 tracks</span></a>
+          <a href="u/sassmastah77">sassmastah77 <span>· 154 tracks</span></a>
+          <a href="u/muffinsmuffins">muffinsmuffins <span>· 65 tracks</span></a>
+          <a href="u/pompompuppy">pompompuppy <span>· 65 tracks</span></a>
+          <a href="u/misslofn">misslofn <span>· 550 tracks</span></a>
+          <a href="u/tarkustrooper">tarkustrooper <span>· 674 tracks</span></a>
+          <a href="u/ruthieren">ruthieren <span>· 190 tracks</span></a>
+          <a href="u/cyalith">cyalith <span>· 171 tracks</span></a>
+          <a href="u/lookingformybluesky">lookingformybluesky <span>· 100 tracks</span></a>
+          <a href="u/princessdulci">princessdulci <span>· 217 tracks</span></a>
+          <a href="u/kitty_catt_">kitty_catt_ <span>· 277 tracks</span></a>
+          <a href="u/nekado-wants-to-play">nekado-wants-to-play <span>· 327 tracks</span></a>
+          <a href="u/darlingmollie">darlingmollie <span>· 141 tracks</span></a>
+          <a href="u/mamayunya">MamaYunya <span>· 171 tracks</span></a>
+          <a href="u/critterspeaks">critterspeaks <span>· 201 tracks</span></a>
+          <a href="u/dreams_of_peaches">dreams_of_peaches <span>· 133 tracks</span></a>
+          <a href="u/lunarhiccups">lunarhiccups <span>· 68 tracks</span></a>
+          <a href="u/singmypraise">singmypraise <span>· 217 tracks</span></a>
+          <a href="u/moonjipsie">moonjipsie <span>· 112 tracks</span></a>
+          <a href="u/missglitchy">missglitchy <span>· 251 tracks</span></a>
+          <a href="u/trinity_x">trinity_x <span>· 117 tracks</span></a>
+        </nav>
+      </section>
+
+      <section aria-labelledby="about-h" class="sfw-only">
+        <div class="sec-head"><h2 id="about-h">About Girlfriend ASMR <span class="jp">について</span></h2></div>
+        <div class="seo-copy">
+          <p>Girlfriend ASMR is an independent, free listening library run as a small café-style site: one place where the scattered world of girlfriend ASMR audio — 1,646 artists on this main site, who mostly publish one track at a time across the internet — is gathered, credited to the artist who made it, and made browsable by mood, tag and title. Every track names its artist, and every artist page is hers alone: her recordings, her track list, her play counts.</p>
+          <p>This main site is the gentle side of the library: sleep, comfort, cuddling, whispering and romantic roleplay. The catalogue's explicit adult recordings live separately, on their own adults-only address at nsfw.girlfriendasmr.com, so this site stays exactly what it looks like — a soft place to land. Listening is always free and needs no account.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="nsfw-h" class="nsfw-only" hidden>
+        <div class="sec-head"><h2 id="nsfw-h">Girlfriend ASMR — the NSFW library <span class="jp">大人向け</span></h2></div>
+        <div class="seo-copy">
+          <p><strong>Adults only (18+).</strong> This is the explicit side of Girlfriend ASMR: the catalogue's adult girlfriend ASMR audio and roleplays, kept on their own address — nsfw.girlfriendasmr.com — so the main site can stay gentle. Everything here is a real recording by the artist named on it, organised by mood, tag and title exactly like the main library, and free to listen with no sign-up.</p>
+          <p>Every artist below has her own page with her explicit track list, her most-played audios and more artists like her. Looking for the sleep, comfort and cuddling side instead? That's the main library at <a href="https://www.girlfriendasmr.com/">girlfriendasmr.com</a>.</p>
+        </div>
+        <nav class="pop-links" aria-label="Most popular NSFW artists">
+          <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/ivywilde">IvyWilde</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/sexuallyspecific">sexuallyspecific</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/mythosva">MythosVA</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/tarkustrooper">tarkustrooper</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/princessdulci">princessdulci</a>
+          <a href="https://nsfw.girlfriendasmr.com/u/misslofn">misslofn</a>
+        </nav>
       </section>
 
       <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span>
@@ -736,7 +906,7 @@
 
     <!-- ============ ARTIST PAGE (Spotify-style) ============ -->
     <div id="artistView" hidden>
-      <div class="av-top"><button class="back-btn" id="avBack" type="button">← Back to browse</button></div>
+      <div class="av-top"><nav class="crumbs" aria-label="Breadcrumb"><a href="./" id="crumbHome">Home</a><span aria-hidden="true">›</span><a href="#asmr-h" id="crumbArtists">ASMR girls</a><span aria-hidden="true">›</span><span class="cur" id="crumbName" aria-current="page"></span></nav><button class="back-btn" id="avBack" type="button">← Back to browse</button></div>
       <header class="hero-head av-head">
         <img class="art" id="avArt" src="assets/f3-angelfaceva.webp" alt="">
         <div>
@@ -902,6 +1072,7 @@
 <audio id="audio" preload="none"></audio>
 
 <script src="assets/lib-v3/meta.js"></script>
+<script src="assets/lib-v3/sides.js"></script>
 <script>
 /* ================= Anime girls (all adults, ages 18–25) ================= */
 var GIRLS = [
@@ -965,6 +1136,70 @@ document.addEventListener("error", function(e){
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
 var FILTERS = META.filters;
+
+/* ================= SFW / NSFW split =================
+   One export serves both hosts. nsfw.girlfriendasmr.com shows the
+   explicit catalogue only, with adult labelling (rating + RTA);
+   the main host shows SFW tracks/artists only and carries no
+   adult labelling. A track is explicit when it carries a sexual
+   tag or an explicit title word — the same rule used to build
+   assets/lib-v3/sides.js, the two sitemaps and the pre-rendered
+   pages. Title matching covers inflections and compounds of those
+   words (cumdumpster, dicked, blow jobs) and the tag vocabulary in
+   title form (cuck, kink, anal, joi, edging, ramblefap, free use),
+   so an explicit title cannot slip onto the SFW side untagged.
+   ?side=nsfw / ?side=sfw overrides the hostname, for
+   previews and testing only. */
+var SIDE = (function(){
+  try{
+    var q = new URLSearchParams(window.location.search).get("side");
+    if(q === "nsfw" || q === "sfw") return q;
+  }catch(e){}
+  return /(^|\.)nsfw\./.test(window.location.hostname) ? "nsfw" : "sfw";
+})();
+var IS_NSFW = SIDE === "nsfw";
+var SIDE_HOST = IS_NSFW ? "https://nsfw.girlfriendasmr.com" : "https://www.girlfriendasmr.com";
+var EXPLICIT_TAG_SET = {};
+["Blowjob","Handjob","Fingering","Cunnilingus","Creampie","Breeding","JOI","Edging","Masturbation","Sex Toys","Strap-On","Squirting","Free Use","Anal","Riding","Futa","Degradation","Dirty Talk","Moaning","Wet Sounds","Spanking","Fdom","Fsub","Mdom","Msub","Ramblefap","Virginity"].forEach(function(t){ EXPLICIT_TAG_SET[t] = 1; });
+var EXPLICIT_TITLE_RE = /\b(fuck\w*|cock(?!tail|pit)\w*|dick(?!inson)\w*|pussy|cum\w*|orgasm\w*|masturbat\w*|blow\s?jobs?|hand\s?jobs?|foot\s?jobs?|thigh\s?jobs?|tit\s?jobs?|creampie\w*|cream\s?pies?|squirt\w*|erotic|porn\w*|boner|slut\w*|whore\w*|tits|titt\w*|boob\w*|clit\w*|sperm\w*|naked|nude|sex|sexual|fap\w*|ramblefap\w*|horny|panties|lingerie|impregnat\w*|goon\w*|hentai|lewd|virgin\w*|breed\w*|anal|futa\w*|strap\w*|fingering|cunnilingus|spank\w*|degrad\w*|joi|edging|edged|deep\s?throat\w*|pegging|dildo\w*|vibrator\w*|butt\s?plug\w*|ahegao|smut\w*|nsfw|cuck\w*|kink\w*|free[-\s]?use|touch\w*\s+(?:her|him|my|your)self|(?:use|abuse)\s+me|fingers?\s+you|hump(?:ing|ed|s)?(?! ?day)|suck\w*\s+off|eat\w*\s+out|blow\s+me|jerk\w*\s+off|hard\s+on)\b/i;
+function isExplicitTrack(s){
+  if(!s) return false;
+  var tags = s.tags || [];
+  for(var i = 0; i < tags.length; i++){ if(EXPLICIT_TAG_SET[tags[i]]) return true; }
+  return EXPLICIT_TITLE_RE.test(String(s.title || ""));
+}
+function trackOnSide(s){ return isExplicitTrack(s) === IS_NSFW; }
+var HAS_SIDES = !!window.GA_SIDES;
+var GA_SIDES = window.GA_SIDES || {};
+function sideCount(name){
+  if(!HAS_SIDES) return IS_NSFW ? 0 : ((typeof STAT_BY_NAME !== "undefined" && STAT_BY_NAME[name] || {}).tracks || 0);
+  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[1] : v[0]) : 0;
+}
+function sidePlays(name){
+  if(!HAS_SIDES) return 0;
+  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[3] : v[2]) : 0;
+}
+function artistOnSide(name){ return sideCount(name) > 0; }
+var SIDE_ARTISTS = META.artists.map(function(a){ return a.name; }).filter(artistOnSide);
+var SIDE_TRACK_TOTAL = SIDE_ARTISTS.reduce(function(t, n){ return t + sideCount(n); }, 0);
+(function setupSideHead(){
+  if(IS_NSFW){
+    var r = document.createElement("meta");
+    r.name = "rating"; r.content = "RTA-5042-1996-1400-1577-RTA";
+    document.head.appendChild(r);
+    document.title = "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays";
+    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,383 artists and 13,428 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#metaCanonical", "href", "https://nsfw.girlfriendasmr.com/");
+    setMetaEarly("#ogTitle", "content", document.title);
+    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,383 artists and 13,428 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#ogUrl", "content", "https://nsfw.girlfriendasmr.com/");
+  }
+  function setMetaEarly(sel, attr, val){ var el = document.querySelector(sel); if(el) el.setAttribute(attr, val); }
+  document.querySelectorAll(".sfw-only").forEach(function(el){ el.hidden = IS_NSFW; });
+  document.querySelectorAll(".nsfw-only").forEach(function(el){ if(IS_NSFW) el.hidden = false; else el.remove(); });
+  var bb = document.getElementById("browseAllBtn");
+  if(bb) bb.textContent = "Browse all " + SIDE_ARTISTS.length.toLocaleString() + " →";
+})();
 var liked = {};
 var ARTIST_ICONS = {}, ARTIST_AGES = {}, STAT_BY_NAME = {};
 /* Absolute assets base, captured from the meta.js script URL before
@@ -991,9 +1226,9 @@ function assetUrl(p){
 META.artists.forEach(function(a){ ARTIST_ICONS[a.name] = assetUrl(a.img); ARTIST_AGES[a.name] = a.age; STAT_BY_NAME[a.name] = a; });
 GIRLS.forEach(function(g){ g.img = assetUrl(g.img); });
 var ARTIST_NAMES = META.artists.map(function(a){ return a.name; });
-var songs = META.popular.slice();
+var songs = META.popular.filter(trackOnSide);
 var byArtist = {};
-ARTIST_NAMES.forEach(function(n){ byArtist[n] = [STAT_BY_NAME[n].top]; });
+ARTIST_NAMES.forEach(function(n){ var top = STAT_BY_NAME[n].top; byArtist[n] = (top && trackOnSide(top)) ? [top] : []; });
 var tracksLoaded = false, tracksCallbacks = [];
 function ensureTracks(cb){
   if(tracksLoaded){ if(cb) cb(); return; }
@@ -1008,6 +1243,7 @@ function ensureTracks(cb){
       if(++done === N){
         var all = [];
         (window.__TC || []).forEach(function(c){ if(c) all = all.concat(c); });
+        all = all.filter(trackOnSide);
         if(all.length){ songs = all; byArtist = {}; songs.forEach(function(s){ (byArtist[s.artist] = byArtist[s.artist] || []).push(s); }); Object.keys(byArtist).forEach(function(a){ byArtist[a].sort(function(x,y){ return playsNum(y.plays)-playsNum(x.plays); }); }); }
         tracksLoaded = true;
         var cbs = tracksCallbacks; tracksCallbacks = [];
@@ -1017,7 +1253,7 @@ function ensureTracks(cb){
     document.head.appendChild(sc);
   }
 }
-$("heroMeta").textContent = ARTIST_NAMES.length + " artists \u2022 " + META.totalTracks.toLocaleString() + " tracks";
+$("heroMeta").textContent = SIDE_ARTISTS.length.toLocaleString() + " artists \u2022 " + SIDE_TRACK_TOTAL.toLocaleString() + " tracks";
 
 /* ================= Player state ================= */
 var audio = $("audio");
@@ -1097,6 +1333,7 @@ function playSong(song, list){
   qIdx = queueIndexOf(queue, song);
   currentSong = song; mode = "song";
   playerEngaged = true;
+  if(window.gtag) gtag("event", "play_start", { artist: song.artist, title: song.title, track_id: song.id, side: SIDE });
   audio.src = song.src;
   pokeAudio();
   audio.play().catch(function(){});
@@ -1160,6 +1397,21 @@ $("seek").addEventListener("input", function(){
     audio.currentTime = this.value / 1000 * audio.duration;
   }
 });
+/* GA4 listen milestones: fire listen_progress once per track at
+   25 / 50 / 75% played, so GA4 can report real listening depth
+   (the deep-dive's play_start / listen key events). */
+var listenFired = {};
+audio.addEventListener("timeupdate", function(){
+  if(!currentSong || !window.gtag || !isFinite(audio.duration) || !audio.duration) return;
+  var pct = Math.floor(audio.currentTime / audio.duration * 100);
+  [25, 50, 75].forEach(function(q){
+    var key = currentSong.id + ":" + q;
+    if(pct >= q && !listenFired[key]){
+      listenFired[key] = 1;
+      gtag("event", "listen_progress", { artist: currentSong.artist, title: currentSong.title, track_id: currentSong.id, percent: q, side: SIDE });
+    }
+  });
+});
 
 /* Girl voice mode — REAL audio only.
    No synthetic or generated voices of any kind.
@@ -1167,7 +1419,7 @@ $("seek").addEventListener("input", function(){
    (a genuine catalog audio, picked by her mood tags). Her
    written lines are text only; if a girl ever has no real
    catalog track, pressing play simply plays nothing. */
-GIRLS.forEach(function(g){ g.song = META.girlSongs[g.id] || null; });
+GIRLS.forEach(function(g){ var gs = META.girlSongs[g.id] || null; g.song = (gs && trackOnSide(gs)) ? gs : null; });
 function girlLineText(){
   var t = "“" + girl.lines[lineIdx % girl.lines.length] + "”";
   if(girl.song) t += "  ♪ " + girl.song.title + " — " + girl.song.artist;
@@ -1361,6 +1613,7 @@ var ALL_TAGS = (typeof FILTERS !== "undefined" && FILTERS.length) ? FILTERS.slic
   songs.forEach(function(s){ (s.tags || []).forEach(function(t){ if(!seen[t]){ seen[t] = 1; out.push(t); } }); });
   return out;
 })();
+if(!IS_NSFW) ALL_TAGS = ALL_TAGS.filter(function(t){ return !EXPLICIT_TAG_SET[t]; });
 var activeTags = [];
 /* Extra common tags the catalog's tag fields never carried: most
    tracks only name these in their titles (thousands of tracks have
@@ -1476,7 +1729,7 @@ function renderTagUI(){
   document.querySelectorAll(".tag-chip").forEach(function(c){
     c.setAttribute("aria-pressed", activeTags.indexOf(c.dataset.tag) > -1 ? "true" : "false");
   });
-  var n = tracksLoaded ? tagPageFiltered().length : META.totalTracks;
+  var n = tracksLoaded ? tagPageFiltered().length : SIDE_TRACK_TOTAL;
   var mc = $("tagMatchCount");
   if(mc) mc.textContent = activeTags.length
     ? n.toLocaleString() + " track" + (n === 1 ? "" : "s") + " across the whole catalog match" + (n === 1 ? "es" : "") + " all " + activeTags.length + " tag" + (activeTags.length > 1 ? "s" : "")
@@ -1536,8 +1789,8 @@ function toggleTag(t){
 })();
 $("thPlay").addEventListener("click", function(){ if(viewList.length) playSong(viewList[0], viewList); });
 
-var popular = META.popular.slice();
-function showPopular(){ setView(popular, "Popular tracks", "The most-played audios across all " + ARTIST_NAMES.length + " artists", "assets/f3-angelfaceva.webp"); highlightLib(null); }
+var popular = META.popular.filter(trackOnSide);
+function showPopular(){ setView(popular, "Popular tracks", "The most-played audios across all " + SIDE_ARTISTS.length.toLocaleString() + " artists", "assets/f3-angelfaceva.webp"); highlightLib(null); }
 /* ================= Artist page (Spotify-style) =================
    Clicking an artist anywhere opens her own page: big header,
    her full track list, an About area (bio written only from what
@@ -1552,7 +1805,11 @@ function showPopular(){ setView(popular, "Popular tracks", "The most-played audi
    already [A-Za-z0-9_-]). Opening an artist pushStates /u/<slug>
    with no reload; loading /u/<slug> opens her page directly. */
 function artistSlug(name){ return String(name || "").toLowerCase(); }
-function artistShareUrl(name){ return "https://www.girlfriendasmr.com/u/" + artistSlug(name); }
+/* In-app href for an artist page (respects the mount subpath, unlike
+   the absolute share URL). Used on every artist link/card so Google
+   sees real <a href> links while clicks stay in the app. */
+function artistHref(name){ return APP_ROOT + "u/" + artistSlug(name); }
+function artistShareUrl(name){ return SIDE_HOST + "/u/" + artistSlug(name); }
 function artistFromSlug(slug){
   if(!slug) return null;
   var s = String(slug).toLowerCase();
@@ -1608,19 +1865,94 @@ function artistBio(name){
   var st = STAT_BY_NAME[name] || {};
   var list = byArtist[name] || [];
   var tags = st.tags || contentTagsFor(list);
-  var total = st.plays != null ? st.plays : list.reduce(function(t,s){ return t + playsNum(s.plays); }, 0);
+  if(!IS_NSFW) tags = tags.filter(function(t){ return !EXPLICIT_TAG_SET[t]; });
+  var total = HAS_SIDES ? sidePlays(name) : (st.plays != null ? st.plays : list.reduce(function(t,s){ return t + playsNum(s.plays); }, 0));
+  var nTracks = sideCount(name) || list.length;
   var parts = [];
   if(tags.length >= 2){
-    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog. Her audios lean into " + tags[0] + " and " + tags[1] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + nTracks + " tracks in the catalog. Her audios lean into " + tags[0] + " and " + tags[1] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
   } else if(tags.length === 1){
-    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog, leaning into " + tags[0] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + nTracks + " tracks in the catalog, leaning into " + tags[0] + " — the kind you queue up when you want " + (WANT[tags[0]] || String(tags[0]).toLowerCase()) + ".");
   } else {
-    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + (st.tracks || list.length) + " tracks in the catalog.");
+    parts.push(name + " is one of the real voices of Girlfriend ASMR, with " + nTracks + " tracks in the catalog.");
   }
   if(tags.length >= 3) parts.push("Also in heavy rotation across her catalog: " + tags.slice(2,5).join(", ") + ".");
   var topT = st.top || list[0];
   if(topT) parts.push("Her most-played track is “" + topT.title + "” (" + topT.plays + " plays), and her tracks have " + total.toLocaleString() + " plays in all. Every audio here is her real recording.");
   return parts.join(" ");
+}
+/* ================= Per-artist SEO (rendered head + JSON-LD) =================
+   Google renders this app's JavaScript and indexes the rendered
+   page, so opening an artist gives her page its own unique title,
+   meta description, canonical URL and structured data:
+   BreadcrumbList + Person + AudioObject for her most-played
+   tracks. ?track= and /audio variants canonicalise to the clean
+   /u/<slug> URL. Going home restores the homepage values. */
+var HOME_SEO = IS_NSFW ? {
+  title: "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays",
+  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,383 artists and 13,428 adult tracks. Adults only (18+). No sign-up, always free.",
+  url: "https://nsfw.girlfriendasmr.com/"
+} : {
+  title: "Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays",
+  desc: "Listen free to girlfriend ASMR audio and roleplays from 1,646 artists and 21,883 tracks. Browse by mood — comfort, cuddling, sleep aid, whispering and more — and press play. No sign-up, always free.",
+  url: "https://www.girlfriendasmr.com/"
+};
+var SEO_DESC_BLOCK = { "Blowjob":1, "Handjob":1, "Fingering":1, "Cunnilingus":1, "Creampie":1, "Anal":1, "JOI":1, "Edging":1, "Breeding":1, "Masturbation":1, "Sex Toys":1, "Strap-On":1, "Squirting":1, "Free Use":1, "Riding":1, "Futa":1, "Degradation":1, "Hypnosis":1 };
+function seoDescTags(name){
+  var st = STAT_BY_NAME[name] || {};
+  var tags = (st.tags || []).filter(function(t){ return (IS_NSFW || !SEO_DESC_BLOCK[t]) && !SKIP_TAGS[t]; });
+  return tags.slice(0, 3);
+}
+function isoDur(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  return "PT" + Math.floor(sec / 60) + "M" + (sec % 60) + "S";
+}
+function setMeta(sel, attr, val){ var el = document.querySelector(sel); if(el) el.setAttribute(attr, val); }
+function applyArtistSeo(name){
+  var st = STAT_BY_NAME[name] || {};
+  var n = sideCount(name) || (byArtist[name] || []).length;
+  var tags = seoDescTags(name);
+  var url = artistShareUrl(name);
+  var title = name + " — Girlfriend ASMR audios (" + n + " tracks) | Girlfriend ASMR";
+  if(title.length > 68) title = name + " — Girlfriend ASMR audios | Girlfriend ASMR";
+  var desc = "Listen free to " + name + "'s girlfriend ASMR audios — " + n + " tracks" + (tags.length ? ", known for " + tags.join(", ").toLowerCase() : "") + ". Her most-played recordings, free on Girlfriend ASMR. No sign-up.";
+  document.title = title;
+  setMeta("#metaDesc", "content", desc);
+  setMeta("#metaCanonical", "href", url);
+  setMeta("#ogTitle", "content", title);
+  setMeta("#ogDesc", "content", desc);
+  setMeta("#ogUrl", "content", url);
+  setMeta('meta[name="twitter:title"]', "content", title);
+  setMeta('meta[name="twitter:description"]', "content", desc);
+  var audios = (byArtist[name] || []).slice(0, 5).map(function(s){
+    return { "@type": "AudioObject", "name": s.title, "duration": isoDur(s.dur), "contentUrl": s.src, "inLanguage": "en" };
+  });
+  var graph = [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.girlfriendasmr.com/" },
+      { "@type": "ListItem", "position": 2, "name": name, "item": url }
+    ]},
+    { "@type": "Person", "name": name, "url": url, "description": artistBio(name), "image": ARTIST_ICONS[name] || undefined }
+  ].concat(audios);
+  var ld = $("seoJsonLd");
+  if(ld) ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+  var cn = $("crumbName"); if(cn) cn.textContent = name;
+  /* Index gating: artists with only 1–3 tracks on this side are
+     thin pages — keep them usable, but noindex them for now and
+     keep them out of the sitemaps (which use the same ≥4 rule). */
+  setMeta("#metaRobots", "content", sideCount(name) <= 3 ? "noindex, follow" : "index, follow, max-image-preview:large");
+}
+function restoreHomeSeo(){
+  document.title = HOME_SEO.title;
+  setMeta("#metaDesc", "content", HOME_SEO.desc);
+  setMeta("#metaCanonical", "href", HOME_SEO.url);
+  setMeta("#ogTitle", "content", HOME_SEO.title);
+  setMeta("#ogDesc", "content", HOME_SEO.desc);
+  setMeta("#ogUrl", "content", HOME_SEO.url);
+  setMeta('meta[name="twitter:title"]', "content", HOME_SEO.title);
+  setMeta('meta[name="twitter:description"]', "content", HOME_SEO.desc);
+  setMeta("#metaRobots", "content", "index, follow, max-image-preview:large");
+  var ld = $("seoJsonLd"); if(ld) ld.textContent = "";
 }
 function renderSocials(name){
   /* No outbound links anywhere on the page — her socials render as
@@ -1636,7 +1968,7 @@ function renderSocials(name){
 function similarArtists(name){
   var mine = {};
   ((STAT_BY_NAME[name] || {}).tags || contentTagsFor(byArtist[name] || [])).slice(0, 10).forEach(function(t){ mine[t] = 1; });
-  var scored = ARTIST_NAMES.filter(function(n){ return n !== name; }).map(function(n){
+  var scored = ARTIST_NAMES.filter(function(n){ return n !== name && artistOnSide(n); }).map(function(n){
     var theirs = ((STAT_BY_NAME[n] || {}).tags || []).slice(0, 10);
     var shared = theirs.filter(function(t){ return mine[t]; });
     return { name:n, shared:shared, tracks:(STAT_BY_NAME[n] || {}).tracks || 0 };
@@ -1654,28 +1986,30 @@ function renderAvTracks(){
 }
 function openArtist(name, opts){
   opts = opts || {};
+  if(!artistOnSide(name)){ showHome(); return; } /* her tracks live on the other side of the split */
   avName = name; avList = byArtist[name] || []; avLimit = 20;
   var age = artistAge(name);
-  var total = (STAT_BY_NAME[name] || {}).plays != null ? STAT_BY_NAME[name].plays : avList.reduce(function(t,s){ return t + playsNum(s.plays); }, 0);
+  var total = HAS_SIDES ? sidePlays(name) : ((STAT_BY_NAME[name] || {}).plays != null ? STAT_BY_NAME[name].plays : avList.reduce(function(t,s){ return t + playsNum(s.plays); }, 0));
   $("avArt").src = ARTIST_ICONS[name] || "";
   $("avArt").alt = "Icon for " + name;
   $("avName").textContent = name;
-  $("avMeta").innerHTML = '<span class="who"><i>♪</i> ' + esc(name) + '</span>' + (age ? ' • <span>Age ' + esc(age) + '</span>' : '') + ' • <span>' + ((STAT_BY_NAME[name] || {}).tracks || avList.length) + ' tracks</span> • <span>' + total.toLocaleString() + ' plays</span>';
+  $("avMeta").innerHTML = '<span class="who"><i>♪</i> ' + esc(name) + '</span>' + (age ? ' • <span>Age ' + esc(age) + '</span>' : '') + ' • <span>' + (sideCount(name) || avList.length) + ' tracks</span> • <span>' + total.toLocaleString() + ' plays</span>';
   $("avBio").textContent = artistBio(name);
+  applyArtistSeo(name);
   $("avRecH").innerHTML = 'More like ' + esc(name) + ' <span class="jp">おすすめ</span>';
   renderSocials(name);
   if(!tracksLoaded){
     $("avRows").innerHTML = '<p class="load-note">Loading her tracks\…</p>';
     $("avMore").style.display = "none";
-    ensureTracks(function(){ if(avName === name && !$("artistView").hidden){ avList = byArtist[name] || []; renderAvTracks(); if(Date.now() - avOpenedAt < 4000) scrollTopNow(); } });
+    ensureTracks(function(){ if(avName === name && !$("artistView").hidden){ avList = byArtist[name] || []; renderAvTracks(); applyArtistSeo(name); if(Date.now() - avOpenedAt < 4000) scrollTopNow(); } });
   } else { renderAvTracks(); }
   var recs = $("avRecs"); recs.innerHTML = "";
   similarArtists(name).forEach(function(r){
     var age2 = artistAge(r.name);
-    var c = document.createElement("button");
-    c.className = "rec-card"; c.type = "button";
+    var c = document.createElement("a");
+    c.className = "rec-card"; c.href = artistHref(r.name);
     c.innerHTML = '<img src="' + ARTIST_ICONS[r.name] + '" alt="Icon for ' + esc(r.name) + '" loading="lazy"><h3>' + esc(r.name) + '</h3><p>' + (age2 ? 'Age ' + esc(age2) + ' • ' : '') + 'Artist • ' + r.tracks + ' tracks</p>' + (r.shared.length ? '<p class="shared">Shares: ' + esc(r.shared.slice(0,3).join(", ")) + '</p>' : '');
-    c.addEventListener("click", function(){ openArtist(r.name); });
+    c.addEventListener("click", function(e){ e.preventDefault(); openArtist(r.name); });
     recs.appendChild(c);
   });
   var shareUrl = artistShareUrl(name);
@@ -1703,11 +2037,25 @@ function showHome(opts){
   var sv3 = $("searchView"); if(sv3) sv3.hidden = true;
   var lv3 = $("libraryView"); if(lv3) lv3.hidden = true;
   $("homeView").hidden = false;
+  restoreHomeSeo();
   if(!opts.noPush) pushHomeUrl();
   if(window.__syncTabs) window.__syncTabs("home");
 }
 function showArtist(name){ openArtist(name); }
 $("avBack").addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+var crumbHomeEl = $("crumbHome"); if(crumbHomeEl) crumbHomeEl.addEventListener("click", function(e){ e.preventDefault(); showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
+var crumbArtistsEl = $("crumbArtists"); if(crumbArtistsEl) crumbArtistsEl.addEventListener("click", function(e){ e.preventDefault(); showHome(); setTimeout(function(){ var h = $("asmr-h"); if(h) h.scrollIntoView({behavior:"smooth"}); }, 60); });
+/* Static SEO sections (guide, hubs, popular artists) use plain
+   relative u/<slug> links so they work from any mount point —
+   intercept them and open the artist in-app like every other card. */
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="u/"], a[href*="girlfriendasmr.com/u/"]') : null;
+  if(!a) return;
+  var href = a.getAttribute("href");
+  var slugPart = href.indexOf("/u/") > -1 ? href.split("/u/")[1] : href.slice(2);
+  var n = artistFromSlug(slugPart);
+  if(n){ e.preventDefault(); openArtist(n); }
+});
 var brandHomeEl = $("brandHome"); if(brandHomeEl) brandHomeEl.addEventListener("click", function(){ showHome(); window.scrollTo({top:0, behavior:"smooth"}); });
 $("avPlay").addEventListener("click", function(){ if(avList.length) playSong(avList[0], avList); });
 $("avShareBtn").addEventListener("click", function(){
@@ -1728,17 +2076,31 @@ function highlightLib(name){
   document.querySelectorAll(".artist-card").forEach(function(c){ c.style.outline = c.dataset.artist === name ? "2px solid var(--pink)" : ""; });
 }
 
-/* ================= Artists: sidebar library (Version Two) ================= */
+/* ================= Artists: sidebar library (Version Two) =================
+   Each row is a real <a href="/u/<slug>"> link so crawlers can
+   discover every artist page. 1,934 rows is a lot of DOM, so the
+   list is built in chunks after the first paint instead of
+   blocking the homepage render (Core Web Vitals). */
 var libList = $("libList");
-ARTIST_NAMES.forEach(function(name){
-  var n = (STAT_BY_NAME[name] || {}).tracks || 0;
-  var age = (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null;
-  var b = document.createElement("button");
-  b.className = "lib-item"; b.type = "button"; b.dataset.artist = name; b.loading = "lazy";
-  b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
-  b.addEventListener("click", function(){ showArtist(name); });
-  libList.appendChild(b);
-});
+function buildLibChunk(names, i){
+  var frag = document.createDocumentFragment();
+  var end = Math.min(i + 240, names.length);
+  for(var k = i; k < end; k++){
+    (function(name){
+      var n = (STAT_BY_NAME[name] || {}).tracks || 0;
+      var age = (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null;
+      var b = document.createElement("a");
+      b.className = "lib-item"; b.href = artistHref(name); b.dataset.artist = name;
+      b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
+      b.addEventListener("click", function(e){ e.preventDefault(); showArtist(name); });
+      frag.appendChild(b);
+    })(names[k]);
+  }
+  libList.appendChild(frag);
+  if(end < names.length) setTimeout(function(){ buildLibChunk(names, end); }, 30);
+}
+if(window.requestIdleCallback) requestIdleCallback(function(){ buildLibChunk(SIDE_ARTISTS, 0); }, { timeout: 1200 });
+else setTimeout(function(){ buildLibChunk(SIDE_ARTISTS, 0); }, 60);
 
 /* ================= ASMR girls — shelves & browse (Version Two) ================= */
 var ARTIST_JP = {
@@ -1775,8 +2137,8 @@ function contentTagsFor(list){
   return Object.keys(freq).sort(function(a,b){ return freq[b] - freq[a]; });
 }
 
-function artistStats(name){ var st = STAT_BY_NAME[name] || {}; return {name:name, tracks:st.tracks || 0, plays:st.plays || 0, tags:st.tags || [], age:artistAge(name), top:st.top}; }
-var ALL_STATS = ARTIST_NAMES.map(artistStats);
+function artistStats(name){ var st = STAT_BY_NAME[name] || {}; return {name:name, tracks:sideCount(name), plays:HAS_SIDES ? sidePlays(name) : (st.plays || 0), tags:st.tags || [], age:artistAge(name), top:st.top}; }
+var ALL_STATS = ARTIST_NAMES.map(artistStats).filter(function(st){ return st.tracks > 0; });
 function sortedStats(mode){
   var a = ALL_STATS.slice();
   if(mode==="tracks") a.sort(function(x,y){return y.tracks-x.tracks||y.plays-x.plays;});
@@ -1796,6 +2158,12 @@ function paintCardPlay(el){
 }
 function refreshCardPlays(){ document.querySelectorAll("[data-play-for]").forEach(paintCardPlay); }
 function toggleArtistPlay(st){
+  if(!st.top || !trackOnSide(st.top)){
+    /* Her overall top track lives on the other side of the split —
+       load the full catalog and play her top track for THIS side. */
+    ensureTracks(function(){ var l = byArtist[st.name] || []; if(l.length) playSong(l[0], l); refreshCardPlays(); });
+    return;
+  }
   if(currentSong && currentSong.artist===st.name && audio.getAttribute("src")){
     if(audio.paused) audio.play().catch(function(){}); else audio.pause();
     refreshCardPlays(); return;
@@ -1809,10 +2177,11 @@ function toggleArtistPlay(st){
 audio.addEventListener("play", refreshCardPlays);
 audio.addEventListener("pause", refreshCardPlays);
 function makeShelfCard(st){
-  var c=document.createElement("button"); c.className="shelf-card"; c.type="button";
-  c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true">▶</span></span><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(st.tags[0]?esc(st.tags[0]):'ASMR')+'</small>';
+  var c=document.createElement("a"); c.className="shelf-card"; c.href=artistHref(st.name);
+  var tag0 = IS_NSFW ? st.tags[0] : st.tags.filter(function(t){ return !EXPLICIT_TAG_SET[t]; })[0];
+  c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true">▶</span></span><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(tag0?esc(tag0):'ASMR')+'</small>';
   var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
-  c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ toggleArtistPlay(st); return; } showArtist(st.name); });
+  c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
   return c;
 }
 var SHELVES=[
@@ -1911,18 +2280,18 @@ function renderBrowse(){
   browseList.slice(0,browseLimit).forEach(function(st){
     if(browseView==="list"){
       var row=document.createElement("div"); row.className="browse-row";
-      row.innerHTML='<span class="card-play" role="button" tabindex="0">▶</span><button class="row-name" type="button">'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</button><span class="row-meta">'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</span>';
+      row.innerHTML='<span class="card-play" role="button" tabindex="0">▶</span><a class="row-name" href="'+artistHref(st.name)+'">'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</a><span class="row-meta">'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</span>';
       var rpb=row.querySelector(".card-play"); rpb.dataset.playFor=st.name; paintCardPlay(rpb);
       rpb.addEventListener("click",function(){ toggleArtistPlay(st); });
       rpb.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleArtistPlay(st); } });
-      row.querySelector(".row-name").addEventListener("click",function(){ showArtist(st.name); });
+      row.querySelector(".row-name").addEventListener("click",function(e){ e.preventDefault(); showArtist(st.name); });
       grid.appendChild(row);
       return;
     }
-    var c=document.createElement("button"); c.className="browse-card"; c.type="button";
+    var c=document.createElement("a"); c.className="browse-card"; c.href=artistHref(st.name);
     c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy"><span class="card-play" aria-hidden="true">▶</span></span><h3>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</h3><p>'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</p>';
     var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
-    c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ toggleArtistPlay(st); return; } showArtist(st.name); });
+    c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
     grid.appendChild(c);
   });
   $("browseCount").textContent=browseList.length.toLocaleString()+" ASMR girls — showing "+Math.min(browseLimit,browseList.length)+" (sorted: "+$("sortSelect").selectedOptions[0].text+")";
@@ -2060,6 +2429,48 @@ $("filters").addEventListener("click", function(e){
    pages: same id (= page file name), title, date, tag and excerpt.
    Newest first. */
 var BLOG_POSTS = [
+  {
+    id: "girlfriend-asmr-for-sleep",
+    title: "Girlfriend ASMR for Sleep: How to Choose a Sleep-Aid Audio",
+    date: "December 4, 2026",
+    tag: "Guide",
+    excerpt: "Soft whispering, slow pacing, and a voice that stays close while you drift off — how sleep-aid girlfriend ASMR works, and how to pick the right artist and track for your wind-down routine.",
+    body: [
+      "A good sleep-aid audio does one job: it gives your mind something gentle to rest on while the day lets go of you. Girlfriend ASMR for sleep leans on the genre's strengths — a single soft voice, close to the microphone, talking slowly and kindly, with no sudden changes in volume or mood.",
+      "Start with the Sleep Aid tag. There are hundreds of sleep-aid tracks in the catalog, and they cluster around a few reliable shapes: whispered goodnights, cuddling-you-to-sleep roleplays, slow rambling conversation, and breathing-with-you wind-downs. If one shape doesn't work, the next one often does — the voice matters as much as the format.",
+      "Pick length on purpose. A 20-minute track suits a quick wind-down; a long audio suits nights when you know sleep will take a while. Many listeners queue one artist and let her whole page play — her voice becomes the room you fall asleep in.",
+      "Keep the volume lower than you think. Sleep ASMR works best just above the level where you can follow every word — close enough to feel company, quiet enough to stop analysing. Headphones help the whisper feel close, but a phone speaker on the nightstand works too.",
+      "Build a tiny ritual around it: same time, lights off, one track. Within a week or two, the opening seconds of a familiar voice become a signal to your brain that the day is over. That's the real trick — not the perfect track, but the repeated one."
+    ]
+  },
+  {
+    id: "what-do-f4a-f4m-f4f-mean",
+    title: "What Do F4A, F4M and F4F Mean? ASMR Audience Tags Explained",
+    date: "December 4, 2026",
+    tag: "Glossary",
+    excerpt: "F4A, F4M, F4F, M4F — the little codes in ASMR titles say who is speaking and who the audio is made for. A plain-English guide to the audience tags used across the whole catalog.",
+    body: [
+      "Every audio community develops shorthand, and girlfriend ASMR's is the audience tag: a short code, usually in brackets in the title, that tells you two things at a glance — the gender of the voice performing, and the gender of the listener the audio is written for.",
+      "F4A means a female voice, for any listener. It's the most welcoming tag in the catalog — 4,117 tracks — because the script avoids assuming anything about who's listening. If you're new and don't know where to start, F4A is the front door.",
+      "F4M means a female voice, for a male listener: the classic girlfriend ASMR setup, and the biggest single audience in the library with 10,305 tracks. F4F is a female voice for a female listener (1,764 tracks). The pattern flips too — M4F and M4A are male voices, for female or any listeners.",
+      "The letter after the 4 is about how the audio speaks to you: the pronouns it uses, the role it imagines you in, the compliments it chooses. It says nothing about who is allowed to listen — plenty of people enjoy tags outside their own description, and artists know it.",
+      "On this site the tags are filters, not just title decoration. Open the Tags page, stack F4A with Sleep Aid or Comfort, and the whole catalog narrows to exactly the combination you want."
+    ]
+  },
+  {
+    id: "what-is-girlfriend-asmr",
+    title: "What Is Girlfriend ASMR? A Beginner's Guide",
+    date: "December 4, 2026",
+    tag: "Guide",
+    excerpt: "A voice artist plays the part of a caring girlfriend — welcoming you home, comforting you, cuddling you to sleep. What girlfriend ASMR is, where it came from, and how to find your first favourite voice.",
+    body: [
+      "Girlfriend ASMR is a style of audio roleplay: a voice artist performs as a caring girlfriend, speaking directly to you in a soft, close, often whispered voice. One track might welcome you home after a long day; another might comfort you through a rough night, read you to sleep, or just ramble beside you while you both wind down.",
+      "It grew out of two things meeting. ASMR — the relaxing, tingly response some people get from whispering and personal-attention sounds — gave it the sound. Audio roleplay communities gave it the form: scripted and improvised scenarios, performed by independent artists and shared one track at a time. The girlfriend framing adds the ingredient plain ASMR doesn't have: a relationship. She knows you, she's glad you're home, and she stays.",
+      "People listen for different reasons. Sleep is the biggest — a gentle voice is a well-known way to quiet a racing mind. Comfort is next: after a bad day, being spoken to kindly by someone whose whole job is kindness lands differently than music does. And plenty of listeners simply enjoy the company and the craft — a great artist builds a whole world out of one voice and a good microphone.",
+      "Finding your voice is the whole game. Start broad: the Sleep Aid and Comfort tags hold the gentlest end of the library, while Girlfriend / GFE and Roleplay hold the most story-driven tracks. Open an artist's page, try her most-played track, and trust the click — listeners usually know within a minute whether a voice is for them.",
+      "Everything here is free and needs no account: 1,646 artists and 21,883 tracks on this main site, browsed by mood. One honest note — the wider library has an explicit side too: the catalogue's adult recordings live separately on their own adults-only address, nsfw.girlfriendasmr.com, so everything on this main site stays on the gentle side, and every track's tags tell you its mood before you press play."
+    ]
+  },
   {
     id: "welcome-we-are-live",
     title: "Welcome to Girlfriend ASMR — We're Live! 🌸",
@@ -2217,10 +2628,10 @@ applyArtistRoute();
   function makeLibRow(name){
     var st = STAT_BY_NAME[name] || {};
     var age = artistAge(name);
-    var b = document.createElement("button");
-    b.className = "lib-item"; b.type = "button";
+    var b = document.createElement("a");
+    b.className = "lib-item"; b.href = artistHref(name);
     b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
-    b.addEventListener("click", function(){ openArtist(name); });
+    b.addEventListener("click", function(e){ e.preventDefault(); openArtist(name); });
     return b;
   }
   function renderLibrary(){
@@ -2237,7 +2648,7 @@ applyArtistRoute();
     var wrap = $("mSearchRows"); if(!wrap) return;
     var q = ($("mSearchInput").value || "").trim();
     if(!q){
-      var pop = META.popular.slice(0, 20);
+      var pop = META.popular.filter(trackOnSide).slice(0, 20);
       wrap.innerHTML = "";
       pop.forEach(function(s, i){ wrap.appendChild(makeRow(s, i, pop)); });
       markNowRow(); return;

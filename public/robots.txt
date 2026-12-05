@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.girlfriendasmr.com/sitemap.xml
+Sitemap: https://nsfw.girlfriendasmr.com/sitemap-nsfw.xml
