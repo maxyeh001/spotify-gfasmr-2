@@ -1169,16 +1169,16 @@ function isExplicitTrack(s){
   if(INNOCENT_TITLE_RE.test(titleStr)) return false;
   return EXPLICIT_TITLE_RE.test(titleStr);
 }
-function trackOnSide(s){ return isExplicitTrack(s) === IS_NSFW; }
+function trackOnSide(s){ return IS_NSFW ? true : !isExplicitTrack(s); }
 var HAS_SIDES = !!window.GA_SIDES;
 var GA_SIDES = window.GA_SIDES || {};
 function sideCount(name){
   if(!HAS_SIDES) return IS_NSFW ? 0 : ((typeof STAT_BY_NAME !== "undefined" && STAT_BY_NAME[name] || {}).tracks || 0);
-  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[1] : v[0]) : 0;
+  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[0] + v[1] : v[0]) : 0;
 }
 function sidePlays(name){
   if(!HAS_SIDES) return 0;
-  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[3] : v[2]) : 0;
+  var v = GA_SIDES[name]; return v ? (IS_NSFW ? v[2] + v[3] : v[2]) : 0;
 }
 function artistOnSide(name){ return sideCount(name) > 0; }
 var SIDE_ARTISTS = META.artists.map(function(a){ return a.name; }).filter(artistOnSide);
@@ -1189,10 +1189,10 @@ var SIDE_TRACK_TOTAL = SIDE_ARTISTS.reduce(function(t, n){ return t + sideCount(
     r.name = "rating"; r.content = "RTA-5042-1996-1400-1577-RTA";
     document.head.appendChild(r);
     document.title = "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays";
-    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,387 artists and 13,423 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,932 artists and 35,015 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#metaCanonical", "href", "https://nsfw.girlfriendasmr.com/");
     setMetaEarly("#ogTitle", "content", document.title);
-    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,387 artists and 13,423 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,932 artists and 35,015 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#ogUrl", "content", "https://nsfw.girlfriendasmr.com/");
   }
   function setMetaEarly(sel, attr, val){ var el = document.querySelector(sel); if(el) el.setAttribute(attr, val); }
@@ -1891,7 +1891,7 @@ function artistBio(name){
    /u/<slug> URL. Going home restores the homepage values. */
 var HOME_SEO = IS_NSFW ? {
   title: "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays",
-  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,387 artists and 13,423 adult tracks. Adults only (18+). No sign-up, always free.",
+  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,932 artists and 35,015 adult tracks. Adults only (18+). No sign-up, always free.",
   url: "https://nsfw.girlfriendasmr.com/"
 } : {
   title: "Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays",
