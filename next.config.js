@@ -26,6 +26,10 @@ const nextConfig = {
         { source: "/u/:slug", destination: "/index.html" },
         // Track links: /u/<artist-slug>/audio (and ?track=...) open the same page.
         { source: "/u/:slug/audio", destination: "/index.html" },
+        // Track preview pages: /t/<id> serves the static OG page for that
+        // track, so Reddit / X / Discord show the track title like YouTube.
+        // Humans are redirected to the player from that page.
+        { source: "/t/:id", destination: "/assets/track/:id.html" },
         // Blog: real separate pages at /blog and /blog/<post-slug>.
         { source: "/blog", destination: "/assets/blog/index.html" },
         { source: "/blog/:slug", destination: "/assets/blog/:slug.html" },
