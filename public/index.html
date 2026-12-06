@@ -762,7 +762,7 @@
       </section>
 
       <section class="catalog-ui" aria-labelledby="asmr-h">
-        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 1,909 →</button></div>
+        <div class="sec-head"><h2 id="asmr-h">ASMR girls <span class="jp">彼女たち</span></h2><button class="show-all-link" type="button" id="browseAllBtn">Browse all 1,908 →</button></div>
         <p class="sec-note">One unified browse — anime companions and the real voices together. Shelves are grouped by vibe and tag, sorted with the control in the top bar. Tap a portrait for her page, tap ▶ to play her top track.</p>
         <div id="shelves"></div>
         <div id="browseAll" hidden>
@@ -785,7 +785,7 @@
         <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="/assets/f3-angelfaceva.webp" alt="">
-          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,909 artists</p></div>
+          <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,908 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
@@ -1130,9 +1130,9 @@ document.addEventListener("error", function(e){
 }, true);
 
 /* ================= Catalog (rebuild v3) =================
-   Home renders from light metadata only (assets/lib-v3/meta.js):
+   Home renders from light metadata only (/assets/lib-v3/meta.js):
    artist stats, top track per artist, the 50 most-played tracks,
-   tag counts. The full 32,943-track catalog loads on demand in
+   tag counts. The full 32,899-track catalog loads on demand in
    chunks the first time you search, open Tags, or open an artist
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
@@ -1144,7 +1144,7 @@ var FILTERS = META.filters;
    the main host shows SFW tracks/artists only and carries no
    adult labelling. A track is explicit when it carries a sexual
    tag or an explicit title word — the same rule used to build
-   assets/lib-v3/sides.js, the two sitemaps and the pre-rendered
+   /assets/lib-v3/sides.js, the two sitemaps and the pre-rendered
    pages. Title matching covers inflections and compounds of those
    words (cumdumpster, dicked, blow jobs) and the tag vocabulary in
    title form (cuck, kink, anal, joi, edging, ramblefap, free use),
@@ -1192,10 +1192,10 @@ var SIDE_TRACK_TOTAL = SIDE_ARTISTS.reduce(function(t, n){ return t + sideCount(
     r.name = "rating"; r.content = "RTA-5042-1996-1400-1577-RTA";
     document.head.appendChild(r);
     document.title = "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays";
-    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,909 artists and 32,943 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,908 artists and 32,899 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#metaCanonical", "href", "https://nsfw.girlfriendasmr.com/");
     setMetaEarly("#ogTitle", "content", document.title);
-    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,909 artists and 32,943 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,908 artists and 32,899 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#ogUrl", "content", "https://nsfw.girlfriendasmr.com/");
   }
   if(!IS_NSFW){
@@ -1527,7 +1527,7 @@ function makeRow(s, i, list){
   });
   return row;
 }
-/* ================= Per-track share: /u/<slug>?track=<id> =================
+/* ================= Per-track share: /t/<track id> =================
    The stable track identifier is the catalog's numeric track id.
    Share uses the phone share sheet (navigator.share) when the
    device supports it; otherwise the link is copied and a toast
@@ -1539,16 +1539,18 @@ function showShareToast(msg){
   clearTimeout(shareToastTimer);
   shareToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
-function trackShareUrl(s){ return artistShareUrl(s.artist) + "?track=" + s.id; }
-/* Each audio also has its own page link: /u/<slug>/audio?track=<id>.
-   The moment a track is clicked and playing, the player shows her
-   username AND the link to that exact audio at the same time: a
-   u/<name> pill (tap it to open her page) beside the audio's own
-   link, in the desktop bar and the mobile full player. The playing
-   track's row shows the same link under her username. The /audio
-   route is understood by the deep-link router below, so the link
-   lands on her page with this track playing. */
-function trackAudioUrl(s){ return artistShareUrl(s.artist) + "/audio?track=" + s.id; }
+function trackShareUrl(s){ return "https://nsfw.girlfriendasmr.com/t/" + s.id; }
+/* Each audio also has its own share page: /t/<track id> on the NSFW
+   host. That page carries the track's own title, artist and portrait
+   in its meta tags (so Reddit and other link previews show the track,
+   not the generic site title) and then redirects into the player at
+   /u/<slug>/audio?track=<id>. The moment a track is clicked and
+   playing, the player shows her username AND the link to that exact
+   audio at the same time: a u/<name> pill (tap it to open her page)
+   beside the audio's own link, in the desktop bar and the mobile
+   full player. The playing track's row shows the same link under
+   her username. */
+function trackAudioUrl(s){ return "https://nsfw.girlfriendasmr.com/t/" + s.id; }
 function trackAudioShort(s){ return trackAudioUrl(s).replace("https://www.", ""); }
 function setPlayerAudioLink(s){
   var meta = $("pMeta"), nameLink = $("pArtistLink"), a = $("pAudioLink");
@@ -1900,7 +1902,7 @@ function artistBio(name){
    /u/<slug> URL. Going home restores the homepage values. */
 var HOME_SEO = IS_NSFW ? {
   title: "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays",
-  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,909 artists and 32,943 adult tracks. Adults only (18+). No sign-up, always free.",
+  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,908 artists and 32,899 adult tracks. Adults only (18+). No sign-up, always free.",
   url: "https://nsfw.girlfriendasmr.com/"
 } : {
   title: "Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays",
@@ -2089,7 +2091,7 @@ function highlightLib(name){
 
 /* ================= Artists: sidebar library (Version Two) =================
    Each row is a real <a href="/u/<slug>"> link so crawlers can
-   discover every artist page. 1,909 rows is a lot of DOM, so the
+   discover every artist page. 1,908 rows is a lot of DOM, so the
    list is built in chunks after the first paint instead of
    blocking the homepage render (Core Web Vitals). */
 var libList = $("libList");
@@ -2434,7 +2436,7 @@ $("filters").addEventListener("click", function(e){
 })();
 
 /* ================= Blog =================
-   The blog itself is separate real pages under assets/blog/
+   The blog itself is separate real pages under /assets/blog/
    (list: index.html; one page per post: <id>.html). This list only
    feeds the home-page teaser card — keep it in sync with the post
    pages: same id (= page file name), title, date, tag and excerpt.
@@ -2503,8 +2505,8 @@ function blogCardHTML(p){
   return '<span class="bmeta">' + esc(p.tag) + ' \u2022 ' + esc(p.date) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="readmore">Read post \u2192</span>';
 }
 /* The blog is a real multi-page section now: the list lives at
-   assets/blog/index.html (served as /blog) and each post has its
-   own page, assets/blog/<post-slug>.html (served as /blog/<slug>).
+   /assets/blog/index.html (served as /blog) and each post has its
+   own page, /assets/blog/<post-slug>.html (served as /blog/<slug>).
    The sidebar Blog link and "All posts" point at the list page;
    the home teaser card links straight to the newest post's page. */
 (function buildBlog(){
