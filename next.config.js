@@ -26,10 +26,12 @@ const nextConfig = {
         { source: "/u/:slug", destination: "/index.html" },
         // Track links: /u/<artist-slug>/audio (and ?track=...) open the same page.
         { source: "/u/:slug/audio", destination: "/index.html" },
-        // Track preview pages: /t/<id> serves the static OG page for that
-        // track, so Reddit / X / Discord show the track title like YouTube.
-        // Humans are redirected to the player from that page.
-        { source: "/t/:id", destination: "/assets/track/:id.html" },
+        // Track links: /t/<id> is served by the dynamic route in
+        // app/t/[id]/route.ts, which renders a real SEO page for ANY track
+        // in the catalog (not just the top-1,000 static pages). The static
+        // /assets/track/*.html pages stay in the repo as the revert path:
+        // re-adding a "/t/:id" -> "/assets/track/:id.html" rewrite here
+        // restores them instantly if the route ever fails live.
         // Blog: real separate pages at /blog and /blog/<post-slug>.
         { source: "/blog", destination: "/assets/blog/index.html" },
         { source: "/blog/:slug", destination: "/assets/blog/:slug.html" },
