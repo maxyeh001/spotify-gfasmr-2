@@ -125,9 +125,15 @@ function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog): 
   const imgAbs = img ? SITE + img : '';
   const audioSrc = track.src.startsWith('/') ? SITE + track.src : track.src;
   const tagsBracket = (track.tags || []).map((t) => `[${t}]`).join('');
+  const aboutLine =
+    track.tags && track.tags.length
+      ? `What it's about: ${track.tags.join(' · ')}.`
+      : '';
+  const aboutFragment =
+    track.tags && track.tags.length ? ` (${track.tags.join(', ')})` : '';
   const titleText = `${track.title} — ${slug}${tagsBracket ? ' ' + tagsBracket : ''} | Girlfriend ASMR`;
-  const shortDesc = `Listen to \u201c${track.title}\u201d by ${slug} \u2014 girlfriend ASMR audio with ${playsFmt} plays on Girlfriend ASMR. Free, adults only (18+).`;
-  const longDesc = `\u201c${track.title}\u201d is an explicit adult girlfriend ASMR recording by ${slug}, played ${playsFmt} times on Girlfriend ASMR \u2014 the #${fmt(siteRank)} most-played track on the site. ${slug} has ${fmt(artistTracks)} tracks and ${fmt(artistPlays)} plays in total, and this is her #${fmt(artistRank)} most-played recording. Open it in the full Girlfriend ASMR player to listen free \u2014 no sign-up, adults only (18+).`;
+  const shortDesc = `Listen to \u201c${track.title}\u201d by ${slug}${aboutFragment} \u2014 girlfriend ASMR audio with ${playsFmt} plays on Girlfriend ASMR. Free, adults only (18+).`;
+  const longDesc = `\u201c${track.title}\u201d is an explicit adult girlfriend ASMR recording by ${slug}, played ${playsFmt} times on Girlfriend ASMR \u2014 the #${fmt(siteRank)} most-played track on the site.${aboutLine ? ' ' + aboutLine : ''} ${slug} has ${fmt(artistTracks)} tracks and ${fmt(artistPlays)} plays in total, and this is her #${fmt(artistRank)} most-played recording. Open it in the full Girlfriend ASMR player to listen free \u2014 no sign-up, adults only (18+).`;
   const playerUrl = `${SITE}/u/${slug}/audio?track=${id}`;
   const pageUrl = `${SITE}/t/${id}`;
 
@@ -208,6 +214,7 @@ ${imgAbs ? `<meta name="twitter:image" content="${imgAbs}" />\n` : ''}<title>${e
   .kicker{font-size:13px;font-weight:900}.kicker span{color:var(--pink-strong);letter-spacing:.2em;margin-left:8px}
   .meta{color:var(--muted);font-weight:700;font-size:14px}
   .tags{color:var(--pink-strong);font-weight:700;font-size:14.5px;margin:10px 0 0;overflow-wrap:anywhere}
+  .about{color:var(--ink);font-weight:600;font-size:15px;margin:12px 0 0}
   .desc{max-width:700px;color:var(--ink);font-size:15.5px;line-height:1.7}
   h2{font-size:21px;margin:28px 0 6px}.note{color:var(--muted);font-size:14px}
   .cta{display:inline-block;background:var(--pink);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 22px;margin-top:18px}
@@ -225,7 +232,7 @@ ${img ? `<img src="${img}" alt="Portrait of ${esc(slug)}" width="160" height="16
 <p class="meta">${esc(slug)} • ${playsFmt} plays • Adults only (18+)</p></div>
 </header>
 ${tagsBracket ? `\n<p class="tags">${esc(tagsBracket)}</p>` : ''}
-<p class="desc">${esc(longDesc)}</p>
+${aboutLine ? `<p class="about">${esc(aboutLine)}</p>\n` : ''}<p class="desc">${esc(longDesc)}</p>
 <h2>Listen</h2><audio controls preload="none" src="${esc(audioSrc)}"></audio><p class="note">${esc(track.title)} — ${esc(slug)}</p>
 <a class="cta" href="${playerUrl}">▶ Open in the full player</a>
 <p class="note">Opening this track in the full Girlfriend ASMR player… If it does not open, tap the button above.</p>
