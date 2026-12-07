@@ -16,8 +16,8 @@ import path from 'path';
 
 export const dynamic = 'force-dynamic';
 
-const SITE = 'https://nsfw.girlfriendasmr.com';
-const MAIN_HOSTS = new Set(['girlfriendasmr.com', 'www.girlfriendasmr.com']);
+const SITE = 'https://mommy.girlfriendasmr.com';
+const CANONICAL_HOST = 'mommy.girlfriendasmr.com';
 
 type Track = {
   id: number;
@@ -251,9 +251,9 @@ export async function GET(
   { params }: { params: { id: string } },
 ): Promise<Response> {
   const host = new URL(req.url).hostname;
-  // Track pages are adult content: they live on the NSFW host only.
-  // The main host redirects to the NSFW host (same as the /u/ redirects).
-  if (MAIN_HOSTS.has(host)) {
+  // Track pages are adult content: they live on the mommy host only.
+  // Every other host redirects to the mommy host (same as the /u/ redirects).
+  if (host !== CANONICAL_HOST) {
     return Response.redirect(`${SITE}/t/${params.id}`, 301);
   }
   if (!/^\d+$/.test(params.id)) {

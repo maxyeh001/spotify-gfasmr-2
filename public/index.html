@@ -18,12 +18,12 @@
 </script>
 <script>
 /* Main-host cleanup: the artist catalog now lives only on
-   nsfw.girlfriendasmr.com. The main host is the homepage, the
+   mommy.girlfriendasmr.com. The main host is the homepage, the
    guides and the blog — no catalog, artist pages, track lists or
    artist/track counts. Tag the document with its side before
    first paint so the catalog chrome never flashes on the main
    host; the NSFW host renders exactly as before. */
-(function(){ try{ var q = new URLSearchParams(window.location.search).get("side"); var s = (q === "nsfw" || q === "sfw") ? q : (/(^|\.)nsfw\./.test(window.location.hostname) ? "nsfw" : "sfw"); document.documentElement.classList.add("side-" + s); }catch(e){ document.documentElement.classList.add("side-sfw"); } })();
+(function(){ try{ var q = new URLSearchParams(window.location.search).get("side"); var s = (q === "nsfw" || q === "sfw") ? q : (/(^|\.)(nsfw|mommy)\./.test(window.location.hostname) ? "nsfw" : "sfw"); document.documentElement.classList.add("side-" + s); }catch(e){ document.documentElement.classList.add("side-sfw"); } })();
 </script>
 <meta name="color-scheme" content="dark" />
 <meta name="robots" id="metaRobots" content="index, follow, max-image-preview:large" />
@@ -48,7 +48,7 @@
       "@id": "https://www.girlfriendasmr.com/#website",
       "name": "Girlfriend ASMR",
       "url": "https://www.girlfriendasmr.com/",
-      "description": "Guides, stories and the blog about girlfriend ASMR audio and roleplays — comfort, cuddling, sleep aid, whispering and more. The full artist library lives on the adults-only sister site, nsfw.girlfriendasmr.com.",
+      "description": "Guides, stories and the blog about girlfriend ASMR audio and roleplays — comfort, cuddling, sleep aid, whispering and more. The full artist library lives on the adults-only sister site, mommy.girlfriendasmr.com.",
       "inLanguage": "en",
       "publisher": { "@id": "https://www.girlfriendasmr.com/#org" }
     },
@@ -58,7 +58,7 @@
       "name": "Girlfriend ASMR",
       "url": "https://www.girlfriendasmr.com/",
       "logo": "https://www.girlfriendasmr.com/assets/favicon.png",
-      "description": "The gentle front door of Girlfriend ASMR — guides, stories and the blog. The artist library lives on the adults-only sister site, nsfw.girlfriendasmr.com."
+      "description": "The gentle front door of Girlfriend ASMR — guides, stories and the blog. The artist library lives on the adults-only sister site, mommy.girlfriendasmr.com."
     }
   ]
 }
@@ -710,7 +710,7 @@
         <a href="#tracks-h" class="catalog-ui"><span class="ic">♪</span> Tracks</a>
         <a href="#" id="navTags" class="catalog-ui"><span class="ic">#</span> Tags</a>
         <a href="/assets/blog/index.html" id="navBlog"><span class="ic">✎</span> Blog</a>
-        <a href="https://nsfw.girlfriendasmr.com/" class="sfw-only"><span class="ic">♥</span> Artists (18+)</a>
+        <a href="https://mommy.girlfriendasmr.com/" class="sfw-only"><span class="ic">♥</span> Artists (18+)</a>
         <a href="#themes-h" class="catalog-ui"><span class="ic">☰</span> Tonight's themes</a>
       </nav>
     </div>
@@ -766,7 +766,7 @@
       <section class="nsfw-cta sfw-only" aria-labelledby="cta-h">
         <h2 id="cta-h">Looking for the artists? <span class="jp">アーティスト</span></h2>
         <p>The full Girlfriend ASMR library — every artist, every track — now lives on our adults-only sister site. This main site keeps the gentle side: the guides, the stories and the blog.</p>
-        <a class="cta-btn" href="https://nsfw.girlfriendasmr.com/">Browse the artists on nsfw.girlfriendasmr.com (18+) →</a>
+        <a class="cta-btn" href="https://mommy.girlfriendasmr.com/">Browse the artists on mommy.girlfriendasmr.com (18+) →</a>
       </section>
 
       <section class="catalog-ui" aria-labelledby="quick-h" style="margin-top:8px">
@@ -824,7 +824,7 @@
         <div class="sec-head"><h2 id="guide-h">What is girlfriend ASMR? <span class="jp">ガイド</span></h2></div>
         <div class="seo-copy">
           <p><strong>Girlfriend ASMR</strong> is a style of audio roleplay where a voice artist plays the part of a caring girlfriend — welcoming you home, comforting you after a hard day, cuddling you to sleep, or just keeping you company in a soft, close whisper. It sits inside the wider ASMR world of whispering, personal attention and gentle sounds, but the focus is the relationship: one voice, talking to <em>you</em>, like she means it.</p>
-          <p>Girlfriend ASMR is a free library of that audio: real recordings by the artists themselves, organised by mood instead of one endless feed. The artists and their full track lists live on our adults-only sister site, <a href="https://nsfw.girlfriendasmr.com/">nsfw.girlfriendasmr.com</a> — every artist there has her own page with her recordings, her most-played audios and girls like her. This main site keeps the gentle side: guides like this one, the mood hubs below, and the blog. No sign-up, no paywall.</p>
+          <p>Girlfriend ASMR is a free library of that audio: real recordings by the artists themselves, organised by mood instead of one endless feed. The artists and their full track lists live on our adults-only sister site, <a href="https://mommy.girlfriendasmr.com/">mommy.girlfriendasmr.com</a> — every artist there has her own page with her recordings, her most-played audios and girls like her. This main site keeps the gentle side: guides like this one, the mood hubs below, and the blog. No sign-up, no paywall.</p>
           <p>New to the community shorthand? Tags like <strong>F4A</strong> (female voice, for any listener), <strong>F4M</strong> and <strong>F4F</strong> simply say who is speaking and who the audio is made for. Our blog explains them all in <a href="/assets/blog/what-do-f4a-f4m-f4f-mean.html">What do F4A, F4M and F4F mean?</a>, and <a href="/assets/blog/what-is-girlfriend-asmr.html">What is girlfriend ASMR?</a> goes deeper into how the genre works and how to find your first favourite voice.</p>
         </div>
       </section>
@@ -836,52 +836,52 @@
           <div class="hub-card">
             <h3>Girlfriend ASMR for sleep <span class="jp">おやすみ</span></h3>
             <p>Sleep-aid audios are the slow end of the library: soft whispering, unhurried pacing, and a voice that stays close while you drift off. Listeners use them as a wind-down ritual — lights off, volume low, one long gentle track instead of scrolling. If your mind races at night, start with a sleep-aid artist and let her do the talking until you stop listening. Our guide <a href="/assets/blog/girlfriend-asmr-for-sleep.html">Girlfriend ASMR for sleep</a> explains how to choose.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://nsfw.girlfriendasmr.com/u/sassmastah77">sassmastah77</a> · <a href="https://nsfw.girlfriendasmr.com/u/pompompuppy">pompompuppy</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/sassmastah77">sassmastah77</a> · <a href="https://mommy.girlfriendasmr.com/u/pompompuppy">pompompuppy</a></p>
           </div>
           <div class="hub-card">
             <h3>Comfort &amp; reassurance <span class="jp">慰め</span></h3>
             <p>Comfort audios are for the bad days: a girlfriend who notices you're struggling, tells you it's going to be okay, and stays until it feels true. Expect praise, reassurance, L-bombs and aftercare energy — the emotional equivalent of a lap to rest your head in. These tracks are entertainment and company, not therapy, but on a rough evening a kind voice at the right moment is exactly the point.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://nsfw.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
           </div>
           <div class="hub-card">
             <h3>Girlfriend experience (GFE) <span class="jp">彼女</span></h3>
             <p>The girlfriend experience is the heart of the site: everyday intimacy in audio form. Welcome-home greetings, morning cuddles, long-distance calls, cooking together, falling asleep on the phone — scenarios built to feel like a real relationship rather than a performance. It's the biggest single mood in the library, and the shelf most listeners never leave.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://nsfw.girlfriendasmr.com/u/pompompuppy">pompompuppy</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/pompompuppy">pompompuppy</a></p>
           </div>
           <div class="hub-card">
             <h3>ASMR roleplay <span class="jp">ロールプレイ</span></h3>
             <p>Roleplay audios put the girlfriend in a story: the roommate, the best friend who finally confesses, the nurse, the classmate, the girl next door. A clear scenario gives the whispering somewhere to go, and the best roleplay artists build a whole little world out of one voice and a microphone. Pick a scenario you like, then follow the artist — most record whole series in the same character.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/ruthieren">ruthieren</a> · <a href="https://nsfw.girlfriendasmr.com/u/princessdulci">princessdulci</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/ruthieren">ruthieren</a> · <a href="https://mommy.girlfriendasmr.com/u/princessdulci">princessdulci</a></p>
           </div>
           <div class="hub-card">
             <h3>Whispering <span class="jp">ささやき</span></h3>
             <p>Whispering is ASMR's original trigger: a voice dropped to a breath, close enough to the microphone that every word feels like it's meant only for you. Whispered girlfriend audios strip away everything else — no plot to follow, no volume to ride — just presence, paced slowly. They pair naturally with sleep and study listening.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://nsfw.girlfriendasmr.com/u/sassmastah77">sassmastah77</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/sassmastah77">sassmastah77</a></p>
           </div>
           <div class="hub-card">
             <h3>Cuddles <span class="jp">抱擁</span></h3>
             <p>Cuddle audios are closeness without a storyline: arms around you, head on a chest, breathing slowing down together. Artists build them from soft fabric sounds, heartbeat-quiet pacing and low conversation that trails off — the audio version of being held. It's one of the most re-played moods in the library, especially late at night, and a gentle first stop for new listeners.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/sassmastah77">sassmastah77</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/ivywilde">IvyWilde</a> · <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/sassmastah77">sassmastah77</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a></p>
           </div>
           <div class="hub-card">
             <h3>Praise &amp; affirmations <span class="jp">褒め言葉</span></h3>
             <p>Praise audios do one thing wholeheartedly: a girlfriend tells you, in detail and at length, what she likes about you. Good-boy praise, proud-of-you speeches, L-bombs (declarations of love dropped mid-track) — it sounds simple, and for a lot of listeners it's the most affecting mood here. Short, warm, and endlessly replayable on the days you need to hear it from someone.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/pompompuppy">pompompuppy</a> · <a href="https://nsfw.girlfriendasmr.com/u/princessdulci">princessdulci</a> · <a href="https://nsfw.girlfriendasmr.com/u/queencocokimmie">QueenCocoKimmie</a> · <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/pompompuppy">pompompuppy</a> · <a href="https://mommy.girlfriendasmr.com/u/princessdulci">princessdulci</a> · <a href="https://mommy.girlfriendasmr.com/u/queencocokimmie">QueenCocoKimmie</a> · <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a></p>
           </div>
           <div class="hub-card">
             <h3>Aftercare <span class="jp">アフターケア</span></h3>
             <p>Aftercare is the wind-down after intensity — in this library it mostly means the soft landing: water, blankets, breathing together, being talked back down to calm. Listeners also use aftercare tracks on their own, as a reset after a stressful day, because the whole shape of the audio is "you're safe now, it's over, rest." Pair one with a sleep-aid track and the night is handled.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/addicted2unow">addicted2unow</a> · <a href="https://nsfw.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/addicted2unow">addicted2unow</a> · <a href="https://mommy.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
           </div>
           <div class="hub-card">
             <h3>Gentle &amp; soft <span class="jp">優しい</span></h3>
             <p>The gentle shelf is the library at its lowest volume: soft-spoken girlfriends, unhurried scenarios, nothing sharp or sudden. It's the mood new listeners are pointed to first and the one long-time listeners return to when everything else feels like too much. If a track ever surprises you here, it will be with kindness.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://nsfw.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/ruthieren">ruthieren</a></p>
           </div>
           <div class="hub-card">
             <h3>Morning &amp; wake-up <span class="jp">おはよう</span></h3>
             <p>Morning audios are the other end of the sleep shelf: a girlfriend waking you slowly — soft voice first, then teasing, then plans for the day. Listeners set them as a gentler alarm philosophy: instead of a buzzer, the first voice you hear is glad you're awake. They are short, bright, and pair well with the welcome-home tracks in the GFE shelf for a full day of company.</p>
-            <p class="hub-links">Start with: <a href="https://nsfw.girlfriendasmr.com/u/ruthieren">ruthieren</a> · <a href="https://nsfw.girlfriendasmr.com/u/lookingformybluesky">lookingformybluesky</a> · <a href="https://nsfw.girlfriendasmr.com/u/princessdulci">princessdulci</a></p>
+            <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/ruthieren">ruthieren</a> · <a href="https://mommy.girlfriendasmr.com/u/lookingformybluesky">lookingformybluesky</a> · <a href="https://mommy.girlfriendasmr.com/u/princessdulci">princessdulci</a></p>
           </div>
         </div>
       </section>
@@ -890,23 +890,23 @@
         <div class="sec-head"><h2 id="about-h">About Girlfriend ASMR <span class="jp">について</span></h2></div>
         <div class="seo-copy">
           <p>Girlfriend ASMR is an independent, free listening library run as a small café-style site: one place where the scattered world of girlfriend ASMR audio — artists who mostly publish one track at a time across the internet — is gathered, credited to the artist who made it, and made browsable by mood, tag and title. Every track names its artist, and every artist page is hers alone: her recordings, her track list, her play counts. The full library lives on the adults-only side; this main site is its gentle front door — guides, stories and the blog.</p>
-          <p>This main site is the gentle side of the library: sleep, comfort, cuddling, whispering and romantic roleplay. The catalogue's explicit adult recordings live separately, on their own adults-only address at nsfw.girlfriendasmr.com, so this site stays exactly what it looks like — a soft place to land. Listening is always free and needs no account.</p>
+          <p>This main site is the gentle side of the library: sleep, comfort, cuddling, whispering and romantic roleplay. The catalogue's explicit adult recordings live separately, on their own adults-only address at mommy.girlfriendasmr.com, so this site stays exactly what it looks like — a soft place to land. Listening is always free and needs no account.</p>
         </div>
       </section>
 
       <section aria-labelledby="nsfw-h" class="nsfw-only" hidden>
         <div class="sec-head"><h2 id="nsfw-h">Girlfriend ASMR — the NSFW library <span class="jp">大人向け</span></h2></div>
         <div class="seo-copy">
-          <p><strong>Adults only (18+).</strong> This is the explicit side of Girlfriend ASMR: the catalogue's adult girlfriend ASMR audio and roleplays, kept on their own address — nsfw.girlfriendasmr.com — so the main site can stay gentle. Everything here is a real recording by the artist named on it, organised by mood, tag and title exactly like the main library, and free to listen with no sign-up.</p>
+          <p><strong>Adults only (18+).</strong> This is the explicit side of Girlfriend ASMR: the catalogue's adult girlfriend ASMR audio and roleplays, kept on their own address — mommy.girlfriendasmr.com — so the main site can stay gentle. Everything here is a real recording by the artist named on it, organised by mood, tag and title exactly like the main library, and free to listen with no sign-up.</p>
           <p>Every artist below has her own page with her explicit track list, her most-played audios and more artists like her. Looking for the sleep, comfort and cuddling side instead? That's the main library at <a href="https://www.girlfriendasmr.com/">girlfriendasmr.com</a>.</p>
         </div>
         <nav class="pop-links" aria-label="Most popular NSFW artists">
-          <a href="https://nsfw.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a>
-          <a href="https://nsfw.girlfriendasmr.com/u/ivywilde">IvyWilde</a>
-          <a href="https://nsfw.girlfriendasmr.com/u/sexuallyspecific">sexuallyspecific</a>
-          <a href="https://nsfw.girlfriendasmr.com/u/lurkydip">lurkydip</a>
-          <a href="https://nsfw.girlfriendasmr.com/u/princessdulci">princessdulci</a>
-          <a href="https://nsfw.girlfriendasmr.com/u/misslofn">misslofn</a>
+          <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a>
+          <a href="https://mommy.girlfriendasmr.com/u/ivywilde">IvyWilde</a>
+          <a href="https://mommy.girlfriendasmr.com/u/sexuallyspecific">sexuallyspecific</a>
+          <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a>
+          <a href="https://mommy.girlfriendasmr.com/u/princessdulci">princessdulci</a>
+          <a href="https://mommy.girlfriendasmr.com/u/misslofn">misslofn</a>
         </nav>
       </section>
 
@@ -1165,7 +1165,7 @@ var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:
 var FILTERS = META.filters;
 
 /* ================= SFW / NSFW split =================
-   One export serves both hosts. nsfw.girlfriendasmr.com shows the
+   One export serves both hosts. mommy.girlfriendasmr.com shows the
    explicit catalogue only, with adult labelling (rating + RTA);
    the main host shows SFW tracks/artists only and carries no
    adult labelling. A track is explicit when it carries a sexual
@@ -1182,10 +1182,10 @@ var SIDE = (function(){
     var q = new URLSearchParams(window.location.search).get("side");
     if(q === "nsfw" || q === "sfw") return q;
   }catch(e){}
-  return /(^|\.)nsfw\./.test(window.location.hostname) ? "nsfw" : "sfw";
+  return /(^|\.)(nsfw|mommy)\./.test(window.location.hostname) ? "nsfw" : "sfw";
 })();
 var IS_NSFW = SIDE === "nsfw";
-var SIDE_HOST = IS_NSFW ? "https://nsfw.girlfriendasmr.com" : "https://www.girlfriendasmr.com";
+var SIDE_HOST = IS_NSFW ? "https://mommy.girlfriendasmr.com" : "https://www.girlfriendasmr.com";
 var EXPLICIT_TAG_SET = {};
 ["Blowjob","Handjob","Fingering","Cunnilingus","Creampie","Breeding","JOI","Edging","Masturbation","Sex Toys","Strap-On","Squirting","Free Use","Anal","Riding","Futa","Degradation","Dirty Talk","Moaning","Wet Sounds","Spanking","Fdom","Fsub","Mdom","Msub","Ramblefap","Virginity"].forEach(function(t){ EXPLICIT_TAG_SET[t] = 1; });
 var EXPLICIT_TITLE_RE = /\b(fuck\w*|cock(?!tail|pit)\w*|dick(?!inson)\w*|pussy|cum\w*|orgasm\w*|masturbat\w*|blow\s?jobs?|hand\s?jobs?|foot\s?jobs?|thigh\s?jobs?|tit\s?jobs?|creampie\w*|cream\s?pies?|squirt\w*|erotic|porn\w*|boner|slut\w*|whore\w*|tits|titt\w*|boob\w*|clit\w*|sperm\w*|naked|nude|sex|sexual|fap\w*|ramblefap\w*|horny|panties|lingerie|impregnat\w*|goon\w*|hentai|lewd|virgin\w*|breed\w*|anal|futa\w*|strap\w*|fingering|cunnilingus|spank\w*|degrad\w*|joi|edging|edged|deep\s?throat\w*|pegging|dildo\w*|vibrator\w*|butt\s?plug\w*|ahegao|smut\w*|nsfw|cuck\w*|kink\w*|free[-\s]?use|touch\w*\s+(?:her|him|my|your)self|(?:use|abuse)\s+me|fingers?\s+you|hump(?:ing|ed|s)?(?! ?day)|suck\w*\s+off|eat\w*\s+out|blow\s+me|jerk\w*\s+off|hard\s+on|pok\w*\s+(?:me|you|her|him|us|them)\s+through|through\s+(?:my|your|her|his)\s+skirt|(?:under|up)\s+(?:my|your|her|his)\s+skirt|(?:go|goes|going|went|gone)\s+down\s+on\s+(?:me|you|her|him|us|them|both|each\s+other|my|your|his|their)|(?:get|gets|getting|got|gotten)\s+off|(?:get|gets|getting|got)\s+hard|bulge|cam\w*\s+inside|cam\w*\s+so\s+hard|finger\w*\s+(?:my|her|him|your)self|between\s+(?:my|your|her|his|the)\s+(?:legs|thighs)|rid\w*\s+(?:me|you|him|her)|riding\s+(?:my|your|his|her)|so\s+wet|wet\s+for\s+you|(?:down|in|inside)\s+(?:my|your|her|his)\s+pants|throb\w*)\b/i;
@@ -1219,10 +1219,10 @@ var SIDE_TRACK_TOTAL = SIDE_ARTISTS.reduce(function(t, n){ return t + sideCount(
     document.head.appendChild(r);
     document.title = "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays";
     setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,917 artists and 33,538 adult tracks. Adults only (18+). No sign-up, always free.");
-    setMetaEarly("#metaCanonical", "href", "https://nsfw.girlfriendasmr.com/");
+    setMetaEarly("#metaCanonical", "href", "https://mommy.girlfriendasmr.com/");
     setMetaEarly("#ogTitle", "content", document.title);
     setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,917 artists and 33,538 adult tracks. Adults only (18+). No sign-up, always free.");
-    setMetaEarly("#ogUrl", "content", "https://nsfw.girlfriendasmr.com/");
+    setMetaEarly("#ogUrl", "content", "https://mommy.girlfriendasmr.com/");
   }
   if(!IS_NSFW){
     /* Main host: no catalog, no counts — the hero points at the
@@ -1567,7 +1567,7 @@ function showShareToast(msg){
   clearTimeout(shareToastTimer);
   shareToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
-function trackShareUrl(s){ return "https://nsfw.girlfriendasmr.com/t/" + s.id; }
+function trackShareUrl(s){ return "https://mommy.girlfriendasmr.com/t/" + s.id; }
 function taggedTrackUrl(base, src){
   var clean = String(base || "").split("?")[0];
   if(!src) return clean;
@@ -1625,7 +1625,7 @@ function showTrackLinkChooser(baseUrl, done){
    beside the audio's own link, in the desktop bar and the mobile
    full player. The playing track's row shows the same link under
    her username. */
-function trackAudioUrl(s){ return "https://nsfw.girlfriendasmr.com/t/" + s.id; }
+function trackAudioUrl(s){ return "https://mommy.girlfriendasmr.com/t/" + s.id; }
 function trackAudioShort(s){ return trackAudioUrl(s).replace("https://www.", ""); }
 function setPlayerAudioLink(s){
   var meta = $("pMeta"), nameLink = $("pArtistLink"), a = $("pAudioLink");
@@ -2000,7 +2000,7 @@ function artistBio(name){
 var HOME_SEO = IS_NSFW ? {
   title: "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays",
   desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,917 artists and 33,538 adult tracks. Adults only (18+). No sign-up, always free.",
-  url: "https://nsfw.girlfriendasmr.com/"
+  url: "https://mommy.girlfriendasmr.com/"
 } : {
   title: "Girlfriend ASMR — Free Girlfriend ASMR Audio & Roleplays",
   desc: "The gentle side of Girlfriend ASMR: guides, stories and the blog about girlfriend ASMR audio and roleplays — comfort, cuddling, sleep aid, whispering and more. The artists and their full library live on our adults-only sister site. Always free, no sign-up.",
@@ -2094,7 +2094,7 @@ function renderAvTracks(){
   markNowRow();
 }
 function openArtist(name, opts){
-  if(!IS_NSFW) return; /* no artist pages on the main host — the catalog lives on nsfw.girlfriendasmr.com */
+  if(!IS_NSFW) return; /* no artist pages on the main host — the catalog lives on mommy.girlfriendasmr.com */
   opts = opts || {};
   if(!artistOnSide(name)){ showHome(); return; } /* her tracks live on the other side of the split */
   avName = name; avList = byArtist[name] || []; avLimit = 20;
@@ -2578,7 +2578,7 @@ var BLOG_POSTS = [
       "It grew out of two things meeting. ASMR — the relaxing, tingly response some people get from whispering and personal-attention sounds — gave it the sound. Audio roleplay communities gave it the form: scripted and improvised scenarios, performed by independent artists and shared one track at a time. The girlfriend framing adds the ingredient plain ASMR doesn't have: a relationship. She knows you, she's glad you're home, and she stays.",
       "People listen for different reasons. Sleep is the biggest — a gentle voice is a well-known way to quiet a racing mind. Comfort is next: after a bad day, being spoken to kindly by someone whose whole job is kindness lands differently than music does. And plenty of listeners simply enjoy the company and the craft — a great artist builds a whole world out of one voice and a good microphone.",
       "Finding your voice is the whole game. Start broad: the Sleep Aid and Comfort tags hold the gentlest end of the library, while Girlfriend / GFE and Roleplay hold the most story-driven tracks. Open an artist's page, try her most-played track, and trust the click — listeners usually know within a minute whether a voice is for them.",
-      "Everything here is free and needs no account: 1,620 artists and 20,310 tracks on this main site, browsed by mood. One honest note — the wider library has an explicit side too: the catalogue's adult recordings live separately on their own adults-only address, nsfw.girlfriendasmr.com, so everything on this main site stays on the gentle side, and every track's tags tell you its mood before you press play."
+      "Everything here is free and needs no account: 1,620 artists and 20,310 tracks on this main site, browsed by mood. One honest note — the wider library has an explicit side too: the catalogue's adult recordings live separately on their own adults-only address, mommy.girlfriendasmr.com, so everything on this main site stays on the gentle side, and every track's tags tell you its mood before you press play."
     ]
   },
   {
