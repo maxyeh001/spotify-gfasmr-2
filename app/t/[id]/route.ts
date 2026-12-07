@@ -112,7 +112,7 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog): string {
+function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog, extraQuery = ''): string {
   const id = track.id;
   const slug = track.artist;
   const plays = playsNum(track);
@@ -134,7 +134,10 @@ function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog): 
   const titleText = `${track.title} — ${slug}${tagsBracket ? ' ' + tagsBracket : ''} | Girlfriend ASMR`;
   const shortDesc = `Listen to \u201c${track.title}\u201d by ${slug}${aboutFragment} \u2014 girlfriend ASMR audio with ${playsFmt} plays on Girlfriend ASMR. Free, adults only (18+).`;
   const longDesc = `\u201c${track.title}\u201d is an explicit adult girlfriend ASMR recording by ${slug}, played ${playsFmt} times on Girlfriend ASMR \u2014 the #${fmt(siteRank)} most-played track on the site.${aboutLine ? ' ' + aboutLine : ''} ${slug} has ${fmt(artistTracks)} tracks and ${fmt(artistPlays)} plays in total, and this is her #${fmt(artistRank)} most-played recording. Open it in the full Girlfriend ASMR player to listen free \u2014 no sign-up, adults only (18+).`;
-  const playerUrl = `${SITE}/u/${slug}/audio?track=${id}`;
+  // UTM tags on the incoming link (e.g. ?utm_source=reddit&utm_campaign=...)
+  // are forwarded to the player, so GA4 keeps the real source. Without this
+  // the instant redirect drops them and the visit shows up as "direct".
+  const playerUrl = `${SITE}/u/${slug}/audio?track=${id}${extraQuery ? '&' + extraQuery : ''}`;
   const pageUrl = `${SITE}/t/${id}`;
 
   const ld = {
@@ -267,7 +270,14 @@ export async function GET(
     return new Response('Track not found', { status: 404 });
   }
   const artist = cat.byArtist.get(track.artist);
-  return new Response(renderPage(track, artist, cat), {
+  // Forward only UTM tags (never anything else) to the player URL.
+  const incoming = new URL(req.url).searchParams;
+  const fwd = new URLSearchParams();
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const v = incoming.get(k);
+    if (v) fwd.set(k, v);
+  }
+  return new Response(renderPage(track, artist, cat, fwd.toString()), {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
