@@ -247,6 +247,21 @@
   .share-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:118px;z-index:90;background:var(--pink);color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:11px 22px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
   .share-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media(max-width:700px){ .share-toast{bottom:calc(140px + env(safe-area-inset-bottom))} }
+  /* Track-link source chooser: shown every time a track link is copied */
+  .share-chooser-backdrop{position:fixed;inset:0;background:rgba(10,3,7,.55);z-index:94}
+  .share-chooser-backdrop[hidden]{display:none}
+  .share-chooser{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;z-index:96;width:min(92vw,330px);background:var(--panel);border:1px solid var(--pink-soft);border-radius:16px;padding:14px 14px 12px;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  .share-chooser[hidden]{display:none}
+  @media(max-width:700px){ .share-chooser{bottom:calc(148px + env(safe-area-inset-bottom))} }
+  .share-chooser .sc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .share-chooser .sc-head b{font-size:15.5px}
+  .share-chooser .sc-close{background:none;border:none;color:var(--muted);font-size:22px;line-height:1;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;padding:0}
+  .share-chooser .sc-close:hover{color:var(--pink-strong);background:var(--wash)}
+  .share-chooser .sc-sub{margin:2px 0 10px;color:var(--muted);font-size:13.5px;font-weight:700}
+  .share-chooser .sc-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .share-chooser .sc-options button{background:var(--card);border:1px solid var(--pink-soft);color:var(--ink);border-radius:999px;padding:10px 12px;font-weight:900;font-size:14px;min-height:44px}
+  .share-chooser .sc-options button:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+  .share-chooser .sc-options button.sc-plain{grid-column:1/-1;background:none;color:var(--pink-strong)}
   .thead{color:var(--muted);font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:8px;margin-top:14px}
   .thead .r,.trow .r{text-align:right}
   .trow{width:100%;background:none;border:none;text-align:left;border-radius:9px;min-height:56px;padding-top:6px;padding-bottom:6px;cursor:pointer}
@@ -1065,6 +1080,17 @@
   </div>
 </div>
 <div class="share-toast" id="shareToast" role="status" aria-live="polite">Link copied ✓</div>
+<div class="share-chooser-backdrop" id="shareChooserBackdrop" hidden></div>
+<div class="share-chooser" id="trackShareChooser" role="dialog" aria-label="Choose where you are sharing this track link" hidden>
+  <div class="sc-head"><b>Share this track</b><button type="button" class="sc-close" id="shareChooserClose" aria-label="Close">×</button></div>
+  <p class="sc-sub">Where are you posting it?</p>
+  <div class="sc-options">
+    <button type="button" data-share-src="reddit">Reddit</button>
+    <button type="button" data-share-src="discord">Discord</button>
+    <button type="button" data-share-src="x">X</button>
+    <button type="button" class="sc-plain" data-share-src="">Plain link</button>
+  </div>
+</div>
 <nav class="tab-bar" id="tabBar" aria-label="Mobile">
   <button type="button" data-mtab="home" class="on"><span class="tic">⌂</span>Home</button>
   <button type="button" data-mtab="search"><span class="tic">⌕</span>Search</button>
@@ -1502,14 +1528,14 @@ function makeRow(s, i, list){
       e.stopPropagation();
       var btn = e.target.closest(".row-copy");
       var fullUrl = trackAudioUrl(s);
-      copyTextToClipboard(fullUrl, function(ok){
+      showTrackLinkChooser(fullUrl, function(ok, finalUrl){
         if(ok){
           btn.textContent = "Copied ✓";
           showShareToast("Audio link copied ✓");
           setTimeout(function(){ btn.textContent = "Copy"; }, 1800);
         } else {
           btn.textContent = "Copy";
-          showShareToast(fullUrl);
+          showShareToast(finalUrl);
         }
       });
       return;
@@ -1529,9 +1555,11 @@ function makeRow(s, i, list){
 }
 /* ================= Per-track share: /t/<track id> =================
    The stable track identifier is the catalog's numeric track id.
-   Share uses the phone share sheet (navigator.share) when the
-   device supports it; otherwise the link is copied and a toast
-   confirms it. */
+   Every copy/share of a track link first shows a small chooser
+   (Reddit / Discord / X / Plain link) — asked every time, never
+   remembered. Picking a place copies the /t/ link with that
+   place's utm_ tags; Plain link copies the clean link exactly
+   as before. Artist (/u/) links never pass through here. */
 var shareToastTimer = null;
 function showShareToast(msg){
   var t = $("shareToast"); if(!t) return;
@@ -1540,6 +1568,53 @@ function showShareToast(msg){
   shareToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
 function trackShareUrl(s){ return "https://nsfw.girlfriendasmr.com/t/" + s.id; }
+function taggedTrackUrl(base, src){
+  var clean = String(base || "").split("?")[0];
+  if(!src) return clean;
+  return clean + "?utm_source=" + src + "&utm_medium=social&utm_campaign=" + src;
+}
+var _chooserBase = null, _chooserDone = null;
+function hideTrackLinkChooser(){
+  var ch = $("trackShareChooser"), bd = $("shareChooserBackdrop");
+  if(ch) ch.hidden = true;
+  if(bd) bd.hidden = true;
+  _chooserBase = null; _chooserDone = null;
+}
+function showTrackLinkChooser(baseUrl, done){
+  var clean = String(baseUrl || "").split("?")[0];
+  /* Only track links (/t/<id>) get the chooser and tags. Anything
+     else is copied plain, exactly as before. */
+  if(clean.indexOf("/t/") === -1){
+    copyTextToClipboard(clean, function(ok){ if(done) done(ok, clean); });
+    return;
+  }
+  var ch = $("trackShareChooser"), bd = $("shareChooserBackdrop");
+  if(!ch || !bd){
+    copyTextToClipboard(clean, function(ok){ if(done) done(ok, clean); });
+    return;
+  }
+  _chooserBase = clean; _chooserDone = (typeof done === "function") ? done : null;
+  ch.hidden = false; bd.hidden = false;
+  var first = ch.querySelector("[data-share-src]");
+  if(first){ try{ first.focus({ preventScroll:true }); }catch(e){} }
+}
+(function wireTrackShareChooser(){
+  var ch = $("trackShareChooser"); if(!ch) return;
+  ch.querySelectorAll("[data-share-src]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var src = btn.getAttribute("data-share-src") || "";
+      var finalUrl = taggedTrackUrl(_chooserBase, src);
+      var done = _chooserDone;
+      hideTrackLinkChooser();
+      copyTextToClipboard(finalUrl, function(ok){ if(done) done(ok, finalUrl); });
+    });
+  });
+  var closeBtn = $("shareChooserClose");
+  if(closeBtn) closeBtn.addEventListener("click", hideTrackLinkChooser);
+  var bd = $("shareChooserBackdrop");
+  if(bd) bd.addEventListener("click", hideTrackLinkChooser);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") hideTrackLinkChooser(); });
+})();
 /* Each audio also has its own share page: /t/<track id> on the NSFW
    host. That page carries the track's own title, artist and portrait
    in its meta tags (so Reddit and other link previews show the track,
@@ -1568,17 +1643,32 @@ $("pArtistLink").addEventListener("click", function(e){
   e.preventDefault();
   if(this.dataset.artist) openArtist(this.dataset.artist);
 });
+/* Player-bar track link: tapping it copies the track link, so it
+   goes through the same source chooser as every other track copy.
+   Its visible text and clean href stay unchanged. */
+$("pAudioLink").addEventListener("click", function(e){
+  e.preventDefault();
+  var base = (typeof currentSong !== "undefined" && currentSong && currentSong.id != null) ? trackAudioUrl(currentSong) : (this.getAttribute("href") || "");
+  if(!base || base === "#") return;
+  showTrackLinkChooser(base, function(ok, finalUrl){ showShareToast(ok ? "Track link copied ✓" : finalUrl); });
+});
+/* Full-screen player track link: same chooser. The mini-player
+   opens this full player, so its track link is covered here too. */
+(function(){
+  var fal = $("fpAudioLink"); if(!fal) return;
+  fal.addEventListener("click", function(e){
+    e.preventDefault();
+    var base = (typeof currentSong !== "undefined" && currentSong && currentSong.id != null) ? trackAudioUrl(currentSong) : (this.getAttribute("href") || "");
+    if(!base || base === "#") return;
+    showTrackLinkChooser(base, function(ok, finalUrl){ showShareToast(ok ? "Track link copied ✓" : finalUrl); });
+  });
+})();
 function shareTrack(s){
-  var url = trackShareUrl(s);
-  if(navigator.share){
-    navigator.share({ title: s.title + " — " + s.artist, text: "Listen to \u201C" + s.title + "\u201D by " + s.artist + " on Girlfriend ASMR \u2661", url: url }).catch(function(){});
-  } else {
-    copyTextToClipboard(url, function(ok){ showShareToast(ok ? "Track link copied \u2713" : url); });
-  }
+  showTrackLinkChooser(trackShareUrl(s), function(ok, finalUrl){ showShareToast(ok ? "Track link copied ✓" : finalUrl); });
 }
-/* Sharing lives on the artist page (Share + Copy link there) and
-   in the playing track's row (Copy button beside the audio link) —
-   the player bar itself has no Share button. */
+/* Track sharing goes through the source chooser above (row Copy,
+   player-bar link, full-screen player link, shareTrack). Artist
+   page sharing (/u/<slug>) is separate and stays untagged. */
 /* Deep link: open artist + expand her list to the shared track,
    highlight its row, scroll it into view, and try to play it
    (if autoplay is blocked, the highlighted row is ready to tap). */
