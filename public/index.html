@@ -770,9 +770,9 @@
       </section>
 
       <section class="catalog-ui" aria-labelledby="quick-h" style="margin-top:8px">
-        <div class="sec-head"><h2 id="quick-h">Picked for you <span class="jp">おすすめ</span></h2></div>
-        <p class="fav-note">Jump back in — your companions and tonight&rsquo;s favourites, up top where they belong.</p>
-        <div class="quick" id="quick"></div>
+        <div class="sec-head"><h2 id="quick-h">New girls <span class="jp">新人</span></h2></div>
+        <p class="fav-note">Just added — Dec 7, 2026. Fresh voices, just landed. Tap a portrait for her page, tap ▶ to play her top track.</p>
+        <div class="shelf-row" id="newRow"></div>
         <div class="shelf" style="margin-top:18px"><div class="shelf-head"><h3>Favourites right now</h3><button class="see-all" type="button" data-seeall="popular">See all</button></div><div class="shelf-row" id="favRow"></div></div>
       </section>
 
@@ -2349,13 +2349,24 @@ function mixShelfLeads(list){
 resetLeadMix();
 /* Render every shelf up front, scoped to #shelves only. The shelves are
    the main browse UI, so they must be populated on load — and the
-   Favourites block in "Picked for you" also carries class="shelf" but
+   Favourites block in "New girls" also carries class="shelf" but
    has no data-shelf: observing/rendering it cleared the favourites row
    and threw, which aborted the whole lazy-load batch and left every
    real shelf empty. */
 document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
 /* Favourites row */
 (function(){ var row=$("favRow"); sortedStats("popular").slice(0,14).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
+/* New girls — latest added to the catalog.
+   Data-driven: only names live in this small list; portrait, age,
+   track count, tags and top track are looked up live from the
+   catalog (META.artists in /assets/lib-v3/meta.js) via
+   artistStats / makeShelfCard, so the artwork and counts shown
+   are always the real ones. When new artists are added to the
+   catalog later, prepend their names here (newest first) and
+   update the “Just added” date in the section markup above — the
+   names in this list are what show in the “New girls” section. */
+var LATEST_ARTISTS = ["LushinLace","Sybercreature","avasdesires","InfernalAethlwyn","MidnightTeaWitch","ribbvnsVA","MistressKatrix","erotikafromhell","chunkyxavocado"];
+(function(){ var row=$("newRow"); if(!row) return; LATEST_ARTISTS.forEach(function(name){ var st=artistStats(name); if(st.tracks>0) row.appendChild(makeShelfCard(st)); }); })();
 /* Browse-all: paged, lazy images. Layout switcher — 4 per row
    (default), 8 per row (smaller cards), or List (name rows, no
    portraits). The choice is kept in localStorage so it survives
@@ -2496,14 +2507,12 @@ $("searchInput").addEventListener("input", function(){ queueSearch(this.value, t
 $("titleSearchInput").addEventListener("input", function(){ queueSearch(this.value, false); });
 $("titleSearchClear").addEventListener("click", function(){ runSearch("", false); $("titleSearchInput").focus(); });
 
-/* ================= Girls UI — quick picks & themes ================= */
-var quick = $("quick"), themesEl = $("themes");
+/* ================= Girls UI — themes =================
+   The old quick-picks grid was replaced by the “New girls” shelf
+   above (populated from LATEST_ARTISTS), so this loop now only
+   builds Tonight's themes. */
+var themesEl = $("themes");
 GIRLS.forEach(function(g){
-  var q = document.createElement("button");
-  q.className = "quick-card"; q.type = "button";
-  q.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy"><b>' + g.name + ', ' + g.age + '<small>' + esc(g.theme) + '</small></b><span class="qp" aria-hidden="true">▶</span>';
-  q.addEventListener("click", function(){ selectGirl(g.id, true); });
-  quick.appendChild(q);
   var th = document.createElement("button");
   th.className = "theme"; th.type = "button";
   th.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy"><div><h3>' + esc(g.theme) + ' — with ' + g.name + ', ' + g.age + '</h3><p>' + esc(g.themeDesc) + '</p></div><span class="go">›</span>';
