@@ -444,6 +444,11 @@
   .card-play:hover{background:var(--pink-strong)}
   .card-play.is-playing{background:var(--pink-strong)}
   .shelf-card .card-play{width:38px;height:38px;font-size:14px}
+  /* “New girls” only: pink NEW badge over the portrait’s top corner
+     and the added-date line under the track count. Added by
+     makeShelfCard only when an added date is passed in. */
+  .new-badge{position:absolute;top:8px;left:2px;z-index:2;background:var(--pink);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.09em;padding:3px 8px;border-radius:999px;box-shadow:0 4px 10px rgba(120,40,66,.45)}
+  .shelf-card .added{display:block;margin-top:3px;color:var(--pink-strong);font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* Browse-all view switcher: 4 per row / 8 per row / List */
   .browse-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:5px}
   .browse-tools .sec-note{margin:0}
@@ -515,6 +520,19 @@
   .title-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:15px;min-width:0}
   .title-search input::placeholder{color:var(--faint)}
   .title-search button{background:none;border:none;color:var(--pink-strong);font-weight:800;font-size:13px;padding:6px 4px;display:none}
+  /* Split search — two boxes, one job each. A pill tab switcher
+     picks Artists (names only, portrait-card results) or
+     Titles & tags (track results). Used in the topbar on
+     desktop/tablet and in the mobile Search view. */
+  .search-group{flex:1 1 auto;max-width:560px;min-width:200px;display:flex;flex-direction:column;gap:6px}
+  .search-tabs{display:inline-flex;gap:2px;background:var(--field);border:1px solid var(--field-line);border-radius:999px;padding:3px;align-self:flex-start}
+  .search-tabs button{background:none;border:none;color:var(--muted);font:inherit;font-weight:800;font-size:12.5px;border-radius:999px;padding:6px 13px;min-height:32px;white-space:nowrap;cursor:pointer}
+  .search-tabs button:hover{color:var(--pink-strong)}
+  .search-tabs button.on{background:var(--pink);color:#fff}
+  .topbar .search-group .search{max-width:none;width:100%}
+  .search[hidden]{display:none}
+  #searchView .search-tabs{margin-top:16px}
+  .artist-results-grid{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
 
   @media(max-width:1020px){ .quick{grid-template-columns:repeat(2,1fr)} }
   @media(max-width:900px){
@@ -723,7 +741,14 @@
   <!-- ============ MAIN ============ -->
   <div class="main" id="top">
     <div class="topbar catalog-ui">
-      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles, artists, tags…" aria-label="Search by track title, artist and tags"></label>
+      <div class="search-group">
+        <div class="search-tabs" role="group" aria-label="Choose what to search">
+          <button type="button" id="tabSearchArtists" class="on" aria-pressed="true">Artists</button>
+          <button type="button" id="tabSearchTracks" aria-pressed="false">Titles &amp; tags</button>
+        </div>
+        <label class="search" id="artistSearchBox"><span>♡</span><input id="artistSearchInput" type="search" placeholder="Search artists — names only…" aria-label="Search artists by name only"></label>
+        <label class="search" id="trackSearchBox" hidden><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles &amp; tags…" aria-label="Search tracks by title and tags"></label>
+      </div>
       <button class="pill-btn" id="tagToggle" type="button">🏷 Tags <span id="tagBadge"></span></button>
       <button class="pill-btn" id="moreFiltersBtn" type="button" aria-expanded="false" aria-controls="moreFiltersPanel">More filters ▾</button>
       <label style="display:flex;align-items:center;gap:6px"><span style="font-size:12px;color:var(--muted);font-weight:800">SORT</span><select id="sortSelect" class="sort-select" aria-label="Sort artists"><option value="popular">Most popular</option><option value="tracks">Most tracks</option><option value="plays">Most played</option><option value="az">A–Z</option></select></label>
@@ -763,6 +788,12 @@
     </header>
 
     <div class="content">
+      <section class="catalog-ui" id="artistResults" hidden aria-labelledby="artistResults-h">
+        <div class="sec-head"><h2 id="artistResults-h">Artists</h2><button class="see-all" type="button" id="artistResultsClear">Clear ✕</button></div>
+        <p class="sec-note" id="artistResultsNote"></p>
+        <div class="artist-results-grid" id="artistResultsGrid"></div>
+      </section>
+
       <section class="nsfw-cta sfw-only" aria-labelledby="cta-h">
         <h2 id="cta-h">Looking for the artists? <span class="jp">アーティスト</span></h2>
         <p>The full Girlfriend ASMR library — every artist, every track — now lives on our adults-only sister site. This main site keeps the gentle side: the guides, the stories and the blog.</p>
@@ -797,7 +828,7 @@
 
       <section class="catalog-ui" aria-labelledby="tracks-h">
         <div class="sec-head"><h2 id="tracks-h">Tracks <span class="jp">トラック</span></h2></div>
-        <p class="sec-note">Use the slim bar at the very top to search by title or filter by tags — it stays with you as you scroll.</p>
+        <p class="sec-note">Use the two searches at the very top — Artists finds a girl by name only, Titles &amp; tags finds tracks. They stay with you as you scroll.</p>
         <div class="track-head">
           <img id="thArt" src="/assets/f3-angelfaceva.webp" alt="">
           <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,917 artists</p></div>
@@ -1001,11 +1032,15 @@
         <div>
           <div class="kicker">Search <span>さがす</span></div>
           <h1>Search</h1>
-          <p class="hero-sub">Find a track by title, girl, or tag — try “sleepy girlfriend” or “good boy”.</p>
+          <p class="hero-sub">Two ways to search — Artists finds a girl by name only, Titles &amp; tags finds tracks. Try “sleepy girlfriend” or “good boy”.</p>
         </div>
       </header>
       <div class="content">
-        <label class="m-search-wrap"><span>⌕</span><input id="mSearchInput" type="search" placeholder="Search titles, artists, tags…" aria-label="Search by track title, artist and tags"></label>
+        <div class="search-tabs" role="group" aria-label="Choose what to search">
+          <button type="button" id="mTabArtists" class="on" aria-pressed="true">Artists</button>
+          <button type="button" id="mTabTracks" aria-pressed="false">Titles &amp; tags</button>
+        </div>
+        <label class="m-search-wrap"><span>⌕</span><input id="mSearchInput" type="search" placeholder="Search artists — names only…" aria-label="Search artists by name only"></label>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
         <div id="mSearchRows"></div>
       </div>
@@ -2286,10 +2321,10 @@ function toggleArtistPlay(st){
 }
 audio.addEventListener("play", refreshCardPlays);
 audio.addEventListener("pause", refreshCardPlays);
-function makeShelfCard(st){
+function makeShelfCard(st, added){
   var c=document.createElement("a"); c.className="shelf-card"; c.href=artistHref(st.name);
   var tag0 = IS_NSFW ? st.tags[0] : st.tags.filter(function(t){ return !EXPLICIT_TAG_SET[t]; })[0];
-  c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async"><span class="card-play" aria-hidden="true">▶</span></span><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(tag0?esc(tag0):'ASMR')+'</small>';
+  c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async">'+(added?'<span class="new-badge">NEW</span>':'')+'<span class="card-play" aria-hidden="true">▶</span></span><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(tag0?esc(tag0):'ASMR')+'</small>'+(added?'<span class="added">Added '+esc(added)+'</span>':'');
   var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
   c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
   return c;
@@ -2357,16 +2392,28 @@ document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
 /* Favourites row */
 (function(){ var row=$("favRow"); sortedStats("popular").slice(0,14).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
 /* New girls — latest added to the catalog.
-   Data-driven: only names live in this small list; portrait, age,
-   track count, tags and top track are looked up live from the
-   catalog (META.artists in /assets/lib-v3/meta.js) via
-   artistStats / makeShelfCard, so the artwork and counts shown
-   are always the real ones. When new artists are added to the
-   catalog later, prepend their names here (newest first) and
-   update the “Just added” date in the section markup above — the
-   names in this list are what show in the “New girls” section. */
-var LATEST_ARTISTS = ["LushinLace","Sybercreature","avasdesires","InfernalAethlwyn","MidnightTeaWitch","ribbvnsVA","MistressKatrix","erotikafromhell","chunkyxavocado"];
-(function(){ var row=$("newRow"); if(!row) return; LATEST_ARTISTS.forEach(function(name){ var st=artistStats(name); if(st.tracks>0) row.appendChild(makeShelfCard(st)); }); })();
+   Data-driven: only names and added dates live in this small
+   list; portrait, age, track count, tags and top track are
+   looked up live from the catalog (META.artists in
+   /assets/lib-v3/meta.js) via artistStats / makeShelfCard, so
+   the artwork and counts shown are always the real ones. Each
+   entry’s “added” date drives the NEW badge and “Added …” line
+   on her card in this section only. When new artists are added
+   to the catalog later, prepend an entry here (newest first,
+   with her own added date) and update the “Just added” date in
+   the section markup above. */
+var LATEST_ARTISTS = [
+  {name:"LushinLace", added:"Dec 7, 2026"},
+  {name:"Sybercreature", added:"Dec 7, 2026"},
+  {name:"avasdesires", added:"Dec 7, 2026"},
+  {name:"InfernalAethlwyn", added:"Dec 7, 2026"},
+  {name:"MidnightTeaWitch", added:"Dec 7, 2026"},
+  {name:"ribbvnsVA", added:"Dec 7, 2026"},
+  {name:"MistressKatrix", added:"Dec 7, 2026"},
+  {name:"erotikafromhell", added:"Dec 7, 2026"},
+  {name:"chunkyxavocado", added:"Dec 7, 2026"}
+];
+(function(){ var row=$("newRow"); if(!row) return; LATEST_ARTISTS.forEach(function(entry){ var st=artistStats(entry.name); if(st.tracks>0) row.appendChild(makeShelfCard(st, entry.added)); }); })();
 /* Browse-all: paged, lazy images. Layout switcher — 4 per row
    (default), 8 per row (smaller cards), or List (name rows, no
    portraits). The choice is kept in localStorage so it survives
@@ -2435,12 +2482,17 @@ $("moreFiltersBtn").addEventListener("click",function(){
   var panel=$("moreFiltersPanel"); var open=panel.hidden; panel.hidden=!open; this.setAttribute("aria-expanded",open); this.textContent=open?"More filters ▴":"More filters ▾";
 });
 
-/* ================= Search — by title first, then artist & tags =================
-   Titles are searched word-by-word (order doesn't matter, punctuation
-   and curly apostrophes are ignored), so "girlfriend sleepy" finds
-   "Your sleepy girlfriend rides your cock". Best title matches rank
-   first, then artist matches, then tag matches; ties break by plays.
-   Searching scrolls straight to the Tracks list so results are visible. */
+/* ================= Split search — Artists / Titles & tags =================
+   Two separate searches, switched by the tabs in the topbar (and in
+   the mobile Search view):
+   • Artists — names ONLY. Results are artist portrait cards in the
+     “Artists matching …” section (runArtistSearch below); no tracks.
+   • Titles & tags — track titles and tags together, never artist
+     names. Titles are searched word-by-word (order doesn't matter,
+     punctuation and curly apostrophes are ignored), so "girlfriend
+     sleepy" finds "Your sleepy girlfriend rides your cock". Best
+     title matches rank first, then tag matches; ties break by
+     plays. Searching scrolls straight to the Tracks list. */
 function normSearch(s){
   return String(s || "").toLowerCase()
     .replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
@@ -2448,10 +2500,11 @@ function normSearch(s){
     .replace(/\s+/g, " ").trim();
 }
 function searchScore(s, qNorm, words){
+  /* Titles & tags ONLY — the artist name is deliberately not part
+     of the haystack; finding a girl by name is the Artists search. */
   var title = normSearch(s.title);
-  var artist = normSearch(s.artist);
   var tags = (s.tags || []).concat(titleTagsFor(s)).map(normSearch).join(" ");
-  var hay = title + " " + artist + " " + tags;
+  var hay = title + " " + tags;
   for(var i = 0; i < words.length; i++){ if(hay.indexOf(words[i]) === -1) return -1; }
   if(title === qNorm) return 100;
   if(title.indexOf(qNorm) === 0) return 85;
@@ -2459,7 +2512,6 @@ function searchScore(s, qNorm, words){
   var inTitle = words.filter(function(w){ return title.indexOf(w) > -1; }).length;
   if(inTitle === words.length) return 55;
   if(inTitle > 0) return 30 + inTitle;
-  if(artist.indexOf(qNorm) > -1) return 20;
   return 10;
 }
 var searchTimer = null;
@@ -2490,8 +2542,9 @@ function runSearch(raw, scroll){
   scored.sort(function(a,b){ return b.sc - a.sc || playsNum(b.s.plays) - playsNum(a.s.plays); });
   var hits = scored.map(function(x){ return x.s; });
   var titleCount = scored.filter(function(x){ return x.byTitle; }).length;
+  var arSec = $("artistResults"); if(arSec) arSec.hidden = true;
   setView(hits, "Results for “" + q + "”",
-    hits.length.toLocaleString() + " tracks match — " + titleCount.toLocaleString() + " by title" + (hits.length - titleCount > 0 ? ", " + (hits.length - titleCount).toLocaleString() + " by artist / tag" : ""),
+    hits.length.toLocaleString() + " tracks match — " + titleCount.toLocaleString() + " by title" + (hits.length - titleCount > 0 ? ", " + (hits.length - titleCount).toLocaleString() + " by tag" : ""),
     "/assets/hero3.webp");
   highlightLib(null);
   if(scroll){
@@ -2506,6 +2559,60 @@ function queueSearch(raw, scroll){
 $("searchInput").addEventListener("input", function(){ queueSearch(this.value, true); });
 $("titleSearchInput").addEventListener("input", function(){ queueSearch(this.value, false); });
 $("titleSearchClear").addEventListener("click", function(){ runSearch("", false); $("titleSearchInput").focus(); });
+
+/* ================= Artists search — names only =================
+   Matches artist names (every typed word must appear in the name),
+   ranked exact → starts-with → contains, then by popularity.
+   Results are portrait cards only — no tracks, no tags. */
+var artistSearchTimer = null;
+function runArtistSearch(raw, scroll){
+  var q = String(raw || "").trim();
+  var sec = $("artistResults"); if(!sec) return;
+  if(!q){ sec.hidden = true; $("artistResultsGrid").innerHTML = ""; return; }
+  showHome();
+  var qNorm = normSearch(q), words = qNorm.split(" ").filter(Boolean);
+  var scored = [];
+  ALL_STATS.forEach(function(st){
+    var n = normSearch(st.name);
+    for(var i = 0; i < words.length; i++){ if(n.indexOf(words[i]) === -1) return; }
+    var sc = n === qNorm ? 100 : (n.indexOf(qNorm) === 0 ? 80 : (n.indexOf(qNorm) > -1 ? 60 : 40));
+    scored.push({ st: st, sc: sc });
+  });
+  scored.sort(function(a, b){ return b.sc - a.sc || b.st.plays - a.st.plays || b.st.tracks - a.st.tracks; });
+  var hits = scored.slice(0, 24);
+  $("artistResults-h").textContent = "Artists matching “" + q + "”";
+  $("artistResultsNote").textContent = hits.length
+    ? scored.length.toLocaleString() + (scored.length === 1 ? " artist" : " artists") + " match — names only. Tap a portrait for her page, tap ▶ to play her top track."
+    : "No artists match that name — try the Titles & tags search to find tracks instead.";
+  var grid = $("artistResultsGrid"); grid.innerHTML = "";
+  hits.forEach(function(x){ grid.appendChild(makeShelfCard(x.st)); });
+  sec.hidden = false;
+  if(scroll) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function queueArtistSearch(raw){
+  clearTimeout(artistSearchTimer);
+  artistSearchTimer = setTimeout(function(){ runArtistSearch(raw, true); }, 220);
+}
+$("artistSearchInput").addEventListener("input", function(){ queueArtistSearch(this.value); });
+$("artistResultsClear").addEventListener("click", function(){
+  $("artistSearchInput").value = ""; runArtistSearch("", false); $("artistSearchInput").focus();
+});
+/* Tab switcher — one box visible at a time, each keeps its own
+   text; switching back to Artists re-shows its results. */
+function setSearchMode(mode, focus){
+  var isA = mode === "artists";
+  $("tabSearchArtists").classList.toggle("on", isA);
+  $("tabSearchArtists").setAttribute("aria-pressed", isA ? "true" : "false");
+  $("tabSearchTracks").classList.toggle("on", !isA);
+  $("tabSearchTracks").setAttribute("aria-pressed", !isA ? "true" : "false");
+  $("artistSearchBox").hidden = !isA;
+  $("trackSearchBox").hidden = isA;
+  if(!isA){ var sec = $("artistResults"); if(sec) sec.hidden = true; }
+  else if(($("artistSearchInput").value || "").trim()) runArtistSearch($("artistSearchInput").value, false);
+  if(focus){ var inp = $(isA ? "artistSearchInput" : "searchInput"); if(inp) inp.focus(); }
+}
+$("tabSearchArtists").addEventListener("click", function(){ setSearchMode("artists", true); });
+$("tabSearchTracks").addEventListener("click", function(){ setSearchMode("tracks", true); });
 
 /* ================= Girls UI — themes =================
    The old quick-picks grid was replaced by the “New girls” shelf
@@ -2764,9 +2871,31 @@ applyArtistRoute();
     sortedStats("popular").slice(0, 12).forEach(function(st){ topWrap.appendChild(makeLibRow(st.name)); });
   }
   var mTimer = null;
+  var mSearchMode = "artists";
   function renderMSearch(){
     var wrap = $("mSearchRows"); if(!wrap) return;
     var q = ($("mSearchInput").value || "").trim();
+    var th = searchView.querySelector(".thead"); if(th) th.style.display = mSearchMode === "artists" ? "none" : "";
+    if(mSearchMode === "artists"){
+      /* Artists — names only, portrait rows, tap for her page. */
+      wrap.innerHTML = "";
+      var list;
+      if(!q){ list = sortedStats("popular").slice(0, 12); }
+      else {
+        var qN = normSearch(q), ws = qN.split(" ").filter(Boolean), scoredA = [];
+        ALL_STATS.forEach(function(st){
+          var n = normSearch(st.name);
+          for(var i = 0; i < ws.length; i++){ if(n.indexOf(ws[i]) === -1) return; }
+          var scv = n === qN ? 100 : (n.indexOf(qN) === 0 ? 80 : (n.indexOf(qN) > -1 ? 60 : 40));
+          scoredA.push({ st: st, sc: scv });
+        });
+        scoredA.sort(function(a, b){ return b.sc - a.sc || b.st.plays - a.st.plays; });
+        list = scoredA.slice(0, 30).map(function(x){ return x.st; });
+      }
+      if(!list.length) wrap.innerHTML = '<p class="empty-note">No artists match that name \u2014 try the Titles & tags search.</p>';
+      list.forEach(function(st){ wrap.appendChild(makeLibRow(st.name)); });
+      return;
+    }
     if(!q){
       var pop = META.popular.filter(trackOnSide).slice(0, 20);
       wrap.innerHTML = "";
@@ -2807,6 +2936,23 @@ applyArtistRoute();
   $("mSearchInput").addEventListener("input", function(){
     clearTimeout(mTimer); mTimer = setTimeout(renderMSearch, 200);
   });
+  function setMSearchMode(mode){
+    mSearchMode = mode;
+    var isA = mode === "artists";
+    $("mTabArtists").classList.toggle("on", isA);
+    $("mTabArtists").setAttribute("aria-pressed", isA ? "true" : "false");
+    $("mTabTracks").classList.toggle("on", !isA);
+    $("mTabTracks").setAttribute("aria-pressed", !isA ? "true" : "false");
+    var inp = $("mSearchInput");
+    inp.placeholder = isA ? "Search artists \u2014 names only\u2026" : "Search titles & tags\u2026";
+    inp.setAttribute("aria-label", isA ? "Search artists by name only" : "Search tracks by title and tags");
+    var ic = inp.parentElement ? inp.parentElement.querySelector("span") : null;
+    if(ic) ic.textContent = isA ? "\u2661" : "\u2315";
+    renderMSearch();
+    inp.focus({ preventScroll: true });
+  }
+  $("mTabArtists").addEventListener("click", function(){ setMSearchMode("artists"); });
+  $("mTabTracks").addEventListener("click", function(){ setMSearchMode("tracks"); });
   /* Mini + full player: mirror the desktop player, reuse its controls */
   function syncMobilePlayer(){
     var mini = $("miniPlayer"); if(!mini) return;
