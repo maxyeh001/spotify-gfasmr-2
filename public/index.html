@@ -743,11 +743,11 @@
     <div class="topbar catalog-ui">
       <div class="search-group">
         <div class="search-tabs" role="group" aria-label="Choose what to search">
-          <button type="button" id="tabSearchArtists" class="on" aria-pressed="true">Artists</button>
-          <button type="button" id="tabSearchTracks" aria-pressed="false">Titles &amp; tags</button>
+          <button type="button" id="tabSearchTracks" class="on" aria-pressed="true">Titles &amp; tags</button>
+          <button type="button" id="tabSearchArtists" aria-pressed="false">Artists</button>
         </div>
-        <label class="search" id="artistSearchBox"><span>♡</span><input id="artistSearchInput" type="search" placeholder="Search artists — names only…" aria-label="Search artists by name only"></label>
-        <label class="search" id="trackSearchBox" hidden><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles &amp; tags…" aria-label="Search tracks by title and tags"></label>
+        <label class="search" id="trackSearchBox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles &amp; tags…" aria-label="Search tracks by title and tags"></label>
+        <label class="search" id="artistSearchBox" hidden><span>♡</span><input id="artistSearchInput" type="search" placeholder="Search artists — names only…" aria-label="Search artists by name only"></label>
       </div>
       <button class="pill-btn" id="tagToggle" type="button">🏷 Tags <span id="tagBadge"></span></button>
       <button class="pill-btn" id="moreFiltersBtn" type="button" aria-expanded="false" aria-controls="moreFiltersPanel">More filters ▾</button>
@@ -1037,10 +1037,10 @@
       </header>
       <div class="content">
         <div class="search-tabs" role="group" aria-label="Choose what to search">
-          <button type="button" id="mTabArtists" class="on" aria-pressed="true">Artists</button>
-          <button type="button" id="mTabTracks" aria-pressed="false">Titles &amp; tags</button>
+          <button type="button" id="mTabTracks" class="on" aria-pressed="true">Titles &amp; tags</button>
+          <button type="button" id="mTabArtists" aria-pressed="false">Artists</button>
         </div>
-        <label class="m-search-wrap"><span>⌕</span><input id="mSearchInput" type="search" placeholder="Search artists — names only…" aria-label="Search artists by name only"></label>
+        <label class="m-search-wrap"><span>⌕</span><input id="mSearchInput" type="search" placeholder="Search titles &amp; tags…" aria-label="Search tracks by title and tags"></label>
         <div class="thead" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="r plays-h">Plays</span><span class="r">Time</span><span></span></div>
         <div id="mSearchRows"></div>
       </div>
@@ -2874,7 +2874,7 @@ applyArtistRoute();
     sortedStats("popular").slice(0, 12).forEach(function(st){ topWrap.appendChild(makeLibRow(st.name)); });
   }
   var mTimer = null;
-  var mSearchMode = "artists";
+  var mSearchMode = "tracks";
   function renderMSearch(){
     var wrap = $("mSearchRows"); if(!wrap) return;
     var q = ($("mSearchInput").value || "").trim();
