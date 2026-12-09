@@ -712,9 +712,17 @@
     .m-search-wrap input::placeholder{color:var(--faint)}
     .lib-rows{margin-top:12px;display:flex;flex-direction:column}
   }
+  /* Cross-site link bar — slim pink bar at the very top linking to the male version */
+  .crosslink-bar{position:relative;z-index:70;background:var(--pink);color:#fff;text-align:center;padding:9px 16px;font-size:14px;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+  .crosslink-bar span{font-weight:700;opacity:.95}
+  .crosslink-bar a{color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;white-space:nowrap}
+  .crosslink-bar a:hover{color:#ffe4ec;text-decoration-thickness:2px}
+  .crosslink-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+  @media(max-width:560px){.crosslink-bar{font-size:13.5px;padding:8px 12px}}
 </style>
 </head>
 <body>
+<div class="crosslink-bar" role="navigation" aria-label="Switch to Boyfriend ASMR"><span>Looking for the male version?</span> <a href="https://www.boyfriendasmr.com/">Boyfriend ASMR →</a></div>
 <div class="petals" aria-hidden="true" id="petals"></div>
 
 <div class="app">
