@@ -132,6 +132,13 @@ function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog, e
   const aboutFragment =
     track.tags && track.tags.length ? ` (${track.tags.join(', ')})` : '';
   const titleText = `${track.title} — ${slug}${tagsBracket ? ' ' + tagsBracket : ''} | Girlfriend ASMR`;
+  // SEO, Dec 11 2026: tracks with under 100 plays have no search demand
+  // (verification audios, near-zero plays) and Google was leaving hundreds
+  // of low-play track pages crawled-but-not-indexed. Noindex them so Google
+  // focuses on artist pages and top tracks. "follow" keeps link equity
+  // flowing, and this is reversible — raise the threshold later if needed.
+  // Artist pages are NOT touched: audited Dec 11, all 1,121 have 133–211
+  // word intros and real plays, even the smallest ones.
   const shortDesc = `Listen to \u201c${track.title}\u201d by ${slug}${aboutFragment} \u2014 girlfriend ASMR audio with ${playsFmt} plays on Girlfriend ASMR. Free, adults only (18+).`;
   const longDesc = `\u201c${track.title}\u201d is an explicit adult girlfriend ASMR recording by ${slug}, played ${playsFmt} times on Girlfriend ASMR \u2014 the #${fmt(siteRank)} most-played track on the site.${aboutLine ? ' ' + aboutLine : ''} ${slug} has ${fmt(artistTracks)} tracks and ${fmt(artistPlays)} plays in total, and this is her #${fmt(artistRank)} most-played recording. Open it in the full Girlfriend ASMR player to listen free \u2014 no sign-up, adults only (18+).`;
   // UTM tags on the incoming link (e.g. ?utm_source=reddit&utm_campaign=...)
@@ -179,7 +186,7 @@ function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog, e
 <meta name="rating" content="adult" />
 <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
 <meta name="description" content="${esc(shortDesc)}" />
-<link rel="canonical" href="${pageUrl}" />
+${plays < 100 ? '<meta name="robots" content="noindex, follow" />\n' : ''}<link rel="canonical" href="${pageUrl}" />
 <meta property="og:title" content="${esc(titleText)}" />
 <meta property="og:description" content="${esc(shortDesc)}" />
 <meta property="og:type" content="music.song" />
