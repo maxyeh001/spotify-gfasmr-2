@@ -736,6 +736,7 @@
         <a href="#tracks-h" class="catalog-ui"><span class="ic">♪</span> Tracks</a>
         <a href="#" id="navTags" class="catalog-ui"><span class="ic">#</span> Tags</a>
         <a href="/assets/blog/index.html" id="navBlog"><span class="ic">✎</span> Blog</a>
+        <a href="/about" id="navAbout"><span class="ic">ⓘ</span> About</a>
         <a href="https://mommy.girlfriendasmr.com/" class="sfw-only"><span class="ic">♥</span> Artists (18+)</a>
         <a href="#themes-h" class="catalog-ui"><span class="ic">☰</span> Tonight's themes</a>
       </nav>
@@ -949,7 +950,7 @@
         </nav>
       </section>
 
-      <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span>
+      <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span><br><a href="/about">About Girlfriend ASMR</a> · <a href="/blog">Blog</a> · <a href="https://www.boyfriendasmr.com/">Boyfriend ASMR</a>
         <div class="visits-counter" id="visitsCounter">
           <span class="visits-label">🌸 Site visits</span>
           <img id="visitsBadge" src="https://api.visitorbadge.io/api/visitors?path=girlfriendasmr.com&amp;label=VISITS&amp;countColor=%23dd8aa6&amp;labelColor=%233a1e2d&amp;style=flat" alt="Total site visits" loading="lazy">
@@ -2223,7 +2224,7 @@ $("avShareBtn").addEventListener("click", function(){
   }
 });
 $("avMore").addEventListener("click", function(){ avLimit = avList.length; renderAvTracks(); });
-document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags" || a.id === "navBlog") return; a.addEventListener("click", function(){ showHome(); }); });
+document.querySelectorAll(".nav a").forEach(function(a){ if(a.id === "navTags" || a.id === "navBlog" || a.id === "navAbout") return; a.addEventListener("click", function(){ showHome(); }); });
 function highlightLib(name){
   document.querySelectorAll(".lib-item").forEach(function(b){ b.classList.toggle("active", b.dataset.artist === name); });
   document.querySelectorAll(".artist-card").forEach(function(c){ c.style.outline = c.dataset.artist === name ? "2px solid var(--pink)" : ""; });

@@ -39,6 +39,7 @@ const nextConfig = {
         // Blog: real separate pages at /blog and /blog/<post-slug>.
         { source: "/blog", destination: "/assets/blog/index.html" },
         { source: "/blog/:slug", destination: "/assets/blog/:slug.html" },
+        { source: "/about", destination: "/assets/about.html" },
       ],
     };
   },
