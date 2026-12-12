@@ -245,6 +245,7 @@ ${tagsBracket ? `\n<p class="tags">${esc(tagsBracket)}</p>` : ''}
 ${aboutLine ? `<p class="about">${esc(aboutLine)}</p>\n` : ''}<p class="desc">${esc(longDesc)}</p>
 <h2>Listen</h2><audio controls preload="none" src="${esc(audioSrc)}"></audio><p class="note">${esc(track.title)} — ${esc(slug)}</p>
 <a class="cta" href="${playerUrl}">▶ Open in the full player</a>
+<p class="note">More from ${esc(slug)}: <a href="${SITE}/u/${esc(slug)}">All ${fmt(artistTracks)} tracks by ${esc(slug)}</a> — plus <a href="/blog/girlfriend-asmr-for-sleep">girlfriend ASMR for sleep</a>.</p>
 <p class="note">Opening this track in the full Girlfriend ASMR player… If it does not open, tap the button above.</p>
 <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡</footer>
 </div></div>
