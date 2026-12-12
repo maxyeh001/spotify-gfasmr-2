@@ -735,7 +735,7 @@
         <a href="#asmr-h" class="catalog-ui"><span class="ic">♡</span> ASMR girls</a>
         <a href="#tracks-h" class="catalog-ui"><span class="ic">♪</span> Tracks</a>
         <a href="#" id="navTags" class="catalog-ui"><span class="ic">#</span> Tags</a>
-        <a href="/assets/blog/index.html" id="navBlog"><span class="ic">✎</span> Blog</a>
+        <a href="/blog" id="navBlog"><span class="ic">✎</span> Blog</a>
         <a href="/about" id="navAbout"><span class="ic">ⓘ</span> About</a>
         <a href="https://mommy.girlfriendasmr.com/" class="sfw-only"><span class="ic">♥</span> Artists (18+)</a>
         <a href="#themes-h" class="catalog-ui"><span class="ic">☰</span> Tonight's themes</a>
@@ -855,7 +855,7 @@
       </section>
 
       <section aria-labelledby="blog-teaser-h" class="sfw-only">
-        <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><a class="show-all-link" href="/assets/blog/index.html" id="blogTeaserAll" style="text-decoration:none">All posts →</a></div>
+        <div class="sec-head"><h2 id="blog-teaser-h">From the blog <span class="jp">ブログ</span></h2><a class="show-all-link" href="/blog" id="blogTeaserAll" style="text-decoration:none">All posts →</a></div>
         <p class="sec-note">News, updates, and notes from the café.</p>
         <div id="blogTeaser"></div>
       </section>
@@ -865,7 +865,7 @@
         <div class="seo-copy">
           <p><strong>Girlfriend ASMR</strong> is a style of audio roleplay where a voice artist plays the part of a caring girlfriend — welcoming you home, comforting you after a hard day, cuddling you to sleep, or just keeping you company in a soft, close whisper. It sits inside the wider ASMR world of whispering, personal attention and gentle sounds, but the focus is the relationship: one voice, talking to <em>you</em>, like she means it.</p>
           <p>Girlfriend ASMR is a free library of that audio: real recordings by the artists themselves, organised by mood instead of one endless feed. The artists and their full track lists live on our adults-only sister site, <a href="https://mommy.girlfriendasmr.com/">mommy.girlfriendasmr.com</a> — every artist there has her own page with her recordings, her most-played audios and girls like her. This main site keeps the gentle side: guides like this one, the mood hubs below, and the blog. No sign-up, no paywall.</p>
-          <p>New to the community shorthand? Tags like <strong>F4A</strong> (female voice, for any listener), <strong>F4M</strong> and <strong>F4F</strong> simply say who is speaking and who the audio is made for. Our blog explains them all in <a href="/assets/blog/what-do-f4a-f4m-f4f-mean.html">What do F4A, F4M and F4F mean?</a>, and <a href="/assets/blog/what-is-girlfriend-asmr.html">What is girlfriend ASMR?</a> goes deeper into how the genre works and how to find your first favourite voice.</p>
+          <p>New to the community shorthand? Tags like <strong>F4A</strong> (female voice, for any listener), <strong>F4M</strong> and <strong>F4F</strong> simply say who is speaking and who the audio is made for. Our blog explains them all in <a href="/blog/what-do-f4a-f4m-f4f-mean">What do F4A, F4M and F4F mean?</a>, and <a href="/blog/what-is-girlfriend-asmr">What is girlfriend ASMR?</a> goes deeper into how the genre works and how to find your first favourite voice.</p>
         </div>
       </section>
 
@@ -875,7 +875,7 @@
         <div class="hub-grid">
           <div class="hub-card">
             <h3>Girlfriend ASMR for sleep <span class="jp">おやすみ</span></h3>
-            <p>Sleep-aid audios are the slow end of the library: soft whispering, unhurried pacing, and a voice that stays close while you drift off. Listeners use them as a wind-down ritual — lights off, volume low, one long gentle track instead of scrolling. If your mind races at night, start with a sleep-aid artist and let her do the talking until you stop listening. Our guide <a href="/assets/blog/girlfriend-asmr-for-sleep.html">Girlfriend ASMR for sleep</a> explains how to choose.</p>
+            <p>Sleep-aid audios are the slow end of the library: soft whispering, unhurried pacing, and a voice that stays close while you drift off. Listeners use them as a wind-down ritual — lights off, volume low, one long gentle track instead of scrolling. If your mind races at night, start with a sleep-aid artist and let her do the talking until you stop listening. Our guide <a href="/blog/girlfriend-asmr-for-sleep">Girlfriend ASMR for sleep</a> explains how to choose.</p>
             <p class="hub-links">Start with: <a href="https://mommy.girlfriendasmr.com/u/kinkyshibby">kinkyshibby</a> · <a href="https://mommy.girlfriendasmr.com/u/lurkydip">lurkydip</a> · <a href="https://mommy.girlfriendasmr.com/u/sassmastah77">sassmastah77</a> · <a href="https://mommy.girlfriendasmr.com/u/pompompuppy">pompompuppy</a></p>
           </div>
           <div class="hub-card">
@@ -2739,7 +2739,7 @@ function blogCardHTML(p){
   if(teaser && BLOG_POSTS.length){
     var t = document.createElement("a");
     t.className = "blog-card blog-teaser";
-    t.href = "/assets/blog/" + BLOG_POSTS[0].id + ".html";
+    t.href = "/blog/" + BLOG_POSTS[0].id;
     t.innerHTML = blogCardHTML(BLOG_POSTS[0]);
     teaser.appendChild(t);
   }
