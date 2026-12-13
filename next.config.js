@@ -2,6 +2,14 @@
 const nextConfig = {
   async redirects() {
     return [
+      // #28 (Dec 13, 2026): duplicate URLs -> canonical. Internal files keep
+      // their names; only the public duplicate paths redirect.
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/blog/index.html", destination: "/blog", permanent: true },
+      { source: "/blog/:slug.html", destination: "/blog/:slug", permanent: true },
+      { source: "/assets/blog/index.html", destination: "/blog", permanent: true },
+      { source: "/assets/blog/:slug.html", destination: "/blog/:slug", permanent: true },
+      { source: "/assets/about.html", destination: "/about", permanent: true },
       // Artist pages moved to the adult side: old main-host /u/ URLs go there.
       { source: "/u/:slug", has: [{ type: "host", value: "(www\\.)?girlfriendasmr\\.com" }], destination: "https://mommy.girlfriendasmr.com/u/:slug", permanent: true },
       { source: "/u/:slug/audio", has: [{ type: "host", value: "(www\\.)?girlfriendasmr\\.com" }], destination: "https://mommy.girlfriendasmr.com/u/:slug/audio", permanent: true },
