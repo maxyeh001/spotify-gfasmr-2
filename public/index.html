@@ -94,7 +94,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== Main-host cleanup (see the side-tag script in <head>) =====
      On the main host the catalog UI — sidebar library, search and
@@ -151,7 +151,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Zen Maru Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}
   button{font-family:inherit;cursor:pointer;color:inherit}
   img{display:block;filter:brightness(.84) saturate(.9)}
   ::selection{background:var(--pink);color:#fff}
@@ -172,14 +172,14 @@
   .brand:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
   .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:15px;flex:none}
   .brand b{font-size:17px;letter-spacing:.01em;line-height:1.15}
-  .brand small{display:block;color:var(--pink-strong);font-weight:700;font-size:11.5px;font-family:"Noto Sans JP",sans-serif;letter-spacing:.14em}
+  .brand small{display:block;color:var(--pink-strong);font-weight:700;font-size:11.5px;font-family:"Zen Maru Gothic",sans-serif;letter-spacing:.14em}
   .nav a{display:flex;align-items:center;gap:14px;padding:9px 10px;color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;border-radius:9px}
   .nav a:hover{color:var(--ink);background:var(--wash)}
   .nav a.on{color:var(--pink-strong);background:var(--pink-tint)}
   .nav a .ic{width:22px;text-align:center;font-size:17px;flex:none}
   .library{flex:1;min-height:0;display:flex;flex-direction:column}
   .library h3{margin:2px 8px 4px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}
-  .library h3 span{font-family:"Noto Sans JP",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--pink-strong)}
+  .library h3 span{font-family:"Zen Maru Gothic",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--pink-strong)}
   .lib-list{overflow-y:auto;min-height:0;padding-right:2px}
   .lib-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;text-align:left;padding:7px 8px;border-radius:9px;min-height:56px}
   .lib-item:hover{background:var(--wash)}
@@ -198,12 +198,12 @@
   .search span{color:var(--pink-strong);font-size:16px}
   .search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:14.5px;min-width:0}
   .search input::placeholder{color:var(--faint)}
-  .top-jp{margin-left:auto;font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);font-weight:700;letter-spacing:.3em;font-size:12px;white-space:nowrap}
+  .top-jp{margin-left:auto;font-family:"Zen Maru Gothic",sans-serif;color:var(--pink-strong);font-weight:700;letter-spacing:.3em;font-size:12px;white-space:nowrap}
 
   .hero-head{display:flex;gap:22px;align-items:flex-end;padding:26px 24px 22px}
   .hero-head img.art{width:188px;height:188px;object-fit:cover;border-radius:12px;box-shadow:0 14px 36px rgba(120,40,66,.28);flex:none}
   .hero-head .kicker{font-size:13px;font-weight:900;letter-spacing:.04em}
-  .hero-head .kicker span{font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
+  .hero-head .kicker span{font-family:"Zen Maru Gothic",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
   h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.02;margin:6px 0 10px;letter-spacing:-.01em;color:var(--ink)}
   .hero-meta{color:var(--muted);font-size:14px;font-weight:700;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   .hero-meta .who{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
@@ -214,7 +214,7 @@
   section{margin-top:30px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
   h2{font-size:23px;margin:0;font-weight:900;letter-spacing:-.01em}
-  h2 .jp{font-family:"Noto Sans JP",sans-serif;font-size:13px;color:var(--pink-strong);letter-spacing:.18em;margin-left:9px}
+  h2 .jp{font-family:"Zen Maru Gothic",sans-serif;font-size:13px;color:var(--pink-strong);letter-spacing:.18em;margin-left:9px}
   .sec-note{color:var(--muted);margin:5px 0 0;font-size:14px;max-width:640px}
   .show-all-link{background:none;border:none;color:var(--muted);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   .show-all-link:hover{color:var(--pink-strong);text-decoration:underline}
@@ -350,7 +350,7 @@
   .mini-face{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;flex:none}
   .name-row h3{margin:0;font-size:19px;line-height:1.1}
   .name-row h3 .age{color:var(--pink-strong);font-size:15px;font-weight:900;margin-left:5px}
-  .name-row p{margin:1px 0 0;color:var(--muted);font-family:"Noto Sans JP",sans-serif;font-size:12.5px;font-weight:700}
+  .name-row p{margin:1px 0 0;color:var(--muted);font-family:"Zen Maru Gothic",sans-serif;font-size:12.5px;font-weight:700}
   .desc{color:var(--muted);margin:0;font-size:14px}
   .meta{display:flex;gap:6px;flex-wrap:wrap}
   .meta span{background:var(--pink-tint);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink)}
@@ -422,7 +422,7 @@
   .shelf{margin-top:26px}
   .shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .shelf-head h3{font-size:20px;margin:0;font-weight:900}
-  .shelf-head h3 .jp{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
+  .shelf-head h3 .jp{font-family:"Zen Maru Gothic",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
   .see-all{background:none;border:none;color:var(--muted);font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
   .see-all:hover{color:var(--pink-strong);text-decoration:underline}
   .shelf-row{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--pink-soft) transparent}
@@ -576,7 +576,7 @@
   .banner-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,6,13,.88) 0%,rgba(18,6,13,.72) 42%,rgba(18,6,13,.18) 78%,rgba(18,6,13,.05) 100%),linear-gradient(0deg,rgba(18,6,13,.72) 0%,rgba(18,6,13,0) 55%)}
   .banner-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:28px 72px 52px 28px;max-width:760px}
   .banner-content .kicker{font-size:13px;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
-  .banner-content .kicker span{font-family:"Noto Sans JP",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
+  .banner-content .kicker span{font-family:"Zen Maru Gothic",sans-serif;color:var(--pink-strong);margin-left:8px;letter-spacing:.2em}
   .banner-content h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);margin:6px 0 8px}
   .banner-content .hero-sub{color:#f3dbe4;text-shadow:0 1px 10px rgba(0,0,0,.6);margin:0;max-width:540px}
   .banner-content .hero-meta{color:#eecbd8;text-shadow:0 1px 8px rgba(0,0,0,.6);margin-top:10px}
@@ -641,7 +641,7 @@
   @media(max-width:700px){.hub-grid{grid-template-columns:1fr}}
   .hub-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 3px 10px rgba(120,40,66,.06)}
   .hub-card h3{margin:0 0 8px;font-size:18px}
-  .hub-card h3 .jp{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
+  .hub-card h3 .jp{font-family:"Zen Maru Gothic",sans-serif;font-size:12px;color:var(--pink-strong);letter-spacing:.16em;margin-left:8px}
   .hub-card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 10px}
   .hub-card .hub-links{font-size:13.5px;font-weight:700;line-height:1.9}
   .hub-card .hub-links a{color:var(--pink-strong);text-decoration:none}
@@ -729,6 +729,29 @@
 </style>
 <link rel="preload" as="image" href="/assets/banner-1.webp" fetchpriority="high">
 <link rel="preload" as="script" href="/assets/lib-v3/meta.js">
+
+<style id="mobile-fixes-2026-12-13">
+/* Mobile fixes Dec 13, 2026 (Clarity: dead taps, slow taps, CLS) */
+a,button,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cross-link-bar,.crosslink-bar{position:relative;min-height:44px;box-sizing:border-box}
+.cross-link-bar a::after,.crosslink-bar a::after{content:"";position:absolute;inset:0}
+.banner-dots{gap:2px;left:20px;bottom:12px}
+.banner-dots button{width:28px;height:28px;min-height:28px;background:transparent;position:relative}
+.banner-dots button::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);transform:translate(-50%,-50%)}
+.banner-dots button[aria-current="true"]{width:40px;background:transparent}
+.banner-dots button[aria-current="true"]::after{width:26px;border-radius:99px;background:#fff}
+.see-all{min-height:44px;padding:10px 2px 10px 14px;margin:-10px 0}
+.shelf-head{align-items:center}
+.search-tabs button{min-height:44px;padding:10px 16px;font-size:13.5px}
+.thead{pointer-events:none;user-select:none}
+footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
+.shelf-row{min-height:238px}
+.shelf{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.trow{content-visibility:auto;contain-intrinsic-size:auto 56px}
+.m-search-wrap,.title-search{min-height:48px}
+.shelf-card img,.pw img{height:auto}
+@media(max-width:700px){.petal:nth-child(n+8){display:none}}
+</style>
 </head>
 <body>
 <div class="crosslink-bar" role="navigation" aria-label="Switch to Boyfriend ASMR"><span>Looking for the male version?</span> <a href="https://www.boyfriendasmr.com/">Boyfriend ASMR →</a></div>
@@ -962,7 +985,7 @@
       <footer>Sakura petals, soft voices, and a girl who's happy you're home. Okaeri. ♡<br><span style="opacity:.75">Version Two — rebuilt lighter &amp; faster · same girls, same songs</span><br><a href="/about">About Girlfriend ASMR</a> · <a href="/blog">Blog</a> · <a href="https://www.boyfriendasmr.com/">Boyfriend ASMR</a>
         <div class="visits-counter" id="visitsCounter">
           <span class="visits-label">🌸 Site visits</span>
-          <img id="visitsBadge" src="https://api.visitorbadge.io/api/visitors?path=girlfriendasmr.com&amp;label=VISITS&amp;countColor=%23dd8aa6&amp;labelColor=%233a1e2d&amp;style=flat" alt="Total site visits" loading="lazy">
+          <img id="visitsBadge" src="https://api.visitorbadge.io/api/visitors?path=girlfriendasmr.com&amp;label=VISITS&amp;countColor=%23dd8aa6&amp;labelColor=%233a1e2d&amp;style=flat" alt="Total site visits" loading="lazy" decoding="async" width="240" height="240">
           <span id="visitsFallback" hidden>— counting visits from today onward ♡</span>
         </div>
       </footer>
@@ -2171,7 +2194,7 @@ function openArtist(name, opts){
     var age2 = artistAge(r.name);
     var c = document.createElement("a");
     c.className = "rec-card"; c.href = artistHref(r.name);
-    c.innerHTML = '<img src="' + ARTIST_ICONS[r.name] + '" alt="Icon for ' + esc(r.name) + '" loading="lazy"><h3>' + esc(r.name) + '</h3><p>' + (age2 ? 'Age ' + esc(age2) + ' • ' : '') + 'Artist • ' + r.tracks + ' tracks</p>' + (r.shared.length ? '<p class="shared">Shares: ' + esc(r.shared.slice(0,3).join(", ")) + '</p>' : '');
+    c.innerHTML = '<img src="' + ARTIST_ICONS[r.name] + '" alt="Icon for ' + esc(r.name) + '" loading="lazy" decoding="async" width="240" height="240"><h3>' + esc(r.name) + '</h3><p>' + (age2 ? 'Age ' + esc(age2) + ' • ' : '') + 'Artist • ' + r.tracks + ' tracks</p>' + (r.shared.length ? '<p class="shared">Shares: ' + esc(r.shared.slice(0,3).join(", ")) + '</p>' : '');
     c.addEventListener("click", function(e){ e.preventDefault(); openArtist(r.name); });
     recs.appendChild(c);
   });
@@ -2254,7 +2277,7 @@ function buildLibChunk(names, i){
       var age = (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null;
       var b = document.createElement("a");
       b.className = "lib-item"; b.href = artistHref(name); b.dataset.artist = name;
-      b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
+      b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
       b.addEventListener("click", function(e){ e.preventDefault(); showArtist(name); });
       frag.appendChild(b);
     })(names[k]);
@@ -2478,7 +2501,7 @@ function renderBrowse(){
       return;
     }
     var c=document.createElement("a"); c.className="browse-card"; c.href=artistHref(st.name);
-    c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy"><span class="card-play" aria-hidden="true">▶</span></span><h3>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</h3><p>'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</p>';
+    c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async" width="240" height="240"><span class="card-play" aria-hidden="true">▶</span></span><h3>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</h3><p>'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</p>';
     var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
     c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
     grid.appendChild(c);
@@ -2643,7 +2666,7 @@ var themesEl = $("themes");
 GIRLS.forEach(function(g){
   var th = document.createElement("button");
   th.className = "theme"; th.type = "button";
-  th.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy"><div><h3>' + esc(g.theme) + ' — with ' + g.name + ', ' + g.age + '</h3><p>' + esc(g.themeDesc) + '</p></div><span class="go">›</span>';
+  th.innerHTML = '<img src="' + g.img + '" alt="Face icon for ' + g.name + '" loading="lazy" decoding="async" width="240" height="240"><div><h3>' + esc(g.theme) + ' — with ' + g.name + ', ' + g.age + '</h3><p>' + esc(g.themeDesc) + '</p></div><span class="go">›</span>';
   th.addEventListener("click", function(){ selectGirl(g.id, false); window.scrollTo({top:0, behavior:"smooth"}); });
   themesEl.appendChild(th);
 });
@@ -2878,7 +2901,7 @@ applyArtistRoute();
     var age = artistAge(name);
     var b = document.createElement("a");
     b.className = "lib-item"; b.href = artistHref(name);
-    b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="" loading="lazy"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
+    b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
     b.addEventListener("click", function(e){ e.preventDefault(); openArtist(name); });
     return b;
   }
