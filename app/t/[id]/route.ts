@@ -212,7 +212,7 @@ ${imgAbs ? `<meta name="twitter:image" content="${imgAbs}" />\n` : ''}<title>${e
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:dark;--bg:#12060d;--panel:#1d0d16;--main:#1a0a13;--grad1:#2e1421;--grad2:#200d17;--card:#25101b;--card-hover:#2e1622;--ink:#ecd7de;--muted:#b98fa1;--faint:#8a6577;--pink:#b44a6c;--pink-strong:#dd8aa6;--pink-soft:#9c6478;--pink-tint:#351625;--line:#3a1e2d;--shadow:0 10px 30px rgba(0,0,0,.5);--radius:14px}
   *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;line-height:1.5}
