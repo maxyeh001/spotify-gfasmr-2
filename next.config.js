@@ -10,6 +10,10 @@ const nextConfig = {
       { source: "/assets/blog/index.html", destination: "/blog", permanent: true },
       { source: "/assets/blog/:slug.html", destination: "/blog/:slug", permanent: true },
       { source: "/assets/about.html", destination: "/about", permanent: true },
+      // Dec 14, 2026: old /video/<slug> pages still get Google clicks but 404,
+      // and /trending 404s on GF/mommy. Send both home instead of a dead end.
+      { source: "/video/:slug", destination: "/", permanent: true },
+      { source: "/trending", destination: "/", permanent: true },
       // Artist pages moved to the adult side: old main-host /u/ URLs go there.
       { source: "/u/:slug", has: [{ type: "host", value: "(www\\.)?girlfriendasmr\\.com" }], destination: "https://mommy.girlfriendasmr.com/u/:slug", permanent: true },
       { source: "/u/:slug/audio", has: [{ type: "host", value: "(www\\.)?girlfriendasmr\\.com" }], destination: "https://mommy.girlfriendasmr.com/u/:slug/audio", permanent: true },
