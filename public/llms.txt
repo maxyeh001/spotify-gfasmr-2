@@ -1,0 +1,24 @@
+# Girlfriend ASMR
+
+> Girlfriend ASMR (girlfriendasmr.com) is a free website for girlfriend ASMR audio: voice artists play the part of a caring girlfriend — welcoming you home, comforting you, and cuddling you to sleep. Free to listen, no sign-up needed to play audio.
+
+## Facts
+- Website: https://www.girlfriendasmr.com/
+- Adult side: https://mommy.girlfriendasmr.com/
+- Catalog: 1,900+ artists and 33,000+ tracks (December 2026)
+- Cost: free, no sign-up needed to listen
+- Sister site for male voices: https://www.boyfriendasmr.com/
+
+## Main pages
+- Home: https://www.girlfriendasmr.com/
+- About: https://www.girlfriendasmr.com/about
+- Blog: https://www.girlfriendasmr.com/blog
+- Girlfriend ASMR for Sleep: https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-sleep
+- Girlfriend ASMR for Anxiety: https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-anxiety
+- Girlfriend ASMR for a Nap: https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-a-nap
+- What Is Girlfriend ASMR: https://www.girlfriendasmr.com/blog/what-is-girlfriend-asmr
+- What Do F4A, F4M and F4F Mean: https://www.girlfriendasmr.com/blog/what-do-f4a-f4m-f4f-mean
+
+## Sitemaps
+- https://www.girlfriendasmr.com/sitemap.xml
+- https://mommy.girlfriendasmr.com/sitemap-nsfw.xml
