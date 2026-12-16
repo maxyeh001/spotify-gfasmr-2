@@ -94,7 +94,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
   /* ===== Main-host cleanup (see the side-tag script in <head>) =====
      On the main host the catalog UI — sidebar library, search and
@@ -727,7 +728,7 @@
   .crosslink-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
   @media(max-width:560px){.crosslink-bar{font-size:13.5px;padding:8px 12px}}
 </style>
-<link rel="preload" as="image" href="/assets/banner-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/banner-1-800.webp" imagesrcset="/assets/banner-1-800.webp 800w, /assets/banner-1.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="script" href="/assets/lib-v3/meta.js">
 
 <style id="mobile-fixes-2026-12-13">
@@ -812,10 +813,10 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 
     <div id="homeView">
     <header class="banner" id="banner" aria-roledescription="carousel" aria-label="Girlfriend ASMR — scrolling banner">
-      <div class="banner-slide is-active"><img src="/assets/banner-1.webp" alt="Watercolor anime girls sharing tea and strawberry cake in a cozy sakura café" fetchpriority="high" width="1600" height="600"></div>
-      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-2.webp" alt="Watercolor anime girl resting with headphones on, surrounded by pillows and sakura petals" loading="lazy" width="1600" height="600"></div>
-      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-3.webp" alt="Watercolor anime girls in pajamas under a cherry blossom tree on a moonlit night with lanterns" loading="lazy" width="1600" height="600"></div>
-      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-4.webp" alt="Watercolor anime girl reading in a warm cozy bed with plush toys and a sakura view" loading="lazy" width="1600" height="600"></div>
+      <div class="banner-slide is-active"><img src="/assets/banner-1.webp" srcset="/assets/banner-1-800.webp 800w, /assets/banner-1.webp 1600w" sizes="100vw" alt="Watercolor anime girls sharing tea and strawberry cake in a cozy sakura café" fetchpriority="high" width="1600" height="600"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-2.webp" srcset="/assets/banner-2-800.webp 800w, /assets/banner-2.webp 1600w" sizes="100vw" alt="Watercolor anime girl resting with headphones on, surrounded by pillows and sakura petals" loading="lazy" width="1600" height="600"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-3.webp" srcset="/assets/banner-3-800.webp 800w, /assets/banner-3.webp 1600w" sizes="100vw" alt="Watercolor anime girls in pajamas under a cherry blossom tree on a moonlit night with lanterns" loading="lazy" width="1600" height="600"></div>
+      <div class="banner-slide" aria-hidden="true"><img src="/assets/banner-4.webp" srcset="/assets/banner-4-800.webp 800w, /assets/banner-4.webp 1600w" sizes="100vw" alt="Watercolor anime girl reading in a warm cozy bed with plush toys and a sakura view" loading="lazy" width="1600" height="600"></div>
       <div class="banner-scrim" aria-hidden="true"></div>
       <div class="banner-content">
         <div class="kicker">Playlist <span>プレイリスト</span></div>
