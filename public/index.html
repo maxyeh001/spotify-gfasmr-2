@@ -935,7 +935,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
         <div class="sec-head"><h2 id="tracks-h">Tracks <span class="jp">トラック</span></h2></div>
         <p class="sec-note">Use the two searches at the very top — Artists finds a girl by name only, Titles &amp; tags finds tracks. They stay with you as you scroll.</p>
         <div class="track-head">
-          <img id="thArt" src="/assets/f3-angelfaceva.webp" alt="">
+          <img id="thArt" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
           <div class="th-txt"><h3 id="thTitle">Popular tracks</h3><p id="thSub">The most-played audios across all 1,920 artists</p></div>
           <button class="big-play" id="thPlay" type="button" aria-label="Play this list">▶</button>
         </div>
@@ -1060,7 +1060,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
     <div id="artistView" class="catalog-ui" hidden>
       <div class="av-top"><nav class="crumbs" aria-label="Breadcrumb"><a href="./" id="crumbHome">Home</a><span aria-hidden="true">›</span><a href="#asmr-h" id="crumbArtists">ASMR girls</a><span aria-hidden="true">›</span><span class="cur" id="crumbName" aria-current="page"></span></nav><button class="back-btn" id="avBack" type="button">← Back to browse</button></div>
       <header class="hero-head av-head">
-        <img class="art" id="avArt" src="/assets/f3-angelfaceva.webp" alt="">
+        <img class="art" id="avArt" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
         <div>
           <div class="kicker">Artist <span>アーティスト</span></div>
           <h1 id="avName"></h1>
@@ -1173,7 +1173,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 <!-- ============ PLAYER ============ -->
 <div class="player catalog-ui" id="player" aria-live="polite">
   <div class="p-left">
-    <img id="pFace" src="/assets/f3-angelfaceva.webp" alt="">
+    <img id="pFace" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
     <div class="pt"><b id="pName">Nothing playing yet</b><p id="pLine">Pick a track or a girl to start listening</p><div class="p-meta" id="pMeta" hidden><a id="pArtistLink" class="p-artist-link" href="#">u/</a><a id="pAudioLink" class="p-audio-link" href="#" target="_blank" rel="noopener"></a></div></div>
   </div>
   <div class="p-center">
@@ -1195,7 +1195,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 <!-- ============ MOBILE: mini-player, full player, tab bar (≤700px) ============ -->
 <button class="mini-player catalog-ui" id="miniPlayer" type="button" aria-label="Open the full player">
   <span class="mp-row">
-    <img id="miniFace" src="/assets/f3-angelfaceva.webp" alt="">
+    <img id="miniFace" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
     <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
     <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
   </span>
@@ -1203,7 +1203,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 </button>
 <div class="full-player catalog-ui" id="fullPlayer" aria-hidden="true">
   <button class="fp-close" id="fpClose" type="button" aria-label="Close the full player">⌄</button>
-  <img class="fp-art" id="fpArt" src="/assets/f3-angelfaceva.webp" alt="">
+  <img class="fp-art" id="fpArt" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
   <h2 id="fpTitle">Nothing playing yet</h2>
   <p class="fp-artist" id="fpArtist">Pick a track or a girl to start listening</p>
   <a id="fpArtistLink" class="fp-artist-link" href="#" hidden>u/</a>
@@ -2374,7 +2374,7 @@ function buildLibChunk(names, i){
       var age = (typeof ARTIST_AGES !== "undefined" && ARTIST_AGES[name]) ? ARTIST_AGES[name] : null;
       var b = document.createElement("a");
       b.className = "lib-item"; b.href = artistHref(name); b.dataset.artist = name;
-      b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
+      b.innerHTML = '<img src="' + ARTIST_ICONS[name] + '" alt="Portrait of ' + esc(name) + '" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + (age ? ' — <span style="color:var(--pink)">' + age + '</span>' : '') + '</b><small>' + (age ? '<span class="age">' + age + '</span> • Artist • ' : 'Artist • ') + n + ' tracks</small></span>';
       b.addEventListener("click", function(e){ e.preventDefault(); showArtist(name); });
       frag.appendChild(b);
     })(names[k]);
@@ -2998,7 +2998,7 @@ applyArtistRoute();
     var age = artistAge(name);
     var b = document.createElement("a");
     b.className = "lib-item"; b.href = artistHref(name);
-    b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
+    b.innerHTML = '<img src="' + (ARTIST_ICONS[name] || "") + '" alt="Portrait of ' + esc(name) + '" loading="lazy" decoding="async" width="240" height="240"><span class="txt"><b>' + esc(name) + '</b><small>' + (age ? '<span class="age">' + age + '</span> \u2022 Artist \u2022 ' : 'Artist \u2022 ') + (st.tracks || 0) + ' tracks</small></span>';
     b.addEventListener("click", function(e){ e.preventDefault(); openArtist(name); });
     return b;
   }
@@ -3098,13 +3098,13 @@ applyArtistRoute();
   function syncMobilePlayer(){
     var mini = $("miniPlayer"); if(!mini) return;
     mini.classList.toggle("show", !!playerEngaged);
-    $("miniFace").src = $("pFace").src;
+    $("miniFace").src = $("pFace").src; $("miniFace").alt = $("pFace").alt;
     $("miniTitle").textContent = $("pName").textContent;
     $("miniArtist").textContent = $("pLine").textContent;
     var ic = audio.paused ? "\u25B6" : "\u23F8";
     $("miniPlayBtn").textContent = ic;
     $("fpPlay").textContent = ic;
-    $("fpArt").src = $("pFace").src;
+    $("fpArt").src = $("pFace").src; $("fpArt").alt = $("pFace").alt;
     $("fpTitle").textContent = $("pName").textContent;
     $("fpArtist").textContent = $("pLine").textContent;
     var pal = $("pAudioLink"), fal = $("fpAudioLink");
@@ -3304,7 +3304,7 @@ applyArtistRoute();
     cont.style.display=""; row.innerHTML="";
     list.forEach(function(t){
       var card=document.createElement("button"); card.type="button"; card.className="shelf-card";
-      card.innerHTML='<span class="pw"><img alt="" src="'+t.img+'"><span class="card-play">▶</span></span><b></b>';
+      card.innerHTML='<span class="pw"><img alt="' + esc(t.artist || "") + ' portrait" src="'+t.img+'"><span class="card-play">▶</span></span><b></b>';
       card.querySelector("b").textContent=(t.artist||"").split(" \u2022")[0];
       card.title=t.title;
       card.addEventListener("click",function(){
