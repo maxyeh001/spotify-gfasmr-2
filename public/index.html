@@ -3208,7 +3208,9 @@ applyArtistRoute();
   function playSomething(){
     var btns = document.querySelectorAll("[data-play], .shelf-card .card-play");
     for(var i=0;i<btns.length;i++){ if(btns[i].offsetParent !== null){ btns[i].click(); return; } }
-    scrollToSearch(false);
+    // Main site carries no audio (it all lives on mommy) - go play a popular track there.
+    var ids = [4318,4320,4322,24,4325,25,4319,4324,14857,15116];
+    window.location.href = "https://mommy.girlfriendasmr.com/t/" + ids[Math.floor(Math.random()*ids.length)];
   }
   // Big play + search buttons under the hero (Clarity: GF home play/search got ~4 taps/week)
   var meta = document.querySelector(".hero-meta");
