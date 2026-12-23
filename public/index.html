@@ -3320,8 +3320,26 @@ applyArtistRoute();
       card.addEventListener("click",function(){
         var a=document.getElementById("audio"); if(!a) return;
         a.src=t.src;
-        var mt=document.getElementById("miniTitle"), ma=document.getElementById("miniArtist"), mf=document.getElementById("miniFace");
-        if(mt) mt.textContent=t.title; if(ma) ma.textContent=t.artist; if(mf) mf.src=t.img;
+        /* Tam Dec 23, 2026 (same as Boyfriend): Continue listening must
+           fill the bottom player too - track, artist, u/artist link -
+           not just the mini player. */
+        var artistName=(t.artist||"").split(" \u2022")[0];
+        function set(id,fn){ var el=document.getElementById(id); if(el) fn(el); }
+        set("pName",function(el){ el.textContent=t.title; });
+        set("pLine",function(el){ el.textContent=t.artist; });
+        set("pFace",function(el){ el.src=t.img; el.alt=artistName+" portrait"; });
+        if(typeof setPlayerAudioLink==="function" && t.id){ setPlayerAudioLink({artist:artistName,id:t.id}); }
+        else {
+          set("pMeta",function(el){ el.hidden=false; });
+          set("pArtistLink",function(el){ el.textContent="u/"+(t.slug||artistName.toLowerCase().replace(/[^a-z0-9]+/g,"")); el.dataset.artist=artistName; });
+          set("pAudioLink",function(el){ el.removeAttribute("href"); el.textContent=""; });
+        }
+        set("miniTitle",function(el){ el.textContent=t.title; });
+        set("miniArtist",function(el){ el.textContent=t.artist; });
+        set("miniFace",function(el){ el.src=t.img; });
+        set("fpTitle",function(el){ el.textContent=t.title; });
+        set("fpArtist",function(el){ el.textContent=t.artist; });
+        set("fpArt",function(el){ el.src=t.img; });
         var mp=document.getElementById("miniPlayer"); if(mp) mp.classList.add("show");
         a.play().catch(function(){});
       });
@@ -3333,7 +3351,10 @@ applyArtistRoute();
   function recordRecent(){
     var mt=document.getElementById("miniTitle"), ma=document.getElementById("miniArtist"), mf=document.getElementById("miniFace");
     if(!mt||!audio.currentSrc) return;
-    var t={title:mt.textContent,artist:ma?ma.textContent:"",img:mf?mf.src:"",src:audio.currentSrc};
+    var pal=document.getElementById("pArtistLink"), paud=document.getElementById("pAudioLink");
+    var t={title:mt.textContent,artist:ma?ma.textContent:"",img:mf?mf.src:"",src:audio.currentSrc,
+      slug:pal?(pal.textContent||"").replace(/^u\//,""):"",
+      id:paud?(paud.getAttribute("href")||"").split("/t/")[1]||"":""};
     if(!t.title||/nothing playing/i.test(t.title)) return;
     var list=loadRecent().filter(function(x){return x.src!==t.src;});
     list.unshift(t); list=list.slice(0,10);
