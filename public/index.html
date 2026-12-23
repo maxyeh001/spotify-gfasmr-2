@@ -3206,8 +3206,15 @@ applyArtistRoute();
     if(inp){ inp.scrollIntoView({behavior:"smooth",block:"center"}); if(focus) setTimeout(function(){ inp.focus(); }, 450); }
   }
   function playSomething(){
-    var btns = document.querySelectorAll("[data-play], .shelf-card .card-play");
-    for(var i=0;i<btns.length;i++){ if(btns[i].offsetParent !== null){ btns[i].click(); return; } }
+    if(/(^|\.)(nsfw|mommy)\./.test(window.location.hostname)){
+      try{
+        var pop = (window.GA_META && window.GA_META.popular) || [];
+        if(pop.length && typeof window.playSong === "function"){
+          window.playSong(pop[Math.floor(Math.random()*Math.min(pop.length,50))], pop);
+          return;
+        }
+      }catch(e){}
+    }
     // Main site carries no audio (it all lives on mommy) - go play a popular track there.
     var ids = [4318,4320,4322,24,4325,25,4319,4324,14857,15116];
     window.location.href = "https://mommy.girlfriendasmr.com/t/" + ids[Math.floor(Math.random()*ids.length)];
