@@ -730,6 +730,11 @@
   .crosslink-bar a:hover{color:#ffe4ec;text-decoration-thickness:2px}
   .crosslink-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
   @media(max-width:560px){.crosslink-bar{font-size:13.5px;padding:8px 12px}}
+/* Portraits are full circles, never stretched ovals (Tam Dec 23, 2026) */
+.shelf-card img,.browse-card img,.rec-card img,.artist-card img,.lib-item img,.pw img,.quick-card img,.theme img,#avArt,.mini-player img,#miniFace,#pFace,.fp-art{aspect-ratio:1/1 !important;object-fit:cover !important;border-radius:50% !important}
+.shelf-card .pw,.browse-card .pw{display:block;aspect-ratio:1/1}
+.shelf-card .pw img,.browse-card .pw img{width:100%;height:100% !important}
+.rec-card img{width:100%;height:auto !important}
 </style>
 <link rel="preload" as="image" href="/assets/banner-1-800.webp" imagesrcset="/assets/banner-1-800.webp 800w, /assets/banner-1.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="script" href="/assets/lib-v3/meta.js">
@@ -1520,6 +1525,13 @@ function playSong(song, list){
   $("pName").textContent = song.title;
   $("pLine").textContent = song.artist + (song.tags && song.tags.length ? " • " + song.tags.slice(0,3).join(" • ") : "");
   setPlayerAudioLink(song);
+  /* Mini bar must match the track that just loaded, immediately —
+     not one tap behind (Tam Dec 23, 2026). */
+  $("miniTitle").textContent = song.title;
+  var _ma2=$("miniArtist"); _ma2.textContent=song.artist; _ma2.dataset.artist=song.artist; _ma2.href="/u/"+artistSlug(song.artist);
+  $("miniFace").src = ARTIST_ICONS[song.artist] || ""; $("miniFace").alt = "Icon for " + song.artist;
+  $("miniPlayer").classList.add("show");
+  $("miniCur").textContent = "0:00"; $("miniDur").textContent = fmt(song.dur||0); $("miniSeek").value = 0;
   $("nextLineBtn").style.display = "none";
   $("tDur").textContent = fmt(song.dur);
   markNowRow();
