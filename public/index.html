@@ -691,7 +691,8 @@
     .mini-player img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pink-tint)}
     .mini-player .mt{min-width:0;flex:1}
     .mini-player .mt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .mini-player .mt p{margin:0;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mini-player .mt p,.mini-player .mini-artist-link{display:block;margin:0;color:var(--muted);font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-underline-offset:2px;padding:2px 0}
+    .mini-player .mp-seek input{height:28px;cursor:pointer}
     .mini-player .mp-seek{display:flex;align-items:center;gap:8px;width:100%;padding:0 3px 0 6px;color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
     .mini-player .mp-seek input{flex:1;min-width:0}
     #miniPlayBtn{width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:16px;flex:none;display:grid;place-items:center}
@@ -907,7 +908,7 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 
       <section class="catalog-ui" aria-labelledby="quick-h" style="margin-top:8px">
         <div class="sec-head"><h2 id="quick-h">New girls <span class="jp">新人</span></h2></div>
-        <p class="fav-note">Just added — Dec 8, 2026. Fresh voices, just landed. Tap a portrait for her page, tap ▶ to play her top track.</p>
+        <p class="fav-note">Just added — Dec 23, 2026. 60 fresh voices, just landed. Tap a portrait for her page, tap ▶ to play her top track.</p>
         <div class="shelf-row" id="newRow"></div>
         <div class="shelf" style="margin-top:18px"><div class="shelf-head"><h3>Favourites right now</h3><button class="see-all" type="button" data-seeall="popular">See all</button></div><div class="shelf-row" id="favRow"></div></div>
       </section>
@@ -1194,14 +1195,14 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
 </div>
 
 <!-- ============ MOBILE: mini-player, full player, tab bar (≤700px) ============ -->
-<button class="mini-player catalog-ui" id="miniPlayer" type="button" aria-label="Open the full player">
+<div class="mini-player catalog-ui" id="miniPlayer" role="button" tabindex="0" aria-label="Open the full player">
   <span class="mp-row">
     <img id="miniFace" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
-    <span class="mt"><b id="miniTitle">Nothing playing yet</b><p id="miniArtist">Pick a track or a girl to start listening</p></span>
+    <span class="mt"><b id="miniTitle">Nothing playing yet</b><a id="miniArtist" class="mini-artist-link" href="#">Pick a track or a girl to start listening</a></span>
     <span id="miniPlayBtn" role="button" aria-label="Play or pause">▶</span>
   </span>
   <span class="mp-seek"><span id="miniCur">0:00</span><input type="range" id="miniSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="miniDur">0:00</span></span>
-</button>
+</div>
 <div class="full-player catalog-ui" id="fullPlayer" aria-hidden="true">
   <button class="fp-close" id="fpClose" type="button" aria-label="Close the full player">⌄</button>
   <img class="fp-art" id="fpArt" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
@@ -1511,7 +1512,7 @@ function playSong(song, list){
   currentSong = song; mode = "song";
   playerEngaged = true;
   if(window.gtag) gtag("event", "play_start", { artist: song.artist, title: song.title, track_id: song.id, side: SIDE });
-  audio.src = song.src;
+  audio.preload = "auto"; audio.src = song.src;
   pokeAudio();
   audio.play().catch(function(){});
   $("pFace").src = ARTIST_ICONS[song.artist] || "";
@@ -2293,7 +2294,7 @@ function openArtist(name, opts){
     var c = document.createElement("a");
     c.className = "rec-card"; c.href = artistHref(r.name);
     c.innerHTML = '<img src="' + ARTIST_ICONS[r.name] + '" alt="Icon for ' + esc(r.name) + '" loading="lazy" decoding="async" width="240" height="240"><h3>' + esc(r.name) + '</h3><p>' + (age2 ? 'Age ' + esc(age2) + ' • ' : '') + 'Artist • ' + r.tracks + ' tracks</p>' + (r.shared.length ? '<p class="shared">Shares: ' + esc(r.shared.slice(0,3).join(", ")) + '</p>' : '');
-    c.addEventListener("click", function(e){ e.preventDefault(); openArtist(r.name); });
+    c.addEventListener("click", function(e){ e.preventDefault(); playArtistTopNow(artistStats(r.name)); openArtist(r.name); });
     recs.appendChild(c);
   });
   var shareUrl = artistShareUrl(name);
@@ -2441,6 +2442,7 @@ function paintCardPlay(el){
   el.setAttribute("aria-label",(on?"Pause ":"Play ")+el.dataset.playFor);
 }
 function refreshCardPlays(){ document.querySelectorAll("[data-play-for]").forEach(paintCardPlay); }
+function playArtistTopNow(st){ if(currentSong && currentSong.artist===st.name && audio.getAttribute("src")){ if(audio.paused) audio.play().catch(function(){}); refreshCardPlays(); return; } if(st.top && trackOnSide(st.top)){ playSong(st.top, byArtist[st.name]); ensureTracks(function(){ if(currentSong && String(currentSong.id)===String(st.top.id)){ queue=byArtist[st.name]||queue; qIdx=queueIndexOf(queue,currentSong); } }); } else { ensureTracks(function(){ var l=byArtist[st.name]||[]; if(l.length) playSong(l[0],l); refreshCardPlays(); }); } refreshCardPlays(); }
 function toggleArtistPlay(st){
   if(!st.top || !trackOnSide(st.top)){
     /* Her overall top track lives on the other side of the split —
@@ -2465,97 +2467,9 @@ function makeShelfCard(st, added){
   var tag0 = IS_NSFW ? st.tags[0] : st.tags.filter(function(t){ return !EXPLICIT_TAG_SET[t]; })[0];
   c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async">'+(added?'<span class="new-badge">NEW</span>':'')+'<span class="card-play" aria-hidden="true">▶</span></span><b>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</b><small>'+st.tracks+' tracks • '+(tag0?esc(tag0):'ASMR')+'</small>'+(added?'<span class="added">Added '+esc(added)+'</span>':'');
   var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
-  c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
+  c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); playArtistTopNow(st); showArtist(st.name); });
   return c;
 }
-var SHELVES=[
-  {id:"companions", title:"Start here — your companions", jp:"おかえり", type:"anime"},
-  {id:"popular", title:"Most popular", jp:"人気", filter:function(st){return true;}, sort:"popular"},
-  {id:"gfe", title:"Girlfriend experience", jp:"彼女", filter:function(st){return st.tags.indexOf("Girlfriend / GFE")>-1;}},
-  {id:"sleep", title:"Sleep & wind-down", jp:"おやすみ", filter:function(st){return st.tags.indexOf("Sleep Aid")>-1||st.tags.indexOf("Comfort")>-1;}},
-  {id:"roleplay", title:"Roleplay", jp:"ロールプレイ", filter:function(st){return st.tags.indexOf("Roleplay")>-1;}},
-  {id:"prolific", title:"Most tracks to explore", jp:"たくさん", filter:function(st){return true;}, sort:"tracks"}
-];
-var shelvesEl=$("shelves");
-SHELVES.forEach(function(sh){
-  var sec=document.createElement("div"); sec.className="shelf"; sec.dataset.shelf=sh.id;
-  sec.innerHTML='<div class="shelf-head"><h3>'+esc(sh.title)+' <span class="jp">'+esc(sh.jp)+'</span></h3><button class="see-all" type="button">See all</button></div><div class="shelf-row"></div>';
-  sec.querySelector(".see-all").addEventListener("click",function(){ openBrowse(sh); });
-  shelvesEl.appendChild(sec);
-});
-function renderShelf(sec){
-  if(sec.dataset.done) return;
-  var sh=SHELVES.find(function(x){return x.id===sec.dataset.shelf;});
-  var row=sec.querySelector(".shelf-row");
-  if(!sh||!row) return;
-  sec.dataset.done="1";
-  row.innerHTML="";
-  if(sh.type==="anime"){
-    GIRLS.forEach(function(g){
-      var c=document.createElement("button"); c.className="shelf-card"; c.type="button"; c.dataset.vibe=g.vibe;
-      c.innerHTML='<img src="'+g.img+'" alt="Portrait of '+esc(g.name)+'" loading="eager" decoding="async"><b>'+esc(g.name)+' <span class="age">· '+g.age+'</span></b><small>'+esc(g.tag)+'</small><span class="ap" aria-hidden="true">▶</span>';
-      c.addEventListener("click",function(){ selectGirl(g.id,true); });
-      row.appendChild(c);
-    });
-    return;
-  }
-  var mode=sh.sort||$("sortSelect").value||"popular";
-  var shelfList = mixShelfLeads(sortedStats(mode).filter(sh.filter)).slice(0,18);
-  /* Starting-lineup mixture (Dec 23, 2026): new girls are mixed into
-     every shelf early, between the existing top girls, rotating by
-     shelf so each row shows different new faces. */
-  var shelfIdx = SHELVES.indexOf(sh);
-  var newPool = LATEST_ARTISTS.map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0 && sh.filter(st); });
-  for(var ni = 0; ni < 4 && newPool.length; ni++){
-    var cand = newPool[(shelfIdx * 4 + ni) % newPool.length];
-    if(shelfList.some(function(st){ return st.name === cand.name; })) continue;
-    shelfList.splice(Math.min(2 + ni * 3, shelfList.length), 0, cand);
-  }
-  shelfList.slice(0,18).forEach(function(st){ row.appendChild(makeShelfCard(st)); });
-}
-/* Shelf lead mixing: every shelf is sorted by the same popularity,
-   so without this they all lead with the same few girls. The first
-   8 cards of each shelf (the first-glance row) skip any girl who
-   already leads the Favourites row or an earlier shelf — she can
-   still appear further along the shelf, just not at the front of
-   every one. Order inside each group stays by popularity. */
-var leadUsed={};
-function resetLeadMix(){
-  leadUsed={};
-  sortedStats("popular").slice(0,8).forEach(function(st){ leadUsed[st.name]=1; }); /* Favourites row leads */
-}
-function mixShelfLeads(list){
-  var fresh=[], held=[];
-  list.forEach(function(st){ (leadUsed[st.name]?held:fresh).push(st); });
-  var mixed=fresh.concat(held);
-  mixed.slice(0,8).forEach(function(st){ leadUsed[st.name]=1; });
-  return mixed;
-}
-resetLeadMix();
-/* Render every shelf up front, scoped to #shelves only. The shelves are
-   the main browse UI, so they must be populated on load — and the
-   Favourites block in "New girls" also carries class="shelf" but
-   has no data-shelf: observing/rendering it cleared the favourites row
-   and threw, which aborted the whole lazy-load batch and left every
-   real shelf empty. */
-document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
-/* Favourites row */
-(function(){ var row=$("favRow"); var favList = sortedStats("popular").slice(0,14);
-  /* Starting-lineup mixture: new girls mixed into Favourites early. */
-  var favNew = LATEST_ARTISTS.slice(0,6).map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0; });
-  favNew.forEach(function(cand, ni){ if(!favList.some(function(st){ return st.name === cand.name; })) favList.splice(Math.min(2 + ni * 2, favList.length), 0, cand); });
-  favList.slice(0,16).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
-/* New girls — latest added to the catalog.
-   Data-driven: only names and added dates live in this small
-   list; portrait, age, track count, tags and top track are
-   looked up live from the catalog (META.artists in
-   /assets/lib-v3/meta.js) via artistStats / makeShelfCard, so
-   the artwork and counts shown are always the real ones. Each
-   entry’s “added” date drives the NEW badge and “Added …” line
-   on her card in this section only. When new artists are added
-   to the catalog later, prepend an entry here (newest first,
-   with her own added date) and update the “Just added” date in
-   the section markup above. */
 var LATEST_ARTISTS = [
   {name:"MsOraclePhantom", added:"Dec 23, 2026"},
   {name:"littlewolfee3", added:"Dec 23, 2026"},
@@ -2630,6 +2544,95 @@ var LATEST_ARTISTS = [
   {name:"erotikafromhell", added:"Dec 7, 2026"},
   {name:"chunkyxavocado", added:"Dec 7, 2026"}
 ];
+var SHELVES=[
+  {id:"companions", title:"Start here — your companions", jp:"おかえり", type:"anime"},
+  {id:"popular", title:"Most popular", jp:"人気", filter:function(st){return true;}, sort:"popular"},
+  {id:"gfe", title:"Girlfriend experience", jp:"彼女", filter:function(st){return st.tags.indexOf("Girlfriend / GFE")>-1;}},
+  {id:"sleep", title:"Sleep & wind-down", jp:"おやすみ", filter:function(st){return st.tags.indexOf("Sleep Aid")>-1||st.tags.indexOf("Comfort")>-1;}},
+  {id:"roleplay", title:"Roleplay", jp:"ロールプレイ", filter:function(st){return st.tags.indexOf("Roleplay")>-1;}},
+  {id:"prolific", title:"Most tracks to explore", jp:"たくさん", filter:function(st){return true;}, sort:"tracks"}
+];
+var shelvesEl=$("shelves");
+SHELVES.forEach(function(sh){
+  var sec=document.createElement("div"); sec.className="shelf"; sec.dataset.shelf=sh.id;
+  sec.innerHTML='<div class="shelf-head"><h3>'+esc(sh.title)+' <span class="jp">'+esc(sh.jp)+'</span></h3><button class="see-all" type="button">See all</button></div><div class="shelf-row"></div>';
+  sec.querySelector(".see-all").addEventListener("click",function(){ openBrowse(sh); });
+  shelvesEl.appendChild(sec);
+});
+function renderShelf(sec){
+  if(sec.dataset.done) return;
+  var sh=SHELVES.find(function(x){return x.id===sec.dataset.shelf;});
+  var row=sec.querySelector(".shelf-row");
+  if(!sh||!row) return;
+  sec.dataset.done="1";
+  row.innerHTML="";
+  if(sh.type==="anime"){
+    GIRLS.forEach(function(g){
+      var c=document.createElement("button"); c.className="shelf-card"; c.type="button"; c.dataset.vibe=g.vibe;
+      c.innerHTML='<img src="'+g.img+'" alt="Portrait of '+esc(g.name)+'" loading="eager" decoding="async"><b>'+esc(g.name)+' <span class="age">· '+g.age+'</span></b><small>'+esc(g.tag)+'</small><span class="ap" aria-hidden="true">▶</span>';
+      c.addEventListener("click",function(){ selectGirl(g.id,true); });
+      row.appendChild(c);
+    });
+    return;
+  }
+  var mode=sh.sort||$("sortSelect").value||"popular";
+  var shelfList = mixShelfLeads(sortedStats(mode).filter(sh.filter)).slice(0,18);
+  /* Starting-lineup mixture (Dec 23, 2026): new girls are mixed into
+     every shelf early, between the existing top girls, rotating by
+     shelf so each row shows different new faces. */
+  var shelfIdx = SHELVES.indexOf(sh);
+  var newPool = LATEST_ARTISTS.map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0 && sh.filter(st); });
+  for(var ni = 0; ni < 4 && newPool.length; ni++){
+    var cand = newPool[(shelfIdx * 4 + ni) % newPool.length];
+    if(shelfList.some(function(st){ return st.name === cand.name; })) continue;
+    shelfList.splice(Math.min(2 + ni * 3, shelfList.length), 0, cand);
+  }
+  shelfList.slice(0,18).forEach(function(st){ row.appendChild(makeShelfCard(st)); });
+  if(!row.children.length) sec.style.display="none";
+}
+/* Shelf lead mixing: every shelf is sorted by the same popularity,
+   so without this they all lead with the same few girls. The first
+   8 cards of each shelf (the first-glance row) skip any girl who
+   already leads the Favourites row or an earlier shelf — she can
+   still appear further along the shelf, just not at the front of
+   every one. Order inside each group stays by popularity. */
+var leadUsed={};
+function resetLeadMix(){
+  leadUsed={};
+  sortedStats("popular").slice(0,8).forEach(function(st){ leadUsed[st.name]=1; }); /* Favourites row leads */
+}
+function mixShelfLeads(list){
+  var fresh=[], held=[];
+  list.forEach(function(st){ (leadUsed[st.name]?held:fresh).push(st); });
+  var mixed=fresh.concat(held);
+  mixed.slice(0,8).forEach(function(st){ leadUsed[st.name]=1; });
+  return mixed;
+}
+resetLeadMix();
+/* Render every shelf up front, scoped to #shelves only. The shelves are
+   the main browse UI, so they must be populated on load — and the
+   Favourites block in "New girls" also carries class="shelf" but
+   has no data-shelf: observing/rendering it cleared the favourites row
+   and threw, which aborted the whole lazy-load batch and left every
+   real shelf empty. */
+document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
+/* Favourites row */
+(function(){ var row=$("favRow"); var favList = sortedStats("popular").slice(0,14);
+  /* Starting-lineup mixture: new girls mixed into Favourites early. */
+  var favNew = LATEST_ARTISTS.slice(6,12).map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0; });
+  favNew.forEach(function(cand, ni){ if(!favList.some(function(st){ return st.name === cand.name; })) favList.splice(Math.min(2 + ni * 2, favList.length), 0, cand); });
+  favList.slice(0,16).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
+/* New girls — latest added to the catalog.
+   Data-driven: only names and added dates live in this small
+   list; portrait, age, track count, tags and top track are
+   looked up live from the catalog (META.artists in
+   /assets/lib-v3/meta.js) via artistStats / makeShelfCard, so
+   the artwork and counts shown are always the real ones. Each
+   entry’s “added” date drives the NEW badge and “Added …” line
+   on her card in this section only. When new artists are added
+   to the catalog later, prepend an entry here (newest first,
+   with her own added date) and update the “Just added” date in
+   the section markup above. */
 (function(){ var row=$("newRow"); if(!row) return; LATEST_ARTISTS.forEach(function(entry){ var st=artistStats(entry.name); if(st.tracks>0) row.appendChild(makeShelfCard(st, entry.added)); }); })();
 /* Browse-all: paged, lazy images. Layout switcher — 4 per row
    (default), 8 per row (smaller cards), or List (name rows, no
@@ -2669,14 +2672,14 @@ function renderBrowse(){
       var rpb=row.querySelector(".card-play"); rpb.dataset.playFor=st.name; paintCardPlay(rpb);
       rpb.addEventListener("click",function(){ toggleArtistPlay(st); });
       rpb.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleArtistPlay(st); } });
-      row.querySelector(".row-name").addEventListener("click",function(e){ e.preventDefault(); showArtist(st.name); });
+      row.querySelector(".row-name").addEventListener("click",function(e){ e.preventDefault(); playArtistTopNow(st); showArtist(st.name); });
       grid.appendChild(row);
       return;
     }
     var c=document.createElement("a"); c.className="browse-card"; c.href=artistHref(st.name);
     c.innerHTML='<span class="pw"><img src="'+ARTIST_ICONS[st.name]+'" alt="Icon for '+esc(st.name)+'" loading="lazy" decoding="async" width="240" height="240"><span class="card-play" aria-hidden="true">▶</span></span><h3>'+esc(st.name)+(st.age?' <span class="age">· '+st.age+'</span>':'')+'</h3><p>'+st.tracks+' tracks • '+st.plays.toLocaleString()+' plays</p>';
     var pb=c.querySelector(".card-play"); pb.dataset.playFor=st.name; paintCardPlay(pb);
-    c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); showArtist(st.name); });
+    c.addEventListener("click",function(e){ if(e.target.closest(".card-play")){ e.preventDefault(); toggleArtistPlay(st); return; } e.preventDefault(); playArtistTopNow(st); showArtist(st.name); });
     grid.appendChild(c);
   });
   $("browseCount").textContent=browseList.length.toLocaleString()+" ASMR girls — showing "+Math.min(browseLimit,browseList.length)+" (sorted: "+$("sortSelect").selectedOptions[0].text+")";
@@ -3176,7 +3179,9 @@ applyArtistRoute();
     mini.classList.toggle("show", !!playerEngaged);
     $("miniFace").src = $("pFace").src; $("miniFace").alt = $("pFace").alt;
     $("miniTitle").textContent = $("pName").textContent;
-    $("miniArtist").textContent = $("pLine").textContent;
+    var _ma=$("miniArtist"), _pal=$("pArtistLink");
+    if(_pal && _pal.dataset.artist){ _ma.textContent=_pal.dataset.artist; _ma.dataset.artist=_pal.dataset.artist; _ma.href="/u/"+artistSlug(_pal.dataset.artist); }
+    else { _ma.textContent=$("pLine").textContent; delete _ma.dataset.artist; _ma.removeAttribute("href"); }
     var ic = audio.paused ? "\u25B6" : "\u23F8";
     $("miniPlayBtn").textContent = ic;
     $("fpPlay").textContent = ic;
@@ -3196,20 +3201,20 @@ applyArtistRoute();
       fnm.textContent = pnm.textContent;
       if(pnm.dataset.artist) fnm.dataset.artist = pnm.dataset.artist; else delete fnm.dataset.artist;
     }
-    if(isFinite(audio.duration) && audio.duration > 0){
-      var pct = Math.round(audio.currentTime / audio.duration * 1000);
-      $("fpSeek").value = pct;
-      var msk = $("miniSeek"); if(msk) msk.value = pct;
-      $("miniCur").textContent = fmt(audio.currentTime);
-      $("miniDur").textContent = fmt(audio.duration);
-      $("fpCur").textContent = fmt(audio.currentTime);
-      $("fpDur").textContent = fmt(audio.duration);
+    var _dur = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : ((currentSong && currentSong.dur) || (girl && girl.song && girl.song.dur) || 0);
+    if(_dur > 0){
+      var pct = Math.round((audio.currentTime||0) / _dur * 1000);
+      if(document.activeElement !== $("fpSeek")) $("fpSeek").value = pct;
+      var msk = $("miniSeek"); if(msk && document.activeElement !== msk) msk.value = pct;
+      $("miniCur").textContent = fmt(audio.currentTime||0);
+      $("miniDur").textContent = fmt(_dur);
+      $("fpCur").textContent = fmt(audio.currentTime||0);
+      $("fpDur").textContent = fmt(_dur);
     }
   }
   audio.addEventListener("play", syncMobilePlayer);
   audio.addEventListener("pause", syncMobilePlayer);
-  audio.addEventListener("loadedmetadata", syncMobilePlayer);
-  audio.addEventListener("timeupdate", syncMobilePlayer);
+  ["loadedmetadata","durationchange","canplay","seeked","timeupdate"].forEach(function(ev){ audio.addEventListener(ev, syncMobilePlayer); });
   $("miniPlayBtn").addEventListener("click", function(e){
     e.stopPropagation();
     $("playBtn").click();
@@ -3226,7 +3231,8 @@ applyArtistRoute();
       }
     });
   }
-  $("miniPlayer").addEventListener("click", function(){
+  $("miniArtist").addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if(this.dataset.artist) openArtist(this.dataset.artist); });
+  $("miniPlayer").addEventListener("click", function(e){ if(e.target.closest("#miniSeek,#miniPlayBtn,#miniArtist")) return;
     syncMobilePlayer();
     $("fullPlayer").classList.add("open");
     $("fullPlayer").setAttribute("aria-hidden", "false");
@@ -3364,9 +3370,9 @@ applyArtistRoute();
   var css = ".mood-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}"
     + ".mood-chips::-webkit-scrollbar{display:none}"
     + ".mood-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:13.5px;padding:8px 15px;border-radius:99px;cursor:pointer;min-height:38px}"
-    + ".mood-chips button:active{background:var(--pink);color:#fff}"
+    + ".mood-chips button:active,.mood-chips button.on{background:var(--pink);color:#fff}"
     + "#continueShelf{margin-top:14px}"
-    + ".install-btn{background:var(--pink) !important;color:#fff !important;border-color:var(--pink) !important}";
+;
   var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
   var home=document.getElementById("homeView"); if(!home) return;
   var banner=home.querySelector(".banner");
@@ -3375,6 +3381,7 @@ applyArtistRoute();
     var b=document.createElement("button"); b.type="button"; b.textContent=term;
     b.addEventListener("click",function(){
       var tab=document.querySelector('[data-mtab="search"]'); if(tab) tab.click();
+      chips.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
       setTimeout(function(){ var i=document.getElementById("mSearchInput"); if(i){ i.value=term; i.dispatchEvent(new Event("input",{bubbles:true})); } },300);
     });
     chips.appendChild(b);
@@ -3387,6 +3394,8 @@ applyArtistRoute();
     var list=loadRecent(), row=document.getElementById("continueRow");
     if(!list.length){ cont.style.display="none"; return; }
     cont.style.display=""; row.innerHTML="";
+    var _seenA={}; list=list.filter(function(t){ var k=((t.artist||"").split(" \u2022")[0]||t.title||"").toLowerCase(); if(_seenA[k]) return false; _seenA[k]=1; return true; });
+    if(!list.length){ cont.style.display="none"; return; }
     list.forEach(function(t){
       var card=document.createElement("button"); card.type="button"; card.className="shelf-card";
       card.innerHTML='<span class="pw"><img alt="' + esc(t.artist || "") + ' portrait" src="'+t.img+'"><span class="card-play">▶</span></span><b></b>';
@@ -3431,24 +3440,13 @@ applyArtistRoute();
       slug:pal?(pal.textContent||"").replace(/^u\//,""):"",
       id:paud?(paud.getAttribute("href")||"").split("/t/")[1]||"":""};
     if(!t.title||/nothing playing/i.test(t.title)) return;
-    var list=loadRecent().filter(function(x){return x.src!==t.src;});
+    var list=loadRecent().filter(function(x){return x.src!==t.src && ((x.artist||"").split(" \u2022")[0].toLowerCase()!==((t.artist||"").split(" \u2022")[0].toLowerCase()));});
     list.unshift(t); list=list.slice(0,10);
     try{ localStorage.setItem("recentTracks",JSON.stringify(list)); }catch(e){}
     renderRecent();
   }
   if(audio){ audio.addEventListener("play",recordRecent); audio.addEventListener("loadstart",function(){ setTimeout(recordRecent,400); }); }
-  var deferred=null;
-  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; showInstall(); });
-  function showInstall(){
-    if(document.querySelector(".install-btn")) return;
-    var b=document.createElement("button"); b.type="button"; b.className="install-btn"; b.textContent="⬇ Install app";
-    b.addEventListener("click",function(){
-      if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; b.remove(); }); }
-      else alert("To install: tap Share, then 'Add to Home Screen'.");
-    });
-    chips.insertBefore(b,chips.firstChild);
-  }
-  if(/iphone|ipad/i.test(navigator.userAgent) && !window.navigator.standalone) showInstall();
+  /* Install-app removed Dec 23, 2026 (Tam: no apps) */
 })();
 </script>
 </body>
