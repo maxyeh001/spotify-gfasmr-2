@@ -1359,10 +1359,10 @@ var SIDE_TRACK_TOTAL = SIDE_ARTISTS.reduce(function(t, n){ return t + sideCount(
     r.name = "rating"; r.content = "RTA-5042-1996-1400-1577-RTA";
     document.head.appendChild(r);
     document.title = "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays";
-    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,920 artists and 33,829 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#metaDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,980 artists and 34,480 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#metaCanonical", "href", "https://mommy.girlfriendasmr.com/");
     setMetaEarly("#ogTitle", "content", document.title);
-    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,920 artists and 33,829 adult tracks. Adults only (18+). No sign-up, always free.");
+    setMetaEarly("#ogDesc", "content", "Listen free to explicit girlfriend ASMR audio and roleplays — 1,980 artists and 34,480 adult tracks. Adults only (18+). No sign-up, always free.");
     setMetaEarly("#ogUrl", "content", "https://mommy.girlfriendasmr.com/");
   }
   if(!IS_NSFW){
@@ -2173,7 +2173,7 @@ function artistBio(name){
    /u/<slug> URL. Going home restores the homepage values. */
 var HOME_SEO = IS_NSFW ? {
   title: "Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays",
-  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,920 artists and 33,829 adult tracks. Adults only (18+). No sign-up, always free.",
+  desc: "Listen free to explicit girlfriend ASMR audio and roleplays — 1,980 artists and 34,480 adult tracks. Adults only (18+). No sign-up, always free.",
   url: "https://mommy.girlfriendasmr.com/"
 } : {
   title: "Girlfriend ASMR for Sleep, Comfort & Anxiety — Free Audio & Roleplays",
@@ -2500,7 +2500,18 @@ function renderShelf(sec){
     return;
   }
   var mode=sh.sort||$("sortSelect").value||"popular";
-  mixShelfLeads(sortedStats(mode).filter(sh.filter)).slice(0,18).forEach(function(st){ row.appendChild(makeShelfCard(st)); });
+  var shelfList = mixShelfLeads(sortedStats(mode).filter(sh.filter)).slice(0,18);
+  /* Starting-lineup mixture (Dec 23, 2026): new girls are mixed into
+     every shelf early, between the existing top girls, rotating by
+     shelf so each row shows different new faces. */
+  var shelfIdx = SHELVES.indexOf(sh);
+  var newPool = LATEST_ARTISTS.map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0 && sh.filter(st); });
+  for(var ni = 0; ni < 4 && newPool.length; ni++){
+    var cand = newPool[(shelfIdx * 4 + ni) % newPool.length];
+    if(shelfList.some(function(st){ return st.name === cand.name; })) continue;
+    shelfList.splice(Math.min(2 + ni * 3, shelfList.length), 0, cand);
+  }
+  shelfList.slice(0,18).forEach(function(st){ row.appendChild(makeShelfCard(st)); });
 }
 /* Shelf lead mixing: every shelf is sorted by the same popularity,
    so without this they all lead with the same few girls. The first
@@ -2529,7 +2540,11 @@ resetLeadMix();
    real shelf empty. */
 document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
 /* Favourites row */
-(function(){ var row=$("favRow"); sortedStats("popular").slice(0,14).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
+(function(){ var row=$("favRow"); var favList = sortedStats("popular").slice(0,14);
+  /* Starting-lineup mixture: new girls mixed into Favourites early. */
+  var favNew = LATEST_ARTISTS.slice(0,6).map(function(e){ return artistStats(e.name); }).filter(function(st){ return st.tracks > 0; });
+  favNew.forEach(function(cand, ni){ if(!favList.some(function(st){ return st.name === cand.name; })) favList.splice(Math.min(2 + ni * 2, favList.length), 0, cand); });
+  favList.slice(0,16).forEach(function(st){ row.appendChild(makeShelfCard(st)); }); })();
 /* New girls — latest added to the catalog.
    Data-driven: only names and added dates live in this small
    list; portrait, age, track count, tags and top track are
@@ -2542,6 +2557,66 @@ document.querySelectorAll("#shelves .shelf").forEach(renderShelf);
    with her own added date) and update the “Just added” date in
    the section markup above. */
 var LATEST_ARTISTS = [
+  {name:"MsOraclePhantom", added:"Dec 23, 2026"},
+  {name:"littlewolfee3", added:"Dec 23, 2026"},
+  {name:"DawnsWhispers", added:"Dec 23, 2026"},
+  {name:"Wilder4Eva", added:"Dec 23, 2026"},
+  {name:"wownothankyouVA", added:"Dec 23, 2026"},
+  {name:"Diopeofthemoon", added:"Dec 23, 2026"},
+  {name:"svapsvap", added:"Dec 23, 2026"},
+  {name:"gooberwafflehead", added:"Dec 23, 2026"},
+  {name:"BunnyBlush1", added:"Dec 23, 2026"},
+  {name:"ichorbloom", added:"Dec 23, 2026"},
+  {name:"Aromatic_Ferret_8725", added:"Dec 23, 2026"},
+  {name:"ditto8282", added:"Dec 23, 2026"},
+  {name:"EternalSiren", added:"Dec 23, 2026"},
+  {name:"Cleoafterdark", added:"Dec 23, 2026"},
+  {name:"wxndrleuce", added:"Dec 23, 2026"},
+  {name:"Kaye_doll", added:"Dec 23, 2026"},
+  {name:"Cherrysbomb", added:"Dec 23, 2026"},
+  {name:"Honeybee_mp3", added:"Dec 23, 2026"},
+  {name:"s0larity00", added:"Dec 23, 2026"},
+  {name:"sinderellas98", added:"Dec 23, 2026"},
+  {name:"proserspine", added:"Dec 23, 2026"},
+  {name:"Kelsspragg", added:"Dec 23, 2026"},
+  {name:"SecretionMagnifique", added:"Dec 23, 2026"},
+  {name:"mercy_mik", added:"Dec 23, 2026"},
+  {name:"casualdistractionVA", added:"Dec 23, 2026"},
+  {name:"mistresscalia", added:"Dec 23, 2026"},
+  {name:"MidnightSecretsVA", added:"Dec 23, 2026"},
+  {name:"Sweaty-Celebration14", added:"Dec 23, 2026"},
+  {name:"NiaHun", added:"Dec 23, 2026"},
+  {name:"amp11", added:"Dec 23, 2026"},
+  {name:"lilostitchdonky", added:"Dec 23, 2026"},
+  {name:"ICY85", added:"Dec 23, 2026"},
+  {name:"CynicalCinnamonroll_", added:"Dec 23, 2026"},
+  {name:"Your_Latina_Secret", added:"Dec 23, 2026"},
+  {name:"cloves_091", added:"Dec 23, 2026"},
+  {name:"Dragoness_Abyss", added:"Dec 23, 2026"},
+  {name:"LongLegs_and_Drama", added:"Dec 23, 2026"},
+  {name:"BrittanyBabbles", added:"Dec 23, 2026"},
+  {name:"alekirser", added:"Dec 23, 2026"},
+  {name:"Sweet_Venom", added:"Dec 23, 2026"},
+  {name:"sweetheartofdreams", added:"Dec 23, 2026"},
+  {name:"nothnnn", added:"Dec 23, 2026"},
+  {name:"SabrinaVixen", added:"Dec 23, 2026"},
+  {name:"AudioEve", added:"Dec 23, 2026"},
+  {name:"EmmyMimimi", added:"Dec 23, 2026"},
+  {name:"VelvetHeatWhispers", added:"Dec 23, 2026"},
+  {name:"girl_in_dungarees", added:"Dec 23, 2026"},
+  {name:"bettyxpage", added:"Dec 23, 2026"},
+  {name:"Carm-k", added:"Dec 23, 2026"},
+  {name:"SolonaVO", added:"Dec 23, 2026"},
+  {name:"magnoliacrybaby_", added:"Dec 23, 2026"},
+  {name:"amaliajquinn", added:"Dec 23, 2026"},
+  {name:"Sassywolf", added:"Dec 23, 2026"},
+  {name:"Emotional_Cellist", added:"Dec 23, 2026"},
+  {name:"MofuMochii", added:"Dec 23, 2026"},
+  {name:"MoanElisa", added:"Dec 23, 2026"},
+  {name:"hiyablue", added:"Dec 23, 2026"},
+  {name:"TTQ_AUDIO", added:"Dec 23, 2026"},
+  {name:"littlewhisper", added:"Dec 23, 2026"},
+  {name:"MissMiaSens", added:"Dec 23, 2026"},
   {name:"Italian_Maneater", added:"Dec 8, 2026"},
   {name:"rottenslxt", added:"Dec 8, 2026"},
   {name:"BubblyPressure2650", added:"Dec 8, 2026"},
