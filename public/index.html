@@ -3568,7 +3568,7 @@ ready(function(){
     if(meta){
       var wrap=document.createElement("div"); wrap.className="mommy-entry";
       var a=document.createElement("a"); a.className="mommy-main";
-      a.href="https://mommy.girlfriendasmr.com/"; a.textContent="▶ Browse all 1,985 ASMR girls";
+      a.href="https://mommy.girlfriendasmr.com/"; var _n=(window.GA_META&&GA_META.artists&&GA_META.artists.length)||1985; a.textContent="\u25B6 Browse all "+_n.toLocaleString()+" ASMR girls";
 wrap.appendChild(a);
       var cta=document.querySelector(".hero-cta");
       if(cta && cta.parentNode) cta.parentNode.insertBefore(wrap,cta.nextSibling);
@@ -3619,6 +3619,10 @@ ready(function(){
   // 2) Search tap opens Search tab ready to type
   function openSearch(){
     var mobile=window.innerWidth<=700;
+    if(document.documentElement.classList.contains("side-sfw")){
+      ["searchView","libraryView","tabBar"].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove("catalog-ui"); });
+      if(!mobile){ var tb=document.querySelector(".topbar"); if(tb) tb.classList.remove("catalog-ui"); }
+    }
     var inp=document.getElementById(mobile?"mSearchInput":"searchInput")||document.getElementById("mSearchInput")||document.getElementById("searchInput");
     if(!inp) return;
     if(inp.offsetParent===null){
