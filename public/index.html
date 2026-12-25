@@ -1330,7 +1330,7 @@ document.addEventListener("error", function(e){
 /* ================= Catalog (rebuild v3) =================
    Home renders from light metadata only (/assets/lib-v3/meta.js):
    artist stats, top track per artist, the 50 most-played tracks,
-   tag counts. The full 33,829-track catalog loads on demand in
+   tag counts. The full 35,133-track catalog loads on demand in
    chunks the first time you search, open Tags, or open an artist
    page — so the home page opens fast. */
 var META = window.GA_META || { totalTracks:0, filters:[], tagCounts:{}, artists:[], popular:[], girlSongs:{} };
@@ -2400,7 +2400,7 @@ function highlightLib(name){
 
 /* ================= Artists: sidebar library (Version Two) =================
    Each row is a real <a href="/u/<slug>"> link so crawlers can
-   discover every artist page. 1,920 rows is a lot of DOM, so the
+   discover every artist page. 1,991 rows is a lot of DOM, so the
    list is built in chunks after the first paint instead of
    blocking the homepage render (Core Web Vitals). */
 var libList = $("libList");
@@ -2965,7 +2965,7 @@ var BLOG_POSTS = [
       "It grew out of two things meeting. ASMR — the relaxing, tingly response some people get from whispering and personal-attention sounds — gave it the sound. Audio roleplay communities gave it the form: scripted and improvised scenarios, performed by independent artists and shared one track at a time. The girlfriend framing adds the ingredient plain ASMR doesn't have: a relationship. She knows you, she's glad you're home, and she stays.",
       "People listen for different reasons. Sleep is the biggest — a gentle voice is a well-known way to quiet a racing mind. Comfort is next: after a bad day, being spoken to kindly by someone whose whole job is kindness lands differently than music does. And plenty of listeners simply enjoy the company and the craft — a great artist builds a whole world out of one voice and a good microphone.",
       "Finding your voice is the whole game. Start broad: the Sleep Aid and Comfort tags hold the gentlest end of the library, while Girlfriend / GFE and Roleplay hold the most story-driven tracks. Open an artist's page, try her most-played track, and trust the click — listeners usually know within a minute whether a voice is for them.",
-      "Everything here is free and needs no account: 1,620 artists and 20,310 tracks on this main site, browsed by mood. One honest note — the wider library has an explicit side too: the catalogue's adult recordings live separately on their own adults-only address, mommy.girlfriendasmr.com, so everything on this main site stays on the gentle side, and every track's tags tell you its mood before you press play."
+      "Everything here is free and needs no account: the library holds 1,991 artists and 35,133 tracks, browsed by mood. One honest note — the catalogue's adult recordings live separately on their own adults-only address, mommy.girlfriendasmr.com, so everything on this main site stays on the gentle side, and every track's tags tell you its mood before you press play."
     ]
   },
   {
