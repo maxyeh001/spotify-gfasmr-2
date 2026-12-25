@@ -844,9 +844,10 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px 0}
   .card-play{width:44px !important;height:44px !important;font-size:17px !important}
 }
 </style>
+<style id="bf-link-visible-2026-12-25">.crosslink-bar{min-height:52px;padding:10px 14px;font-size:15px}.crosslink-bar a{color:#fff;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:48px;width:100%}</style>
 </head>
 <body>
-<div class="crosslink-bar" role="navigation" aria-label="Switch to Boyfriend ASMR"><span>Looking for the male version?</span> <a href="https://www.boyfriendasmr.com/">Boyfriend ASMR →</a></div>
+<div class="crosslink-bar" role="navigation" aria-label="Switch to Boyfriend ASMR"><a href="https://www.boyfriendasmr.com/">Looking for male voices? Boyfriend ASMR →</a></div>
 <div class="petals" aria-hidden="true" id="petals"></div>
 
 <div class="app">
@@ -3406,13 +3407,7 @@ applyArtistRoute();
 })();
 </script>
 <script>
-/* Mobile: hide cross-link bar after first 3 visits (Tam Dec 16 2026) */
-(function(){try{
-  if(!window.matchMedia("(max-width:700px)").matches) return;
-  var k="crossBarVisits", n=parseInt(localStorage.getItem(k)||"0",10)+1;
-  localStorage.setItem(k,String(n));
-  if(n>3){var b=document.querySelector(".cross-link-bar"); if(b) b.style.display="none";}
-}catch(e){}})();
+/* Cross-link bar always visible (Tam Dec 25 2026) */
 </script>
 <script>
 /* Ease of use Dec 17 2026 (Tam): mood chips, continue listening, install app */
