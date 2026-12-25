@@ -5,7 +5,7 @@
 ## Facts
 - Website: https://www.girlfriendasmr.com/
 - Adult side: https://mommy.girlfriendasmr.com/
-- Catalog: 1,980 artists and 34,480 tracks (December 2026)
+- Catalog: 1,991 artists and 35,133 tracks (last updated 2026-12-25)
 - Cost: free, no sign-up needed to listen
 - Sister site for male voices: https://www.boyfriendasmr.com/
 
@@ -26,6 +26,10 @@
 - Best Girlfriend ASMR Roleplays To Fall Asleep To: https://www.girlfriendasmr.com/blog/best-girlfriend-asmr-roleplays-to-fall-asleep-to
 - Girlfriend ASMR While You Work Or Study: https://www.girlfriendasmr.com/blog/girlfriend-asmr-while-you-work-or-study
 
+- Themes (sleep, nap, insomnia, anxiety): https://www.girlfriendasmr.com/themes
+- State of Girlfriend ASMR (catalog stats): https://www.girlfriendasmr.com/stats
+
 ## Sitemaps
 - https://www.girlfriendasmr.com/sitemap.xml
 - https://mommy.girlfriendasmr.com/sitemap-nsfw.xml
+- https://www.girlfriendasmr.com/sitemap-images.xml

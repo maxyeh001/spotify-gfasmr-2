@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 const TITLE = 'Girlfriend ASMR NSFW — Free Explicit Girlfriend ASMR Audio & Roleplays';
 const DESC =
-  'Listen free to explicit girlfriend ASMR audio and roleplays — 1,920 artists and 33,829 adult tracks. Adults only (18+). No sign-up, always free.';
+  'Listen free to explicit girlfriend ASMR audio and roleplays — 1,991 artists and 35,133 adult tracks. Adults only (18+). No sign-up, always free.';
 const URL_HOME = 'https://mommy.girlfriendasmr.com/';
 
 let cached: string | null = null;

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.girlfriendasmr.com/</loc>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/hero3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/banner-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/banner-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/banner-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/banner-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/favicon.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/about</loc>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/hero3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/themes</loc>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/hero3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/stats</loc>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/hero3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/blog</loc>
+    <image:image><image:loc>https://www.girlfriendasmr.com/assets/hero3.webp</image:loc></image:image>
+  </url>
+</urlset>

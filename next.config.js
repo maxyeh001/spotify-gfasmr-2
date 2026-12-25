@@ -11,6 +11,8 @@ const nextConfig = {
       { source: "/assets/blog/:slug.html", destination: "/blog/:slug", permanent: true },
       { source: "/assets/about.html", destination: "/about", permanent: true },
       { source: "/assets/sitemap.html", destination: "/sitemap", permanent: true },
+      { source: "/assets/themes.html", destination: "/themes", permanent: true },
+      { source: "/assets/stats.html", destination: "/stats", permanent: true },
       // Dec 14, 2026: old /video/<slug> pages still get Google clicks but 404,
       // and /trending 404s on GF/mommy. Send both home instead of a dead end.
       { source: "/video/:slug", destination: "/", permanent: true },
@@ -60,6 +62,8 @@ const nextConfig = {
         { source: "/blog/:slug", destination: "/assets/blog/:slug.html" },
         { source: "/about", destination: "/assets/about.html" },
         { source: "/sitemap", destination: "/assets/sitemap.html" },
+        { source: "/themes", destination: "/assets/themes.html" },
+        { source: "/stats", destination: "/assets/stats.html" },
       ],
     };
   },

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.girlfriendasmr.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/about</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/welcome-we-are-live</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-sleep</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/how-to-listen-to-girlfriend-asmr</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-anxiety</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/girlfriend-asmr-while-you-work-or-study</loc>
@@ -50,14 +50,22 @@
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-a-nap</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/blog/girlfriend-asmr-for-insomnia</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.girlfriendasmr.com/sitemap</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/themes</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.girlfriendasmr.com/stats</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

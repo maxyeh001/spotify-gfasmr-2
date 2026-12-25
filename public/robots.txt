@@ -6,3 +6,4 @@ Allow: /
 
 Sitemap: https://www.girlfriendasmr.com/sitemap.xml
 Sitemap: https://mommy.girlfriendasmr.com/sitemap-nsfw.xml
+Sitemap: https://www.girlfriendasmr.com/sitemap-images.xml

@@ -162,7 +162,6 @@ function renderPage(track: Track, artist: ArtistRec | undefined, cat: Catalog, e
         '@type': 'AudioObject',
         name: track.title,
         description: longDesc,
-        contentUrl: audioSrc,
         url: pageUrl,
         ...(imgAbs ? { image: imgAbs } : {}),
         inLanguage: 'en',
