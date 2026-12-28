@@ -428,7 +428,6 @@ Guarded.__rafGuard=true;window.ResizeObserver=Guarded;})();
   #vol{width:90px}
   .vol-ic{color:var(--muted);font-size:15px}
 
-
   /* ===== Version Two — Spotify shelves, slim header ===== */
   .topbar{padding:8px 14px;gap:8px;flex-wrap:wrap}
   .topbar .search{max-width:520px;min-height:40px;padding:0 14px}
@@ -863,7 +862,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="petals" aria-hidden="true" id="petals"></div>
 
 <div class="app">
-  <!-- ============ SIDEBAR ============ -->
+  
   <aside class="sidebar">
     <div class="side-panel">
       <button class="brand" id="brandHome" type="button" aria-label="Girlfriend ASMR — go to home page" title="Home"><span class="dot">🌸</span><b>Girlfriend ASMR<small>ガールフレンド ASMR</small></b></button>
@@ -884,7 +883,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </div>
   </aside>
 
-  <!-- ============ MAIN ============ -->
+  
   <div class="main" id="top">
     <div class="topbar catalog-ui">
       <div class="search-group">
@@ -1099,9 +1098,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
         </div>
       </footer>
     </div>
-    </div><!-- #homeView -->
+    </div>
 
-    <!-- ============ ARTIST PAGE (Spotify-style) ============ -->
+    
     <div id="artistView" class="catalog-ui" hidden>
       <div class="av-top"><nav class="crumbs" aria-label="Breadcrumb"><a href="./" id="crumbHome">Home</a><span aria-hidden="true">›</span><a href="#asmr-h" id="crumbArtists">ASMR girls</a><span aria-hidden="true">›</span><span class="cur" id="crumbName" aria-current="page"></span></nav><button class="back-btn" id="avBack" type="button">← Back to browse</button></div>
       <header class="hero-head av-head">
@@ -1140,7 +1139,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       </div>
     </div>
 
-    <!-- ============ TAGS PAGE ============ -->
+    
     <div id="tagsView" class="catalog-ui" hidden>
       <div class="av-top"><button class="back-btn" id="tagsBack" type="button">← Back to browse</button></div>
       <header class="hero-head">
@@ -1176,7 +1175,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       </div>
     </div>
 
-    <!-- ============ MOBILE SEARCH VIEW (phones) ============ -->
+    
     <div id="searchView" class="catalog-ui" hidden>
       <header class="hero-head">
         <div>
@@ -1196,7 +1195,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       </div>
     </div>
 
-    <!-- ============ MOBILE LIBRARY VIEW (phones) ============ -->
+    
     <div id="libraryView" class="catalog-ui" hidden>
       <header class="hero-head">
         <div>
@@ -1215,7 +1214,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   </div>
 </div>
 
-<!-- ============ PLAYER ============ -->
 <div class="player catalog-ui" id="player" aria-live="polite">
   <div class="p-left">
     <img id="pFace" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
@@ -1237,7 +1235,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   </div>
 </div>
 
-<!-- ============ MOBILE: mini-player, full player, tab bar (≤700px) ============ -->
 <div class="mini-player catalog-ui" id="miniPlayer" role="button" tabindex="0" aria-label="Open the full player">
   <span class="mp-row">
     <img id="miniFace" src="/assets/f3-angelfaceva.webp" alt="Portrait of AngelFaceVA">
@@ -3507,7 +3504,7 @@ applyArtistRoute();
   /* Install-app removed Dec 23, 2026 (Tam: no apps) */
 })();
 </script>
-<!-- Fix everything Dec 23 2026: dead taps, quick backs, rage clicks, tap speed -->
+
 <style id="fixEverythingCss">
 button,a,input,[role="button"]{touch-action:manipulation}
 .nav a,.show-all-link,.chip,.mood-chip,[data-chip],.cta-play,.cta-search{min-height:48px}
@@ -3603,7 +3600,6 @@ wrap.appendChild(a);
 })();
 </script>
 
-<!-- Clarity fixes Dec 24, 2026 (Tam picked all 4): idle player plays, search tap focuses, GF www mommy entry bigger + top girls -->
 <style id="clarityDec24Css">
 #miniPlayer{cursor:pointer}
 .mommy-entry{flex-direction:column;align-items:stretch}
@@ -3693,7 +3689,6 @@ ready(function(){
 })();
 </script>
 
-
 <style id="clarity1224">
 .search-tabs{padding:0!important;gap:0!important}
 .search-tabs button{min-height:48px!important;padding:12px 18px!important}
@@ -3723,5 +3718,16 @@ button,a,.search-tabs,.search{touch-action:manipulation;-webkit-tap-highlight-co
  });
 })();
 </script>
+<!-- Dec28 speed quickleave indexing -->
+<style>.dec28-links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:18px 12px 90px;font-size:14px}.dec28-links a{min-height:48px;display:inline-flex;align-items:center}#dec28Play{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:9999;min-height:52px;padding:12px 18px;border:0;border-radius:999px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer}</style>
+<nav class="dec28-links" aria-label="Explore"><a href="/blog">Blog</a><a href="/about">About</a><a href="/themes">Themes</a><a href="/stats">Stats</a><a href="/sitemap">Sitemap</a></nav>
+<script>(function(){if(window.__dec28)return;window.__dec28=1;var idle=window.requestIdleCallback||function(f){setTimeout(f,300)};
+idle(function(){document.querySelectorAll("img").forEach(function(im,i){if(i>1){im.loading="lazy";im.decoding="async"}})});
+var played=false;document.addEventListener("play",function(){played=true;var b=document.getElementById("dec28Play");if(b)b.remove()},true);
+setTimeout(function(){if(played||sessionStorage.getItem("dec28play"))return;var a=document.querySelector("audio");if(a&&!a.paused)return;
+var b=document.createElement("button");b.id="dec28Play";b.type="button";b.textContent="▶ Play something — starts right away";
+b.style.background=location.hostname.indexOf("girlfriend")>-1?"#b04a72":"#2563eb";b.style.color="#fff";
+b.onclick=function(){sessionStorage.setItem("dec28play","1");b.remove();var t=[].slice.call(document.querySelectorAll("button,a")).find(function(e){return /play something/i.test(e.textContent||"")});if(t)t.click()};
+document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.remove()},20000)},9000)})();</script>
 </body>
 </html>
